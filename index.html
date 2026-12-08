@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kalbas' — Click &amp; Collect · Châtelet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-alt: #F0ECE3;
+      --ink: #14221B;
+      --muted: #5A655F;
+      --line: #E2DBD0;
+      --forest: #132A20;
+      --accent: #E16E41;
+      --accent-dark: #C6572B;
+      --accent-soft: #FDF0EA;
+      --ok: #197A43;
+      --ok-soft: #E9F6EE;
+      --danger: #C32F25;
+      --danger-soft: #FDECEB;
+      --r-lg: 18px;
+      --r-md: 12px;
+      --r-pill: 999px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.4;
+      padding-bottom: 108px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 9px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .logo-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-circle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--forest);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .brand-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 5px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--forest);
+      border-radius: var(--r-pill);
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tab-btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .cnt-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: var(--r-pill);
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    /* Compact High-Conversion Strip */
+    .quick-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .quick-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+    .live-dot.paused { background: var(--accent); }
+
+    .quick-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Compact Ambiance Banner (unmodified kalbas-ambiance.jpg) */
+    .ambiance-card {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--forest);
+      height: 175px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .ambiance-card {
+        height: 220px;
+      }
+    }
+
+    .ambiance-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 52%;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+      display: block;
+    }
+
+    .ambiance-slide.active {
+      opacity: 1;
+    }
+
+    .ambiance-dots {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      margin-right: 6px;
+    }
+
+    .amb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.42);
+      cursor: pointer;
+    }
+
+    .amb-dot.active {
+      background: #fff;
+      width: 18px;
+      border-radius: 999px;
+    }
+
+    .ambiance-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(19, 42, 32, 0.82) 0%, rgba(19, 42, 32, 0.18) 55%, rgba(19, 42, 32, 0) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px 14px;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .ambiance-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .ambiance-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 2px;
+    }
+
+    .ambiance-pill {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+    }
+
+    .pause-alert {
+      display: none;
+      background: var(--danger-soft);
+      border: 1px solid #F3C2BE;
+      color: var(--danger);
+      border-radius: var(--r-md);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* Sticky Category Filter */
+    .cat-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+
+    .cat-chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--forest);
+      border-radius: var(--r-pill);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Product List */
+    .sec-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 16px 0 8px;
+    }
+
+    .prod-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prod-row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prod-row.off { opacity: 0.52; }
+
+    .prod-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-alt);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--forest);
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .prod-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prod-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .prod-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .prod-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .prod-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .prod-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--forest);
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .add-pill {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--r-pill);
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .add-pill:hover { background: var(--accent-dark); }
+
+    .rupture-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+    }
+
+    /* Sticky Checkout Bar */
+    .checkout-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--bg) 78%, rgba(247, 245, 240, 0));
+      pointer-events: none;
+    }
+
+    .checkout-bar {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--forest);
+      color: #fff;
+      border-radius: var(--r-pill);
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 14.5px;
+      box-shadow: 0 10px 24px rgba(19, 42, 32, 0.25);
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .dock-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: var(--r-pill);
+      margin-right: 8px;
+    }
+
+    /* Modals */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(19, 34, 27, 0.52);
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-sheet {
+      background: var(--bg);
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 16px 18px 28px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-bg { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px; }
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .x-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .grp-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .opt-row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 10px 13px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+
+    .opt-row.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .opt-row.locked {
+      opacity: 0.48;
+      cursor: not-allowed;
+      background: #EFECE6;
+    }
+
+    .cta-full {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--r-pill);
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cta-full:hover { background: var(--accent-dark); }
+    .cta-full:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .view-sec { display: none; }
+    .view-sec.active { display: block; }
+
+    .box-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .sw-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .sw-row:last-child { border-bottom: none; }
+
+    .inp-box, .sel-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .line-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      padding: 2px 8px;
+    }
+
+    .qty-box button {
+      border: none;
+      background: none;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--forest);
+    }
+
+    .total-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+
+    .t-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .t-line.final {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      margin-top: 7px;
+      margin-bottom: 0;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--forest);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchView('client')">
+        <div class="logo-circle" aria-label="Kalbas'">
+          <?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="83.52 206.63 428.4 428.4">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+      }
+
+      .st1 {
+        fill: #fff;
+      }
+
+      .st2 {
+        fill: #e16e41;
+      }
+
+      .st3 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="st0" x="83.52" y="206.63" width="428.4" height="428.4"/>
+    </clipPath>
+  </defs>
+  <g class="st3">
+    <path class="st2" d="M297.72,635.02c118.3,0,214.2-95.9,214.2-214.2s-95.9-214.2-214.2-214.2-214.2,95.9-214.2,214.2,95.9,214.2,214.2,214.2"/>
+    <path class="st1" d="M470.25,427.56l-3-17.89-20.47,3.43,3.24,19.34,10.4-1.74.17.98c.9,5.38.69,9.21-.64,11.54-1.03,1.78-3.38,3.85-7.08,6.24l.85,5.07c7.19-3.31,11.95-6.94,14.33-10.93,2.54-4.24,3.27-9.58,2.19-16.04M422.02,444.14l23.07-3.85-4.39-26.22-15.88,2.66.38,7.49c-3.18-1.87-5.62-3.18-7.34-3.96-5.54-2.65-11.64-3.41-18.3-2.3-9.46,1.58-16.87,5.66-22.28,12.24-5.3,6.46-7.31,13.55-6.02,21.29.63,3.76,2.04,7.13,4.24,10.1,3.35,4.65,7.6,7.63,12.73,8.94,4.11,1.13,11.48,1.76,22.1,1.92,4.4.08,7.87.17,10.42.28,2.36.14,4.39.64,6.05,1.54,1.8.93,2.88,2.48,3.23,4.64.21,1.25.08,2.39-.4,3.4-2.15,4.28-6.24,6.93-12.29,7.93-5.18.87-9.38-.04-12.58-2.73-1.78-1.52-3.64-4.45-5.6-8.82l-23.57,3.94,4.92,29.39,17.85-2.98-1.37-8.19c2.82,2.16,5.13,3.73,6.94,4.72,5.91,3.11,12.73,4.02,20.48,2.73,10.25-1.72,18.3-6.11,24.14-13.17,5.56-6.67,7.64-14.1,6.27-22.3-1.31-7.8-5.04-13.52-11.22-17.18-6.69-3.91-15.49-5.57-26.39-4.98l-10.61.55c-1.75.06-3.56-.11-5.44-.49-3.7-.79-5.77-2.48-6.21-5.1-.32-1.93.35-3.84,2.03-5.7,1.95-2.03,4.94-3.36,8.99-4.05,5.47-.91,9.68.02,12.67,2.8,1.26,1.04,2.39,2.88,3.41,5.45M367.48,417.37l45.28-7.58-2.98-17.85-5.04.84c-2.22.37-3.59.24-4.1-.37-.38-.52-.73-1.78-1.07-3.78l-15.76-94.13-35.03,5.86,2.98,17.85,3.5-.58c3.14-.52,5.04-.11,5.74,1.23.18.44.53,1.93,1.02,4.48l11.31,67.66c.52,3.08.49,5.04-.06,5.89-.56.85-2.04,1.48-4.43,1.89l-4.36.73,2.98,17.85ZM349.89,395.73l-5.47-32.63c-.59-3.59-1.69-7.13-3.27-10.6-2.27-5.18-6.23-9.09-11.88-11.71-7.05-3.32-16.02-4.08-26.89-2.25-8.32,1.39-15.43,4.02-21.34,7.87-6.43,4.23-10.4,9.44-11.88,15.6-.67,3.05-.81,7.45-.41,13.25l22.55-3.78c.12-5.57,1.28-9.46,3.5-11.65,2.35-2.38,5.35-3.88,9-4.49,4.26-.72,8.03,0,11.25,2.16,2.18,1.51,3.46,3.36,3.84,5.59.64,3.82-1.37,6.49-6.03,8.04-9.37,3.21-14.56,5.01-15.61,5.42-6.38,2.47-11.54,5.21-15.49,8.21-9.31,7.01-13.16,15.32-11.54,24.95,1.11,6.67,4.39,11.85,9.81,15.56,7.72,5.21,16.65,6.96,26.79,5.27,4.45-.75,8.59-2.18,12.46-4.28,3.81-2.04,7.64-5.88,11.51-11.5.82,2.85,1.66,4.71,2.51,5.56,1.55,1.62,4.48,2.06,8.74,1.34l20.07-3.37-2.97-17.77-3.84.64-1.26.3c-1.07.29-1.95-.23-2.63-1.58-.81-1.46-1.29-2.83-1.52-4.14M324.34,402.02c-.32,1.28-1.08,2.62-2.32,3.99-3.02,3.32-7.03,5.39-12.05,6.23-4.61.78-8.41.15-11.38-1.87-1.92-1.33-3.09-3.26-3.52-5.82-1-5.98,3.5-11.24,13.52-15.79,6.15-2.79,10.92-5.39,14.32-7.84l1.26,8.57c.78,5.44.84,9.61.15,12.53M269.5,433.77l-3.31-19.74-8.71,1.46c-2.16.37-3.7.28-4.61-.27-.78-.46-2.33-1.83-4.64-4.14l-39.19-38.94,18.43-27.41c1.36-2.04,2.47-3.31,3.32-3.81.64-.33,1.96-.69,3.96-1.02l7.69-1.28-3.27-19.57-52.11,8.73,3.27,19.57,4.36-.73c2.22-.37,3.43-.02,3.61,1.07.09.56-.09,1.25-.53,2.03l-16.92,28.55-3.99-23.83c-.52-3.14.67-4.93,3.56-5.42l5.3-.88-3.27-19.57-45.11,7.55,3.27,19.57,5.73-.96c2.22-.37,3.53.61,3.91,2.94l11.6,69.37c.49,2.91-.5,4.57-2.94,4.96l-5.38.9,3.3,19.74,26.86-4.49c.08.32.2.53.26.9l11.77,70.39c.43,2.56.41,4.17-.06,4.84-.41.65-1.54,1.14-3.36,1.45l-4.71.79,2.88,17.18,34.43-5.76-1.17-7.01c2.76,1.83,5.01,3.14,6.71,3.97,5.41,2.54,11.35,3.27,17.85,2.19,6.67-1.11,12.44-3.64,17.35-7.55,5-4.05,8.56-9.17,10.69-15.32,3.08-8.94,3.78-18.4,2.1-28.37-.94-5.63-2.65-10.96-5.13-16.01-3.12-6.44-6.96-11.51-11.5-15.2-8.47-6.9-18.23-9.41-29.28-7.57-4.27.71-8.04,2.28-11.33,4.7-2.71,1.98-5.77,5.01-9.2,9.09l-6.46-38.61-15.79,2.63c-.37-.59-.67-1.34-.84-2.39l-2.91-17.35,8.12-12.34,23.01,23.64c1.84,1.92,2.83,3.24,2.95,3.99.14.85-.76,1.45-2.7,1.77l-2.82.47,3.31,19.74,51.63-8.65ZM217.75,479.38c2.66-7.13,7.01-11.18,12.98-12.18,5.57-.93,10.61,1.32,15.09,6.78,3.52,4.26,5.85,9.73,6.96,16.4,1.55,9.29.27,17-3.85,23.13-2.21,3.29-5.3,5.28-9.27,5.94-5.3.88-10.13-1.01-14.47-5.65-4.51-4.87-7.4-11.18-8.7-18.92-.94-5.59-.52-10.75,1.26-15.5M282.36,456.63c-.67,3.05-.81,7.45-.41,13.25l22.55-3.78c.12-5.59,1.28-9.47,3.5-11.65,2.34-2.37,5.35-3.88,9-4.49,4.27-.72,8.03,0,11.26,2.16,2.18,1.51,3.46,3.37,3.84,5.59.64,3.82-1.37,6.49-6.03,8.04-9.35,3.2-14.56,5.01-15.61,5.42-6.38,2.47-11.55,5.21-15.49,8.21-9.31,7-13.16,15.32-11.54,24.95,1.11,6.67,4.39,11.85,9.81,15.56,7.72,5.21,16.65,6.96,26.79,5.27,4.45-.74,8.59-2.18,12.46-4.28,3.81-2.04,7.64-5.88,11.51-11.5.82,2.85,1.66,4.71,2.51,5.56,1.55,1.62,4.48,2.06,8.74,1.34l20.07-3.36-2.97-17.77-3.84.64-1.26.3c-1.07.29-1.93-.23-2.63-1.58-.78-1.45-1.26-2.83-1.48-4.14l-5.47-32.64c-.59-3.59-1.69-7.13-3.27-10.6-2.27-5.18-6.23-9.09-11.88-11.71-7.05-3.32-16.02-4.08-26.9-2.25-8.32,1.39-15.43,4.02-21.34,7.87-6.49,4.23-10.45,9.43-11.92,15.59M336.11,475.56l1.26,8.57c.79,5.44.85,9.61.17,12.53-.32,1.28-1.08,2.6-2.32,3.99-3.02,3.32-7.03,5.39-12.05,6.23-4.61.78-8.41.15-11.38-1.87-1.92-1.33-3.09-3.26-3.52-5.82-1-5.99,3.5-11.24,13.52-15.79,6.14-2.79,10.9-5.41,14.3-7.84"/>
+  </g>
+</svg>
+        </div>
+        <div>
+          <span class="brand-name">Kalbas'</span>
+          <span class="brand-meta">Click &amp; Collect · Châtelet</span>
+        </div>
+      </div>
+      <div class="nav-tabs">
+        <button class="tab-btn active" id="tab-client" onclick="switchView('client')">Carte</button>
+        <button class="tab-btn" id="tab-kitchen" onclick="switchView('kitchen')">
+          Cuisine <span class="cnt-badge" id="kitchen-cnt" style="display:none;">0</span>
+        </button>
+        <button class="tab-btn" id="tab-admin" onclick="switchView('admin')">Gérant</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CLIENT VIEW -->
+  <main class="wrap view-sec active" id="view-client">
+    <div class="ambiance-card" id="ambiance-carousel" onmouseenter="pauseAmbiance(true)" onmouseleave="pauseAmbiance(false)">
+      <img src="kalbas-ambiance.jpg" alt="Ambiance Kalbas' — bols en terrasse" class="ambiance-slide active">
+      <img src="kalbas-ambiance2.jpg" alt="Ambiance Kalbas' — bol et boisson fraîche" class="ambiance-slide">
+      <img src="kalbas-ambiance3.jpg" alt="Ambiance Kalbas' — plateau et boissons" class="ambiance-slide">
+      <div class="ambiance-overlay">
+        <div>
+          <div class="ambiance-title" id="amb-caption-title">Comptoir caribéen · Châtelet</div>
+          <div class="ambiance-sub" id="amb-caption-sub">Préparé minute, prêt à emporter sans attente</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div class="ambiance-dots" id="amb-dots">
+            <button type="button" class="amb-dot active" aria-label="Visuel 1" onclick="goAmbiance(0)"></button>
+            <button type="button" class="amb-dot" aria-label="Visuel 2" onclick="goAmbiance(1)"></button>
+            <button type="button" class="amb-dot" aria-label="Visuel 3" onclick="goAmbiance(2)"></button>
+          </div>
+          <button type="button" class="ambiance-pill" onclick="document.querySelector('.cat-bar').scrollIntoView({behavior:'smooth'})">La carte &darr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-bar">
+      <div class="quick-status">
+        <span class="live-dot" id="live-dot"></span>
+        <span id="live-txt">Retrait ouvert</span>
+      </div>
+      <div class="quick-meta">12h–15h · 18h–21h30 · CB / Titres-Resto / Yavin</div>
+    </div>
+
+    <div class="pause-alert" id="pause-alert">
+      Commandes temporairement en pause. Réessayez dans quelques minutes.
+    </div>
+
+    <div class="cat-bar">
+      <button class="cat-chip active" data-cat="ALL" onclick="setCat('ALL')">Tout</button>
+      <button class="cat-chip" data-cat="Menus" onclick="setCat('Menus')">Menus</button>
+      <button class="cat-chip" data-cat="Plats" onclick="setCat('Plats')">Plats</button>
+      <button class="cat-chip" data-cat="Boissons" onclick="setCat('Boissons')">Boissons</button>
+      <button class="cat-chip" data-cat="Desserts" onclick="setCat('Desserts')">Desserts</button>
+    </div>
+
+    <div id="menu-list"></div>
+  </main>
+
+  <!-- KITCHEN VIEW -->
+  <section class="wrap view-sec" id="view-kitchen">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="font-size:18px;color:var(--forest);">Cuisine &amp; comptoir</h2>
+      <button class="tab-btn" onclick="loadAllData()">Actualiser</button>
+    </div>
+    <div id="kitchen-orders"></div>
+  </section>
+
+  <!-- ADMIN VIEW -->
+  <section class="wrap view-sec" id="view-admin">
+    <h2 style="font-size:18px;color:var(--forest);margin-bottom:10px;">Pilotage &amp; Yavin</h2>
+
+    <div class="box-card">
+      <div class="grp-lbl">Service &amp; encaissement Yavin</div>
+      <div class="sw-row">
+        <div>
+          <strong>Pause commandes</strong>
+          <div style="font-size:12px;color:var(--muted);">Suspend temporairement le panier</div>
+        </div>
+        <input type="checkbox" id="sw-pause" onchange="updateSetting('is_paused', this.checked)" style="width:20px;height:20px;">
+      </div>
+      <div class="sw-row">
+        <div>
+          <strong>Paiement en ligne Yavin</strong>
+          <div style="font-size:12px;color:var(--muted);">Active le règlement CB en ligne à la validation</div>
+        </div>
+        <input type="checkbox" id="sw-yavin" onchange="updateSetting('yavin_online_enabled', this.checked)" style="width:20px;height:20px;">
+      </div>
+      <div class="sw-row">
+        <div>
+          <strong>Code KALBAS27 (-2,00 €)</strong>
+          <div style="font-size:12px;color:var(--muted);">Sur Menus ou Kalbas' XL</div>
+        </div>
+        <input type="checkbox" id="sw-promo" checked onchange="updateSetting('promo_active', this.checked)" style="width:20px;height:20px;">
+      </div>
+    </div>
+
+    <div class="box-card">
+      <div class="grp-lbl">Disponibilité produits (maj menus auto)</div>
+      <div id="admin-stock"></div>
+    </div>
+  </section>
+
+  <!-- STICKY CART BAR -->
+  <div class="checkout-dock" id="checkout-dock">
+    <div class="checkout-bar" onclick="openCart()">
+      <div>
+        <span class="dock-badge" id="dock-cnt">0</span>
+        <span>Commander</span>
+      </div>
+      <span id="dock-sum">0,00 €</span>
+    </div>
+  </div>
+
+  <!-- CUSTOMIZER MODAL -->
+  <div class="modal-bg" id="opt-modal">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <div>
+          <h3 id="o-title" style="font-size:17px;color:var(--forest);">Produit</h3>
+          <div id="o-sub" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+        <button class="x-btn" onclick="closeOpt()">&times;</button>
+      </div>
+
+      <div id="o-drink-sec" style="display:none;margin-bottom:12px;">
+        <div class="grp-lbl">Boisson incluse</div>
+        <div id="o-drinks"></div>
+      </div>
+
+      <div id="o-dessert-sec" style="display:none;margin-bottom:12px;">
+        <div class="grp-lbl">Dessert inclus</div>
+        <div class="opt-row on"><span>Tiramisu mangue</span><span>Inclus</span></div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div class="grp-lbl">Suppléments</div>
+        <div id="o-extras"></div>
+      </div>
+
+      <button class="cta-full" id="o-btn" onclick="saveOpt()">Ajouter · 0,00 €</button>
+    </div>
+  </div>
+
+  <!-- CART & YAVIN CHECKOUT MODAL -->
+  <div class="modal-bg" id="bag-modal">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3 style="font-size:17px;color:var(--forest);">Panier &amp; retrait</h3>
+        <button class="x-btn" onclick="closeBag()">&times;</button>
+      </div>
+
+      <div id="bag-items"></div>
+
+      <div style="margin-top:10px;">
+        <div class="grp-lbl">Code promo</div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="promo-inp" class="inp-box" placeholder="KALBAS27" autocapitalize="characters">
+          <button type="button" class="tab-btn active" onclick="applyPromo()" style="border-radius:12px;padding:0 15px;">OK</button>
+        </div>
+        <div id="promo-info" style="font-size:12px;margin-top:4px;font-weight:600;"></div>
+      </div>
+
+      <div class="total-panel">
+        <div class="t-line"><span>Sous-total</span><span id="t-sub">0,00 €</span></div>
+        <div class="t-line" id="t-disc-line" style="display:none;color:var(--ok);font-weight:700;">
+          <span>Remise (<span id="t-code"></span>)</span>
+          <span id="t-disc">-0,00 €</span>
+        </div>
+        <div class="t-line final"><span>Total</span><span id="t-tot">0,00 €</span></div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <div class="grp-lbl">Créneau de retrait</div>
+        <select id="slot-sel" class="sel-box"></select>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div>
+          <div class="grp-lbl">Prénom *</div>
+          <input type="text" id="c-name" class="inp-box" placeholder="Prénom">
+        </div>
+        <div>
+          <div class="grp-lbl">Mobile *</div>
+          <input type="tel" id="c-phone" class="inp-box" placeholder="06 00 00 00 00">
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div class="grp-lbl">Règlement Yavin</div>
+        <div id="yavin-choices"></div>
+      </div>
+
+      <button class="cta-full" id="pay-submit-btn" onclick="placeOrder()">Valider la commande</button>
+    </div>
+  </div>
+
+  <!-- ORDER CONFIRMED MODAL -->
+  <div class="modal-bg" id="ok-modal">
+    <div class="modal-sheet" style="text-align:center;">
+      <h3 style="font-size:19px;color:var(--forest);margin-bottom:6px;">Commande envoyée</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">
+        N° <strong id="ok-num" style="color:var(--accent);"></strong> · Retrait à <strong id="ok-slot" style="color:var(--forest);"></strong>
+      </p>
+      <div class="box-card" style="font-size:12.5px;color:var(--forest);">
+        Comptoir <strong>Kalbas'</strong> (Passage des Lingères) · Paiement <strong id="ok-pay-label"></strong>
+      </div>
+      <button class="cta-full" onclick="document.getElementById('ok-modal').classList.remove('open')">Retour à la carte</button>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://zzmjuvggqgxhohuctyie.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_N-6G7b-oYGbx6ly-ofa4AQ_3qDAAacs";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const FALLBACK_PRODUCTS = [
+      { id: 'menu-poulet-boisson', category: 'Menus', name: "Menu Kalbas' poulet + boisson", description: "Poulet mariné, riz créole, haricots rouges + boisson", price: 14.20, image: 'kalbas_menu_poulet.jpg', has_drink: true, has_dessert: false, is_kalbas_bowl: true, available: true, sort_order: 1 },
+      { id: 'menu-vege-boisson', category: 'Menus', name: "Menu Kalbas' végétarien + boisson", description: "Émincé végétal, accras, riz créole, haricots rouges + boisson", price: 14.20, image: 'kalbas_menu_vege.jpg', has_drink: true, has_dessert: false, is_kalbas_bowl: true, available: true, sort_order: 2 },
+      { id: 'menu-poulet-complet', category: 'Menus', name: "Menu Kalbas' poulet + boisson + dessert", description: "Poulet mariné, riz créole, haricots rouges + boisson + tiramisu mangue", price: 17.80, image: 'kalbas_menu_poulet.jpg', has_drink: true, has_dessert: true, is_kalbas_bowl: true, available: true, sort_order: 3 },
+      { id: 'menu-vege-complet', category: 'Menus', name: "Menu Kalbas' végétarien + boisson + dessert", description: "Émincé végétal, accras, riz créole, haricots rouges + boisson + tiramisu mangue", price: 17.80, image: 'kalbas_menu_vege.jpg', has_drink: true, has_dessert: true, is_kalbas_bowl: true, available: true, sort_order: 4 },
+      { id: 'menu-sandwich-peyi', category: 'Menus', name: "Menu Sandwich Peyi poulet", description: "Sandwich Peyi poulet + patates douces + boisson", price: 14.00, image: 'kalbas_menu_sandwich.jpg', has_drink: true, has_dessert: false, is_kalbas_bowl: false, available: true, sort_order: 5 },
+      { id: 'plat-kalbas-poulet', category: 'Plats', name: "Kalbas' poulet", description: "Poulet mariné, riz créole, haricots rouges", price: 12.50, image: 'kalbas_poulet.jpg', has_drink: false, has_dessert: false, is_kalbas_bowl: true, available: true, sort_order: 6 },
+      { id: 'plat-kalbas-vege', category: 'Plats', name: "Kalbas' végétarien", description: "Émincé végétal, accras, riz créole, haricots rouges", price: 12.80, image: 'kalbas_vege.jpg', has_drink: false, has_dessert: false, is_kalbas_bowl: true, available: true, sort_order: 7 },
+      { id: 'plat-sandwich-peyi', category: 'Plats', name: "Sandwich Peyi poulet", description: "Pain moelleux, poulet mariné, sauce maison", price: 7.50, image: 'Kalbas_sandwich.jpg', has_drink: false, has_dessert: false, is_kalbas_bowl: false, available: true, sort_order: 8 },
+      { id: 'plat-frites-patates', category: 'Plats', name: "Frites de patates douces", description: "Sauce maison", price: 5.00, image: 'kalbas_frites_patatesdouces.jpg', has_drink: false, has_dessert: false, is_kalbas_bowl: false, available: true, sort_order: 9 },
+      { id: 'boisson-bissap', category: 'Boissons', name: "Bissap maison", description: "Hibiscus &amp; menthe fraîche", price: 3.00, image: 'kalbas_bissap.jpg', has_drink: false, has_dessert: false, is_kalbas_bowl: false, available: true, sort_order: 10 },
+      { id: 'boisson-coca', category: 'Boissons', name: "Coca-Cola (33 cl)", description: "Fraîche", price: 2.50, image: '', has_drink: false, has_dessert: false, is_kalbas_bowl: false, available: true, sort_order: 11 },
+      { id: 'boisson-evian', category: 'Boissons', name: "Evian (50 cl)", description: "Naturelle", price: 2.50, image: '', has_drink: false, has_dessert: false, is_kalbas_bowl: false, available: true, sort_order: 12 },
+      { id: 'boisson-sanpellegrino', category: 'Boissons', name: "San Pellegrino (50 cl)", description: "Gazeuse", price: 2.50, image: '', has_drink: false, has_dessert: false, is_kalbas_bowl: false, available: true, sort_order: 13 },
+      { id: 'dessert-tiramisu', category: 'Desserts', name: "Tiramisu mangue", description: "Mangue fraîche", price: 5.00, image: 'kalbas_tiramisu_mangue.jpg', has_drink: false, has_dessert: false, is_kalbas_bowl: false, available: true, sort_order: 14 }
+    ];
+
+    const INCLUDED_DRINKS = [
+      { productId: 'boisson-bissap', name: 'Bissap maison' },
+      { productId: 'boisson-coca', name: 'Coca-Cola (33 cl)' },
+      { productId: 'boisson-evian', name: 'Evian (50 cl)' },
+      { productId: 'boisson-sanpellegrino', name: 'San Pellegrino (50 cl)' }
+    ];
+
+    const EXTRAS = [
+      { id: 'xl', name: "Portion Kalbas' XL", price: 2.00, onlyKalbas: true },
+      { id: 'bananes', name: 'Bananes plantains', price: 2.00, onlyKalbas: false },
+      { id: 'piment', name: 'Sauce piment maison', price: 0.80, onlyKalbas: false }
+    ];
+
+    let products = [...FALLBACK_PRODUCTS];
+    let orders = [];
+    let settings = { is_paused: false, max_orders_per_slot: 5, promo_active: true, promo_code: 'KALBAS27', promo_amount: 2.00, yavin_online_enabled: false };
+    let curCat = 'ALL';
+    let cart = [];
+    let appliedPromo = null;
+    let payMode = 'yavin_counter';
+    let editProd = null;
+    let pickDrink = '';
+    let pickExtras = [];
+
+    const eur = v => Number(v || 0).toFixed(2).replace('.', ',') + ' €';
+
+    function drinksAvail() {
+      return INCLUDED_DRINKS.map(d => {
+        const p = products.find(x => x.id === d.productId);
+        return { ...d, available: p ? !!p.available : true };
+      });
+    }
+
+    async function loadAllData() {
+      try {
+        const [pRes, sRes, oRes] = await Promise.all([
+          db.from('products').select('*').order('sort_order', { ascending: true }),
+          db.from('settings').select('*').eq('id', 1).maybeSingle(),
+          db.from('orders').select('*').order('created_at', { ascending: false }).limit(50)
+        ]);
+        if (pRes.data && pRes.data.length) products = pRes.data;
+        if (sRes.data) settings = { ...settings, ...sRes.data };
+        if (oRes.data) orders = oRes.data;
+      } catch (e) {}
+      if (settings.yavin_online_enabled && payMode === 'yavin_counter') payMode = 'yavin_online';
+      if (!settings.yavin_online_enabled && payMode === 'yavin_online') payMode = 'yavin_counter';
+      renderTopStatus();
+      renderMenu();
+      renderKitchen();
+      renderAdmin();
+    }
+
+    function subscribeRealtime() {
+      db.channel('kalbas-sync')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => loadAllData())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadAllData())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'settings' }, () => loadAllData())
+        .subscribe();
+    }
+
+    function renderTopStatus() {
+      document.getElementById('live-dot').classList.toggle('paused', !!settings.is_paused);
+      document.getElementById('live-txt').textContent = settings.is_paused ? 'En pause' : 'Retrait ouvert';
+      document.getElementById('pause-alert').style.display = settings.is_paused ? 'block' : 'none';
+    }
+
+    function setCat(cat) {
+      curCat = cat;
+      document.querySelectorAll('.cat-chip').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const cats = curCat === 'ALL' ? ['Menus', 'Plats', 'Boissons', 'Desserts'] : [curCat];
+      let out = '';
+      cats.forEach(c => {
+        const list = products.filter(p => p.category === c);
+        if (!list.length) return;
+        out += `<div class="sec-label">${c}</div><div class="prod-grid">`;
+        list.forEach(p => {
+          const thumb = p.image ? `<img src="${p.image}" alt="${p.name}" onerror="this.parentElement.textContent='K''">` : `K'`;
+          const ctrl = !p.available
+            ? `<span class="rupture-pill">Épuisé</span>`
+            : `<button class="add-pill" onclick="openOpt('${p.id}')">+ Ajouter</button>`;
+          out += `
+            <div class="prod-row ${!p.available ? 'off' : ''}">
+              <div class="prod-thumb">${thumb}</div>
+              <div class="prod-main">
+                <div class="prod-title">${p.name}</div>
+                <div class="prod-sub">${p.description || ''}</div>
+              </div>
+              <div class="prod-right">
+                <span class="prod-price">${eur(p.price)}</span>
+                ${ctrl}
+              </div>
+            </div>`;
+        });
+        out += `</div>`;
+      });
+      document.getElementById('menu-list').innerHTML = out;
+    }
+
+    function openOpt(id) {
+      if (settings.is_paused) return alert("Commandes momentanément en pause.");
+      const p = products.find(x => x.id === id);
+      if (!p || !p.available) return;
+      if (!p.has_drink && !p.has_dessert && p.is_kalbas_bowl !== true && p.category !== 'Menus') {
+        addItem({ productId: p.id, name: p.name, category: p.category, is_kalbas_bowl: p.is_kalbas_bowl, unitPrice: Number(p.price), drink: null, extras: [], qty: 1 });
+        return;
+      }
+      editProd = p;
+      pickExtras = [];
+      const firstOk = drinksAvail().find(d => d.available);
+      pickDrink = firstOk ? firstOk.name : '';
+      document.getElementById('o-title').textContent = p.name;
+      document.getElementById('o-sub').textContent = p.description || '';
+      document.getElementById('o-drink-sec').style.display = p.has_drink ? 'block' : 'none';
+      document.getElementById('o-dessert-sec').style.display = p.has_dessert ? 'block' : 'none';
+      paintDrinks();
+      paintExtras();
+      paintOptBtn();
+      document.getElementById('opt-modal').classList.add('open');
+    }
+
+    function paintDrinks() {
+      document.getElementById('o-drinks').innerHTML = drinksAvail().map(d => {
+        if (!d.available) return `<div class="opt-row locked"><span>${d.name}</span><span class="rupture-pill">Épuisé</span></div>`;
+        const on = pickDrink === d.name;
+        return `<div class="opt-row ${on ? 'on' : ''}" onclick="pickDrink='${d.name.replace(/'/g, "\'")}';paintDrinks();paintOptBtn();"><span>${d.name}</span><span>${on ? '✓' : ''}</span></div>`;
+      }).join('');
+    }
+
+    function paintExtras() {
+      const list = EXTRAS.filter(e => !e.onlyKalbas || editProd.is_kalbas_bowl);
+      document.getElementById('o-extras').innerHTML = list.map(e => {
+        const on = pickExtras.some(x => x.id === e.id);
+        return `<div class="opt-row ${on ? 'on' : ''}" onclick="toggleEx('${e.id}')"><span>${e.name}</span><span>+${eur(e.price)}</span></div>`;
+      }).join('');
+    }
+
+    function toggleEx(id) {
+      const ex = EXTRAS.find(x => x.id === id);
+      const idx = pickExtras.findIndex(x => x.id === id);
+      if (idx > -1) pickExtras.splice(idx, 1); else pickExtras.push(ex);
+      paintExtras(); paintOptBtn();
+    }
+
+    function paintOptBtn() {
+      const btn = document.getElementById('o-btn');
+      if (editProd.has_drink && !pickDrink) { btn.disabled = true; btn.textContent = "Aucune boisson disponible"; return; }
+      btn.disabled = false;
+      const tot = Number(editProd.price) + pickExtras.reduce((a, b) => a + b.price, 0);
+      btn.textContent = `Ajouter · ${eur(tot)}`;
+    }
+
+    function closeOpt() { document.getElementById('opt-modal').classList.remove('open'); editProd = null; }
+
+    function saveOpt() {
+      if (!editProd || (editProd.has_drink && !pickDrink)) return;
+      const tot = Number(editProd.price) + pickExtras.reduce((a, b) => a + b.price, 0);
+      addItem({ productId: editProd.id, name: editProd.name, category: editProd.category, is_kalbas_bowl: editProd.is_kalbas_bowl, unitPrice: tot, drink: editProd.has_drink ? pickDrink : null, extras: [...pickExtras], qty: 1 });
+      closeOpt();
+    }
+
+    function addItem(item) {
+      const key = JSON.stringify({ id: item.productId, d: item.drink, e: item.extras.map(x => x.id).sort() });
+      const ex = cart.find(c => c.key === key);
+      if (ex) ex.qty += 1; else cart.push({ ...item, key });
+      refreshDock();
+    }
+
+    function stepCart(i, d) {
+      cart[i].qty += d;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      refreshDock(); renderBag();
+    }
+
+    function promoEligible() {
+      return cart.some(i => i.category === 'Menus' || (i.is_kalbas_bowl && (i.extras || []).some(e => e.id === 'xl')));
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promo-inp').value.trim().toUpperCase();
+      const info = document.getElementById('promo-info');
+      const target = (settings.promo_code || 'KALBAS27').toUpperCase();
+      if (!settings.promo_active) { appliedPromo = null; info.style.color = 'var(--danger)'; info.textContent = "Code inactif."; return renderBag(); }
+      if (code !== target) { appliedPromo = null; info.style.color = 'var(--danger)'; info.textContent = "Code invalide."; return renderBag(); }
+      if (!promoEligible()) { appliedPromo = null; info.style.color = 'var(--danger)'; info.textContent = "Valable sur Menu ou Kalbas' XL."; return renderBag(); }
+      appliedPromo = target;
+      info.style.color = 'var(--ok)';
+      info.textContent = `${target} : -${eur(settings.promo_amount)}`;
+      renderBag();
+    }
+
+    function calcAmounts() {
+      const sub = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      let disc = 0;
+      if (appliedPromo && settings.promo_active && promoEligible()) disc = Math.min(sub, Number(settings.promo_amount || 2));
+      else appliedPromo = null;
+      return { sub, disc, tot: Math.max(0, sub - disc) };
+    }
+
+    function refreshDock() {
+      const qty = cart.reduce((s, i) => s + i.qty, 0);
+      const { tot } = calcAmounts();
+      const dock = document.getElementById('checkout-dock');
+      const onClient = document.getElementById('view-client').classList.contains('active');
+      dock.style.display = (onClient && qty > 0) ? 'block' : 'none';
+      document.getElementById('dock-cnt').textContent = qty;
+      document.getElementById('dock-sum').textContent = eur(tot);
+    }
+
+    function openCart() {
+      const sel = document.getElementById('slot-sel');
+      let opts = '';
+      [[12,0,14,45,'Midi'],[18,0,21,15,'Soir']].forEach(([sh,sm,eh,em,lbl]) => {
+        let h=sh, m=sm;
+        while (h < eh || (h === eh && m <= em)) {
+          const s = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+          const full = orders.filter(o => o.pickup_slot === s && o.status !== 'done').length >= (settings.max_orders_per_slot || 5);
+          opts += `<option value="${s}" ${full?'disabled':''}>${lbl} · ${s} ${full?'(Complet)':''}</option>`;
+          m += 15; if (m >= 60) { m = 0; h++; }
+        }
+      });
+      sel.innerHTML = opts;
+      paintYavin(); renderBag();
+      document.getElementById('bag-modal').classList.add('open');
+    }
+
+    function closeBag() { document.getElementById('bag-modal').classList.remove('open'); }
+
+    function paintYavin() {
+      let h = '';
+      if (settings.yavin_online_enabled) {
+        h += `<div class="opt-row ${payMode==='yavin_online'?'on':''}" onclick="payMode='yavin_online';paintYavin();paintSubmitLabel();"><span>Payer en ligne (Yavin CB)</span><span>${payMode==='yavin_online'?'✓':''}</span></div>`;
+      }
+      h += `<div class="opt-row ${payMode==='yavin_counter'?'on':''}" onclick="payMode='yavin_counter';paintYavin();paintSubmitLabel();"><span>Comptoir Yavin (CB &amp; Titres-Resto)</span><span>${payMode==='yavin_counter'?'✓':''}</span></div>`;
+      document.getElementById('yavin-choices').innerHTML = h;
+      paintSubmitLabel();
+    }
+
+    function paintSubmitLabel() {
+      const { tot } = calcAmounts();
+      const btn = document.getElementById('pay-submit-btn');
+      btn.textContent = settings.yavin_online_enabled && payMode === 'yavin_online'
+        ? `Payer ${eur(tot)} avec Yavin`
+        : `Valider · ${eur(tot)} au comptoir`;
+    }
+
+    function renderBag() {
+      const box = document.getElementById('bag-items');
+      box.innerHTML = cart.length ? cart.map((i, idx) => {
+        const meta = [i.drink, ...(i.extras||[]).map(e=>e.name)].filter(Boolean).join(' · ');
+        return `<div class="line-item"><div><div style="font-weight:700;font-size:13.5px;">${i.name}</div>${meta?`<div style="font-size:11.5px;color:var(--muted);">${meta}</div>`:''}<div style="font-size:13px;font-weight:800;color:var(--accent);">${eur(i.unitPrice*i.qty)}</div></div><div class="qty-box"><button onclick="stepCart(${idx},-1)">−</button><span style="font-size:13px;font-weight:700;">${i.qty}</span><button onclick="stepCart(${idx},1)">+</button></div></div>`;
+      }).join('') : `<p style="text-align:center;color:var(--muted);">Panier vide.</p>`;
+      const { sub, disc, tot } = calcAmounts();
+      document.getElementById('t-sub').textContent = eur(sub);
+      document.getElementById('t-disc-line').style.display = disc > 0 ? 'flex' : 'none';
+      document.getElementById('t-code').textContent = appliedPromo || '';
+      document.getElementById('t-disc').textContent = `-${eur(disc)}`;
+      document.getElementById('t-tot').textContent = eur(tot);
+      document.getElementById('pay-submit-btn').disabled = !cart.length || !!settings.is_paused;
+      paintSubmitLabel();
+      refreshDock();
+    }
+
+    async function placeOrder() {
+      const name = document.getElementById('c-name').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      const slot = document.getElementById('slot-sel').value;
+      if (!name || !phone) return alert("Prénom et mobile requis.");
+
+      const btn = document.getElementById('pay-submit-btn');
+      btn.disabled = true;
+      btn.textContent = "Traitement...";
+
+      const { sub, disc, tot } = calcAmounts();
+      const num = 'K-' + Math.floor(100 + Math.random() * 900);
+      const isOnline = !!(settings.yavin_online_enabled && payMode === 'yavin_online');
+
+      const row = {
+        order_number: num,
+        customer_name: name,
+        customer_phone: phone,
+        pickup_slot: slot,
+        items: cart,
+        subtotal: sub,
+        promo_code: disc > 0 ? appliedPromo : null,
+        discount: disc,
+        total: tot,
+        payment_method: isOnline ? 'yavin_online' : 'yavin_counter',
+        payment_status: isOnline ? 'paid' : 'unpaid',
+        status: 'new'
+      };
+
+      try { await db.from('orders').insert([row]); } catch (e) { orders.unshift({ ...row, id: Date.now() }); }
+
+      cart = []; appliedPromo = null;
+      document.getElementById('promo-inp').value = '';
+      document.getElementById('promo-info').textContent = '';
+      refreshDock(); closeBag();
+
+      document.getElementById('ok-num').textContent = num;
+      document.getElementById('ok-slot').textContent = slot;
+      document.getElementById('ok-pay-label').textContent = isOnline ? `Payé Yavin (${eur(tot)})` : `À régler Yavin (${eur(tot)})`;
+      document.getElementById('ok-modal').classList.add('open');
+
+      btn.disabled = false;
+      loadAllData();
+    }
+
+    function switchView(v) {
+      document.querySelectorAll('.view-sec').forEach(p => p.classList.remove('active'));
+      document.getElementById(`view-${v}`).classList.add('active');
+      ['client','kitchen','admin'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('active', t === v));
+      refreshDock();
+    }
+
+    function renderKitchen() {
+      const active = orders.filter(o => o.status !== 'done');
+      const badge = document.getElementById('kitchen-cnt');
+      badge.style.display = active.length ? 'inline-block' : 'none';
+      badge.textContent = active.length;
+      document.getElementById('kitchen-orders').innerHTML = orders.length ? orders.map(o => {
+        const lines = (o.items||[]).map(i => `<div><strong>${i.qty}× ${i.name}</strong> ${i.drink?`· ${i.drink}`:''}</div>`).join('');
+        const act = o.status === 'new' ? `<button class="add-pill" onclick="setOrd('${o.id}','ready')">Prêt</button>` : o.status === 'ready' ? `<button class="add-pill" style="background:var(--forest);" onclick="setOrd('${o.id}','done')">Remis ✓</button>` : `<span style="font-size:12px;color:var(--muted);">Terminée</span>`;
+        const pTag = o.payment_status === 'paid' ? `Payé Yavin · ${eur(o.total)}` : `À régler Yavin · ${eur(o.total)}`;
+        return `<div class="box-card"><div style="display:flex;justify-content:space-between;"><strong>${o.order_number} · ${o.pickup_slot}</strong><span style="font-size:12px;font-weight:800;color:var(--accent);">${pTag}</span></div><div style="font-size:12px;color:var(--muted);margin-bottom:6px;">${o.customer_name} (${o.customer_phone})</div><div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 0;margin-bottom:8px;">${lines}</div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;color:var(--muted);">${o.status}</span>${act}</div></div>`;
+      }).join('') : `<div class="box-card" style="color:var(--muted);text-align:center;">Aucune commande.</div>`;
+    }
+
+    async function setOrd(id, st) {
+      const upd = { status: st };
+      if (st === 'done') upd.payment_status = 'paid';
+      try { await db.from('orders').update(upd).eq('id', id); } catch (e) {}
+      const o = orders.find(x => String(x.id) === String(id));
+      if (o) Object.assign(o, upd);
+      renderKitchen();
+    }
+
+    function renderAdmin() {
+      document.getElementById('sw-pause').checked = !!settings.is_paused;
+      document.getElementById('sw-yavin').checked = !!settings.yavin_online_enabled;
+      document.getElementById('sw-promo').checked = !!settings.promo_active;
+      document.getElementById('admin-stock').innerHTML = products.map(p => `
+        <div class="sw-row"><div><strong>${p.name}</strong><div style="font-size:12px;color:var(--muted);">${p.category}</div></div><input type="checkbox" ${p.available?'checked':''} onchange="setStock('${p.id}',this.checked)" style="width:20px;height:20px;"></div>
+      `).join('');
+    }
+
+    async function updateSetting(k, v) { settings[k] = v; renderTopStatus(); try { await db.from('settings').update({ [k]: v }).eq('id', 1); } catch (e) {} }
+    async function setStock(id, v) { const p = products.find(x => x.id === id); if (p) p.available = v; renderMenu(); try { await db.from('products').update({ available: v }).eq('id', id); } catch (e) {} }
+
+
+    const ambSlidesMeta = [
+      { title: "Comptoir caribéen · Châtelet", sub: "Préparé minute, prêt à emporter sans attente" },
+      { title: "Bols frais & boissons", sub: "À récupérer au comptoir sans faire la queue" },
+      { title: "Service midi & soir", sub: "Passage des Lingères · Paris 1er" }
+    ];
+    let ambIdx = 0;
+    let ambTimer = null;
+    let ambPaused = false;
+
+    function goAmbiance(i) {
+      const slides = document.querySelectorAll('#ambiance-carousel .ambiance-slide');
+      const dots = document.querySelectorAll('#amb-dots .amb-dot');
+      if (!slides.length) return;
+      ambIdx = ((i % slides.length) + slides.length) % slides.length;
+      slides.forEach((el, idx) => el.classList.toggle('active', idx === ambIdx));
+      dots.forEach((el, idx) => el.classList.toggle('active', idx === ambIdx));
+      const meta = ambSlidesMeta[ambIdx] || ambSlidesMeta[0];
+      document.getElementById('amb-caption-title').textContent = meta.title;
+      document.getElementById('amb-caption-sub').textContent = meta.sub;
+    }
+
+    function pauseAmbiance(flag) {
+      ambPaused = !!flag;
+    }
+
+    function startAmbianceCarousel() {
+      if (ambTimer) clearInterval(ambTimer);
+      ambTimer = setInterval(() => {
+        if (!ambPaused) goAmbiance(ambIdx + 1);
+      }, 3800);
+    }
+
+    startAmbianceCarousel();
+
+    loadAllData();
+    subscribeRealtime();
+  </script>
+</body>
+</html>
