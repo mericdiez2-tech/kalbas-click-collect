@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kalbas' — Cuisine &amp; Gérant</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #14221B;
+      --muted: #5A655F;
+      --line: #E2DBD0;
+      --forest: #132A20;
+      --accent: #E16E41;
+      --r-md: 12px;
+      --r-pill: 999px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 40px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--forest);
+      border-radius: var(--r-pill);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+    .cnt-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: var(--r-pill);
+      margin-left: 4px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 16px; }
+    .box-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .sw-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .sw-row:last-child { border-bottom: none; }
+    .add-pill {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--r-pill);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .inp-box {
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .view-sec { display: none; }
+    .view-sec.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <div id="gate-box" class="wrap" style="max-width:420px;margin-top:48px;">
+    <div class="box-card">
+      <h2 style="margin-bottom:6px;">Accès Équipe &amp; Gérant</h2>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">Saisissez votre code d'accès pour ouvrir Cuisine &amp; Gérant.</p>
+      <div style="display:flex;gap:8px;">
+        <input id="staff-code-inp" type="password" class="inp-box" placeholder="Code d'accès" style="flex:1;">
+        <button class="add-pill" onclick="unlockStaff()">Entrer</button>
+      </div>
+      <div id="gate-err" style="color:#C32F25;font-size:12px;margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <div id="staff-app" style="display:none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <strong>Kalbas' · Back-office</strong>
+        <div class="nav-tabs">
+          <button class="tab-btn active" id="tab-kitchen" onclick="switchView('kitchen')">
+            Cuisine <span class="cnt-badge" id="kitchen-cnt" style="display:none;">0</span>
+          </button>
+          <button class="tab-btn" id="tab-admin" onclick="switchView('admin')">Gérant</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="view-sec active" id="view-kitchen">
+        <div id="kitchen-orders"></div>
+      </section>
+
+      <section class="view-sec" id="view-admin">
+        <div class="box-card">
+          <div class="sw-row">
+            <span>Mettre les commandes en pause</span>
+            <input type="checkbox" id="sw-pause" onchange="updateSetting('is_paused', this.checked)" style="width:20px;height:20px;">
+          </div>
+          <div class="sw-row">
+            <span>Paiement en ligne Yavin actif</span>
+            <input type="checkbox" id="sw-yavin" onchange="updateSetting('yavin_online_enabled', this.checked)" style="width:20px;height:20px;">
+          </div>
+          <div class="sw-row">
+            <span>Code promo actif</span>
+            <input type="checkbox" id="sw-promo" onchange="updateSetting('promo_active', this.checked)" style="width:20px;height:20px;">
+          </div>
+        </div>
+        <div class="box-card" id="admin-stock"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'VOTRE_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'VOTRE_SUPABASE_ANON_KEY';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const STAFF_CODE = 'KALBAS2026';
+
+    const eur = n => Number(n || 0).toFixed(2).replace('.', ',') + ' €';
+    let products = [];
+    let settings = { is_paused: false, yavin_online_enabled: true, promo_active: true };
+    let orders = [];
+
+    function unlockStaff() {
+      const val = document.getElementById('staff-code-inp').value.trim();
+      if (val === STAFF_CODE) {
+        sessionStorage.setItem('kalbas_staff_ok', '1');
+        document.getElementById('gate-box').style.display = 'none';
+        document.getElementById('staff-app').style.display = 'block';
+        loadStaffData();
+        subscribeStaffRealtime();
+      } else {
+        document.getElementById('gate-err').textContent = "Code incorrect.";
+      }
+    }
+
+    if (sessionStorage.getItem('kalbas_staff_ok') === '1') {
+      document.getElementById('gate-box').style.display = 'none';
+      document.getElementById('staff-app').style.display = 'block';
+      loadStaffData();
+      subscribeStaffRealtime();
+    }
+
+    async function loadStaffData() {
+      try {
+        const [{ data: prods }, { data: sets }, { data: ords }] = await Promise.all([
+          db.from('products').select('*').order('id'),
+          db.from('settings').select('*').eq('id', 1).maybeSingle(),
+          db.from('orders').select('*').order('created_at', { ascending: false }).limit(100)
+        ]);
+        if (prods) products = prods;
+        if (sets) settings = { ...settings, ...sets };
+        if (ords) orders = ords;
+      } catch (e) {}
+      renderKitchen();
+      renderAdmin();
+    }
+
+    function subscribeStaffRealtime() {
+      try {
+        db.channel('kalbas-staff')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadStaffData())
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'settings' }, () => loadStaffData())
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => loadStaffData())
+          .subscribe();
+      } catch (e) {}
+    }
+
+    function switchView(v) {
+      document.querySelectorAll('.view-sec').forEach(p => p.classList.remove('active'));
+      document.getElementById(`view-${v}`).classList.add('active');
+      ['kitchen', 'admin'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('active', t === v));
+    }
+
+    function renderKitchen() {
+      const active = orders.filter(o => o.status !== 'done');
+      const badge = document.getElementById('kitchen-cnt');
+      badge.style.display = active.length ? 'inline-block' : 'none';
+      badge.textContent = active.length;
+      document.getElementById('kitchen-orders').innerHTML = orders.length ? orders.map(o => {
+        const lines = (o.items || []).map(i => `<div><strong>${i.qty}× ${i.name}</strong> ${i.drink ? `· ${i.drink}` : ''}</div>`).join('');
+        const act = o.status === 'new'
+          ? `<button class="add-pill" onclick="setOrd('${o.id}','ready')">Prêt</button>`
+          : o.status === 'ready'
+          ? `<button class="add-pill" style="background:var(--forest);" onclick="setOrd('${o.id}','done')">Remis ✓</button>`
+          : `<span style="font-size:12px;color:var(--muted);">Terminée</span>`;
+        const pTag = o.payment_status === 'paid' ? `Payé Yavin · ${eur(o.total)}` : `À régler Yavin · ${eur(o.total)}`;
+        return `<div class="box-card"><div style="display:flex;justify-content:space-between;"><strong>${o.order_number} · ${o.pickup_slot}</strong><span style="font-size:12px;font-weight:800;color:var(--accent);">${pTag}</span></div><div style="font-size:12px;color:var(--muted);margin-bottom:6px;">${o.customer_name} (${o.customer_phone})</div><div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 0;margin-bottom:8px;">${lines}</div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;color:var(--muted);">${o.status}</span>${act}</div></div>`;
+      }).join('') : `<div class="box-card" style="color:var(--muted);text-align:center;">Aucune commande.</div>`;
+    }
+
+    async function setOrd(id, st) {
+      const upd = { status: st };
+      if (st === 'done') upd.payment_status = 'paid';
+      try { await db.from('orders').update(upd).eq('id', id); } catch (e) {}
+      const o = orders.find(x => String(x.id) === String(id));
+      if (o) Object.assign(o, upd);
+      renderKitchen();
+    }
+
+    function renderAdmin() {
+      document.getElementById('sw-pause').checked = !!settings.is_paused;
+      document.getElementById('sw-yavin').checked = !!settings.yavin_online_enabled;
+      document.getElementById('sw-promo').checked = !!settings.promo_active;
+      document.getElementById('admin-stock').innerHTML = products.map(p => `
+        <div class="sw-row"><div><strong>${p.name}</strong><div style="font-size:12px;color:var(--muted);">${p.category}</div></div><input type="checkbox" ${p.available ? 'checked' : ''} onchange="setStock('${p.id}',this.checked)" style="width:20px;height:20px;"></div>
+      `).join('');
+    }
+
+    async function updateSetting(k, v) { settings[k] = v; try { await db.from('settings').update({ [k]: v }).eq('id', 1); } catch (e) {} }
+    async function setStock(id, v) { const p = products.find(x => String(x.id) === String(id)); if (p) p.available = v; try { await db.from('products').update({ available: v }).eq('id', id); } catch (e) {} }
+  </script>
+</body>
+</html>
