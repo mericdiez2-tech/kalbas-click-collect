@@ -46,13 +46,21 @@
     }
 
     .topbar {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 40;
-      background: rgba(247, 245, 240, 0.95);
+      background: linear-gradient(to bottom, rgba(19, 42, 32, 0.72) 0%, rgba(19, 42, 32, 0) 100%);
+      padding: 12px 16px;
+      transition: background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .topbar.scrolled {
+      background: rgba(247, 245, 240, 0.96);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-      padding: 9px 16px;
+      border-bottom-color: var(--line);
     }
 
     .topbar-inner {
@@ -77,6 +85,7 @@
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
     }
 
     .logo-circle svg {
@@ -89,36 +98,42 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
       font-size: 16px;
-      color: var(--forest);
+      color: #FFFFFF;
       display: block;
       line-height: 1.1;
+      transition: color 0.25s ease;
+    }
+
+    .topbar.scrolled .brand-name {
+      color: var(--forest);
     }
 
     .brand-meta {
       font-size: 11.5px;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.88);
       font-weight: 500;
+      transition: color 0.25s ease;
     }
 
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 12px 16px;
+    .topbar.scrolled .brand-meta {
+      color: var(--muted);
     }
 
-    .ambiance-card {
+    /* Carrousel plein écran bord à bord calibré pour voir la carte sans trop scroller */
+    .hero-carousel {
       position: relative;
-      border-radius: var(--r-lg);
+      width: 100%;
+      height: 54dvh;
+      min-height: 310px;
+      max-height: 460px;
       overflow: hidden;
-      border: 1px solid var(--line);
       background: var(--forest);
-      height: 155px;
-      margin-bottom: 10px;
     }
 
-    @media (min-width: 600px) {
-      .ambiance-card {
-        height: 195px;
+    @media (min-width: 768px) {
+      .hero-carousel {
+        height: 60dvh;
+        max-height: 540px;
       }
     }
 
@@ -130,78 +145,110 @@
       object-fit: cover;
       object-position: center 50%;
       opacity: 0;
-      transition: opacity 0.65s ease;
+      transform: scale(1.03);
+      transition: opacity 0.75s ease, transform 4.5s ease;
       display: block;
     }
 
     .ambiance-slide.active {
       opacity: 1;
+      transform: scale(1);
     }
 
     .ambiance-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(19, 42, 32, 0.84) 0%, rgba(19, 42, 32, 0.16) 60%, rgba(19, 42, 32, 0) 100%);
+      background: linear-gradient(
+        to top,
+        rgba(19, 42, 32, 0.88) 0%,
+        rgba(19, 42, 32, 0.28) 45%,
+        rgba(19, 42, 32, 0.18) 100%
+      );
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 20px 16px 22px;
+      color: #fff;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 720px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      padding: 12px 14px;
-      gap: 10px;
-      color: #fff;
+      gap: 12px;
     }
 
     .ambiance-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 15px;
-      line-height: 1.2;
+      font-size: 21px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 600px) {
+      .ambiance-title {
+        font-size: 27px;
+      }
     }
 
     .ambiance-sub {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.88);
-      margin-top: 2px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 4px;
     }
 
     .ambiance-controls {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 9px;
       flex-shrink: 0;
     }
 
     .ambiance-dots {
       display: inline-flex;
-      gap: 5px;
+      gap: 6px;
       align-items: center;
     }
 
     .amb-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       border: none;
       padding: 0;
       background: rgba(255, 255, 255, 0.45);
       cursor: pointer;
+      transition: all 0.25s ease;
     }
 
     .amb-dot.active {
       background: #fff;
-      width: 16px;
+      width: 20px;
       border-radius: 999px;
     }
 
     .ambiance-pill {
       background: var(--accent);
       color: #fff;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 6px 12px;
+      padding: 8px 15px;
       border-radius: var(--r-pill);
       white-space: nowrap;
       border: none;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .ambiance-pill:hover { background: var(--accent-dark); }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 16px;
     }
 
     .quick-bar {
@@ -331,14 +378,23 @@
     }
 
     .prod-main { flex: 1; min-width: 0; }
-    .prod-title { font-size: 14.5px; font-weight: 700; color: var(--forest); }
+    .prod-title { font-size: 14.5px; font-weight: 700; color: var(--forest); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .best-tag {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--r-pill);
+    }
     .prod-sub {
       font-size: 12px;
       color: var(--muted);
-      white-space: nowrap;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .prod-right {
@@ -563,7 +619,7 @@
 </head>
 <body>
 
-  <header class="topbar">
+  <header class="topbar" id="site-topbar">
     <div class="topbar-inner">
       <div class="brand" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
         <div class="logo-circle" aria-label="Kalbas'">
@@ -580,14 +636,12 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <div id="pause-alert" class="pause-alert">Les commandes en ligne sont momentanément en pause.</div>
-
-    <div class="ambiance-card" id="ambiance-carousel" onmouseenter="pauseAmbiance(true)" onmouseleave="pauseAmbiance(false)">
-      <img src="kalbas-ambiance.jpg" alt="Ambiance Kalbas'" class="ambiance-slide active">
-      <img src="kalbas-bols.jpg" alt="Bols frais Kalbas'" class="ambiance-slide">
-      <img src="kalbas-comptoir.jpg" alt="Comptoir Kalbas'" class="ambiance-slide">
-      <div class="ambiance-overlay">
+  <section class="hero-carousel" id="ambiance-carousel" onmouseenter="pauseAmbiance(true)" onmouseleave="pauseAmbiance(false)">
+    <img src="kalbas-ambiance.jpg" alt="Ambiance Kalbas'" class="ambiance-slide active">
+    <img src="kalbas-ambiance2.jpg" alt="Bols frais Kalbas'" class="ambiance-slide">
+    <img src="kalbas-ambiance3.jpg" alt="Comptoir Kalbas'" class="ambiance-slide">
+    <div class="ambiance-overlay">
+      <div class="hero-inner">
         <div>
           <div class="ambiance-title" id="amb-caption-title">Comptoir caribéen · Châtelet</div>
           <div class="ambiance-sub" id="amb-caption-sub">Préparé minute, prêt à emporter sans attente</div>
@@ -598,10 +652,14 @@
             <button class="amb-dot" onclick="goAmbiance(1)" aria-label="Slide 2"></button>
             <button class="amb-dot" onclick="goAmbiance(2)" aria-label="Slide 3"></button>
           </div>
-          <button class="ambiance-pill" onclick="document.getElementById('menu-list').scrollIntoView({ behavior: 'smooth' })">Voir la carte</button>
+          <button class="ambiance-pill" onclick="document.getElementById('menu-anchor').scrollIntoView({ behavior: 'smooth' })">Commander</button>
         </div>
       </div>
     </div>
+  </section>
+
+  <main class="wrap" id="menu-anchor">
+    <div id="pause-alert" class="pause-alert">Les commandes en ligne sont momentanément en pause.</div>
 
     <div class="quick-bar">
       <div class="quick-status">
@@ -638,7 +696,7 @@
       </div>
       <div id="o-dessert-sec" style="display:none;margin-bottom:14px;">
         <div class="grp-lbl">Dessert inclus</div>
-        <div class="opt-row on"><span>Flan coco maison</span><span>Inclus</span></div>
+        <div class="opt-row on"><span>Dessert maison du jour</span><span>Inclus</span></div>
       </div>
       <div style="margin-bottom:16px;">
         <div class="grp-lbl">Suppléments</div>
@@ -697,19 +755,174 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'VOTRE_SUPABASE_URL';
-    const SUPABASE_ANON_KEY = 'VOTRE_SUPABASE_ANON_KEY';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const SUPABASE_URL = 'https://zzmjuvggqgxhohuctyie.supabase.co';
+    const SUPABASE_ANON_KEY = 'REMPLACEZ_PAR_VOTRE_CLE_ANON_SUPABASE';
+    const hasSupabaseKey = SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('REMPLACEZ');
+    const db = hasSupabaseKey ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    /* Carte complète intégrée (s'affiche immédiatement même sans connexion Supabase) */
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        name: "Kalbas' Poulet Rôti",
+        category: "Plats",
+        description: "Poulet mariné aux épices douces, riz parfumé, haricots rouges, banane plantain dorée et sauce chien maison.",
+        price: 12.50,
+        available: true,
+        is_kalbas_bowl: true,
+        has_drink: false,
+        has_dessert: false,
+        bestseller: true,
+        image_url: "kalbas_poulet.jpg"
+      },
+      {
+        id: 2,
+        name: "Kalbas' Végé Tropical",
+        category: "Plats",
+        description: "Giraumon rôti, avocat frais, haricots rouges mijotés, riz coco, banane plantain et vinaigrette passion.",
+        price: 11.50,
+        available: true,
+        is_kalbas_bowl: true,
+        has_drink: false,
+        has_dessert: false,
+        bestseller: false,
+        image_url: "kalbas_vege.jpg"
+      },
+      {
+        id: 3,
+        name: "Bokits / Sandwich Kalbas'",
+        category: "Plats",
+        description: "Pain chaud maison garni de poulet effiloché, crudités croquantes, avocat et sauce créole légèrement relevée.",
+        price: 9.50,
+        available: true,
+        is_kalbas_bowl: false,
+        has_drink: false,
+        has_dessert: false,
+        bestseller: false,
+        image_url: "Kalbas_sandwich.jpg"
+      },
+      {
+        id: 4,
+        name: "Menu Kalbas' Poulet",
+        category: "Menus",
+        description: "Kalbas' Poulet Rôti + Boisson maison au choix (Bissap ou Gingembre) + Dessert maison.",
+        price: 15.90,
+        available: true,
+        is_kalbas_bowl: true,
+        has_drink: true,
+        has_dessert: true,
+        bestseller: true,
+        image_url: "kalbas_menu_poulet.jpg"
+      },
+      {
+        id: 5,
+        name: "Menu Kalbas' Végé",
+        category: "Menus",
+        description: "Kalbas' Végé Tropical + Boisson maison au choix + Dessert maison.",
+        price: 14.90,
+        available: true,
+        is_kalbas_bowl: true,
+        has_drink: true,
+        has_dessert: true,
+        bestseller: false,
+        image_url: "kalbas_menu_vege.jpg"
+      },
+      {
+        id: 6,
+        name: "Menu Sandwich Kalbas'",
+        category: "Menus",
+        description: "Sandwich Kalbas' + Frites de patate douce + Boisson maison au choix.",
+        price: 13.50,
+        available: true,
+        is_kalbas_bowl: false,
+        has_drink: true,
+        has_dessert: false,
+        bestseller: false,
+        image_url: "kalbas_menu_sandwich.jpg"
+      },
+      {
+        id: 7,
+        name: "Frites de Patate Douce",
+        category: "Accompagnements",
+        description: "Portion croustillante de patates douces dorées, fleur de sel et sauce maison.",
+        price: 4.50,
+        available: true,
+        is_kalbas_bowl: false,
+        has_drink: false,
+        has_dessert: false,
+        bestseller: false,
+        image_url: "kalbas_frites_patate.jpg"
+      },
+      {
+        id: 8,
+        name: "Tiramisu Mangue-Passion",
+        category: "Desserts",
+        description: "Crème onctueuse mascarpone vanillée, coulis mangue-passion frais et biscuit spéculoos.",
+        price: 4.90,
+        available: true,
+        is_kalbas_bowl: false,
+        has_drink: false,
+        has_dessert: false,
+        bestseller: false,
+        image_url: "kalbas_tiramisu_mangue.jpg"
+      },
+      {
+        id: 9,
+        name: "Jus de Bissap Maison (33cl)",
+        category: "Boissons",
+        description: "Infusion glacée de fleurs d'hibiscus, menthe fraîche et touche de vanille.",
+        price: 3.50,
+        available: true,
+        is_kalbas_bowl: false,
+        has_drink: false,
+        has_dessert: false,
+        bestseller: false,
+        image_url: "kalbas_bissap.jpg"
+      },
+      {
+        id: 10,
+        name: "Jus de Goyave / Passion (33cl)",
+        category: "Boissons",
+        description: "Nectar exotique frais servi bien glacé.",
+        price: 3.50,
+        available: true,
+        is_kalbas_bowl: false,
+        has_drink: false,
+        has_dessert: false,
+        bestseller: false,
+        image_url: "kalbas_bissap.jpg"
+      },
+      {
+        id: 11,
+        name: "Eau Pétillante (50cl)",
+        category: "Boissons",
+        description: "Bouteille fraîche.",
+        price: 2.50,
+        available: true,
+        is_kalbas_bowl: false,
+        has_drink: false,
+        has_dessert: false,
+        bestseller: false,
+        image_url: ""
+      }
+    ];
 
     const EXTRAS = [
-      { id: 'xl', name: 'Format XL', price: 3, onlyKalbas: true },
-      { id: 'avocat', name: 'Avocat', price: 1.5, onlyKalbas: false },
-      { id: 'plantain', name: 'Alloco / Plantain', price: 2, onlyKalbas: false }
+      { id: 'xl', name: 'Format XL (+30 % de garniture)', price: 3, onlyKalbas: true },
+      { id: 'avocat', name: 'Supplément Avocat frais', price: 1.5, onlyKalbas: false },
+      { id: 'plantain', name: 'Supplément Alloco / Plantain', price: 2, onlyKalbas: false }
     ];
 
     const eur = n => Number(n || 0).toFixed(2).replace('.', ',') + ' €';
-    let products = [];
-    let settings = { is_paused: false, yavin_online_enabled: true, promo_active: true, promo_code: 'KALBAS27', promo_amount: 2, max_orders_per_slot: 5 };
+    let products = [...DEFAULT_PRODUCTS];
+    let settings = {
+      is_paused: false,
+      yavin_online_enabled: true,
+      promo_active: true,
+      promo_code: 'KALBAS27',
+      promo_amount: 2,
+      max_orders_per_slot: 5
+    };
     let orders = [];
     let cart = [];
     let activeCat = 'Tout';
@@ -719,16 +932,27 @@
     let payMode = 'yavin_counter';
     let appliedPromo = null;
 
+    window.addEventListener('scroll', () => {
+      document.getElementById('site-topbar').classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
     function drinksAvail() {
       const list = products.filter(p => p.category === 'Boissons');
       return list.length ? list : [
-        { name: 'Bissap maison', available: true },
-        { name: 'Jus de goyave', available: true },
-        { name: 'Eau pétillante', available: true }
+        { name: 'Jus de Bissap Maison (33cl)', available: true },
+        { name: 'Jus de Goyave / Passion (33cl)', available: true },
+        { name: 'Eau Pétillante (50cl)', available: true }
       ];
     }
 
     async function loadAllData() {
+      renderTopStatus();
+      renderCats();
+      renderMenu();
+      refreshDock();
+
+      if (!db) return;
+
       try {
         const [{ data: prods }, { data: sets }, { data: ords }] = await Promise.all([
           db.from('products').select('*').order('id'),
@@ -738,14 +962,16 @@
         if (prods && prods.length) products = prods;
         if (sets) settings = { ...settings, ...sets };
         if (ords) orders = ords;
+
+        renderTopStatus();
+        renderCats();
+        renderMenu();
+        refreshDock();
       } catch (e) {}
-      renderTopStatus();
-      renderCats();
-      renderMenu();
-      refreshDock();
     }
 
     function subscribeRealtime() {
+      if (!db) return;
       try {
         db.channel('kalbas-public')
           .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadAllData())
@@ -763,14 +989,14 @@
     }
 
     function renderCats() {
-      const cats = ['Tout', ...new Set(products.filter(p => p.category !== 'Boissons').map(p => p.category))];
+      const cats = ['Tout', ...new Set(products.map(p => p.category))];
       document.getElementById('cat-bar').innerHTML = cats.map(c =>
-        `<button class="cat-chip ${activeCat === c ? 'active' : ''}" onclick="activeCat='${c.replace(/'/g, "\\'")}';renderCats();renderMenu();">${c}</button>`
+        `<button class="cat-chip ${activeCat === c ? 'active' : ''}" onclick="activeCat='${c.replace(/'/g, "\'")}';renderCats();renderMenu();">${c}</button>`
       ).join('');
     }
 
     function renderMenu() {
-      const list = products.filter(p => p.category !== 'Boissons' && (activeCat === 'Tout' || p.category === activeCat));
+      const list = products.filter(p => activeCat === 'Tout' || p.category === activeCat);
       const groups = [...new Set(list.map(p => p.category))];
       let out = '';
       groups.forEach(g => {
@@ -781,13 +1007,14 @@
             ? `<span class="rupture-pill">Épuisé</span>`
             : `<button class="add-pill" onclick="openOpt('${p.id}')">Ajouter</button>`;
           const thumb = p.image_url
-            ? `<div class="prod-thumb"><img src="${p.image_url}" alt="${p.name}"></div>`
+            ? `<div class="prod-thumb"><img src="${p.image_url}" alt="${p.name}" onerror="this.style.display='none';this.parentNode.textContent='${(p.name || 'K').slice(0, 2).toUpperCase()}'"></div>`
             : `<div class="prod-thumb">${(p.name || 'K').slice(0, 2).toUpperCase()}</div>`;
+          const bestBadge = p.bestseller ? `<span class="best-tag">Best-seller</span>` : '';
           out += `
             <div class="prod-row ${off ? 'off' : ''}">
               ${thumb}
               <div class="prod-main">
-                <div class="prod-title">${p.name}</div>
+                <div class="prod-title">${p.name} ${bestBadge}</div>
                 <div class="prod-sub">${p.description || ''}</div>
               </div>
               <div class="prod-right">
@@ -806,7 +1033,16 @@
       const p = products.find(x => String(x.id) === String(id));
       if (!p || !p.available) return;
       if (!p.has_drink && !p.has_dessert && p.is_kalbas_bowl !== true && p.category !== 'Menus') {
-        addItem({ productId: p.id, name: p.name, category: p.category, is_kalbas_bowl: p.is_kalbas_bowl, unitPrice: Number(p.price), drink: null, extras: [], qty: 1 });
+        addItem({
+          productId: p.id,
+          name: p.name,
+          category: p.category,
+          is_kalbas_bowl: p.is_kalbas_bowl,
+          unitPrice: Number(p.price),
+          drink: null,
+          extras: [],
+          qty: 1
+        });
         return;
       }
       editProd = p;
@@ -827,7 +1063,7 @@
       document.getElementById('o-drinks').innerHTML = drinksAvail().map(d => {
         if (!d.available) return `<div class="opt-row locked"><span>${d.name}</span><span class="rupture-pill">Épuisé</span></div>`;
         const on = pickDrink === d.name;
-        return `<div class="opt-row ${on ? 'on' : ''}" onclick="pickDrink='${d.name.replace(/'/g, "\\'")}';paintDrinks();paintOptBtn();"><span>${d.name}</span><span>${on ? '✓' : ''}</span></div>`;
+        return `<div class="opt-row ${on ? 'on' : ''}" onclick="pickDrink='${d.name.replace(/'/g, "\'")}';paintDrinks();paintOptBtn();"><span>${d.name}</span><span>${on ? '✓' : ''}</span></div>`;
       }).join('');
     }
 
@@ -859,7 +1095,16 @@
     function saveOpt() {
       if (!editProd || (editProd.has_drink && !pickDrink)) return;
       const tot = Number(editProd.price) + pickExtras.reduce((a, b) => a + b.price, 0);
-      addItem({ productId: editProd.id, name: editProd.name, category: editProd.category, is_kalbas_bowl: editProd.is_kalbas_bowl, unitPrice: tot, drink: editProd.has_drink ? pickDrink : null, extras: [...pickExtras], qty: 1 });
+      addItem({
+        productId: editProd.id,
+        name: editProd.name,
+        category: editProd.category,
+        is_kalbas_bowl: editProd.is_kalbas_bowl,
+        unitPrice: tot,
+        drink: editProd.has_drink ? pickDrink : null,
+        extras: [...pickExtras],
+        qty: 1
+      });
       closeOpt();
     }
 
@@ -993,7 +1238,11 @@
         status: 'new'
       };
 
-      try { await db.from('orders').insert([row]); } catch (e) { orders.unshift({ ...row, id: Date.now() }); }
+      if (db) {
+        try { await db.from('orders').insert([row]); } catch (e) { orders.unshift({ ...row, id: Date.now() }); }
+      } else {
+        orders.unshift({ ...row, id: Date.now() });
+      }
 
       cart = []; appliedPromo = null;
       document.getElementById('promo-inp').value = '';
