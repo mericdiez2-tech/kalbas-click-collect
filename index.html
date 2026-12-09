@@ -121,7 +121,6 @@
       color: var(--muted);
     }
 
-    /* Carrousel plein écran bord à bord */
     .hero-carousel {
       position: relative;
       width: 100%;
@@ -483,7 +482,6 @@
       border-radius: var(--r-pill);
     }
 
-    /* Footer & Mentions légales */
     .site-footer {
       max-width: 720px;
       margin: 28px auto 0;
@@ -584,7 +582,6 @@
       .modal-sheet { border-radius: 20px; }
     }
 
-    /* Lightbox photo / détail plat */
     .lightbox-sheet {
       background: var(--surface);
       width: 100%;
@@ -670,7 +667,6 @@
       color: var(--accent-dark);
     }
 
-    /* Blocs structurés du panier */
     .bag-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -1367,13 +1363,11 @@
       } catch (e) {}
     }
 
-    /* Vérifie si un jour donné est fermé (0 = Dimanche, 1 = Lundi) */
     function isClosedDay(dateObj) {
       const dow = dateObj.getDay();
       return dow === 0 || dow === 1;
     }
 
-    /* Génère les créneaux disponibles pour une date précise en excluant les heures déjà passées */
     function getSlotsForDate(dateObj, dayLabel) {
       if (isClosedDay(dateObj)) return [];
       const now = new Date();
@@ -1405,7 +1399,6 @@
       return slots;
     }
 
-    /* Construit les 2 prochains jours d'ouverture ayant des créneaux valides (jamais Dimanche ni Lundi) */
     function buildAvailableDays() {
       const now = new Date();
       const result = [];
@@ -1452,7 +1445,7 @@
         statusTxt.textContent = 'Commandes en pause';
       } else if (closedToday) {
         dot.classList.add('paused');
-        statusTxt.textContent = 'Fermé aujourd'hui · Précommande ouverte';
+        statusTxt.textContent = "Fermé aujourd'hui · Précommande ouverte";
       } else if (todaySlots.length === 0) {
         dot.classList.add('paused');
         statusTxt.textContent = 'Service terminé · Précommande ouverte';
@@ -1504,7 +1497,6 @@
       document.getElementById('menu-list').innerHTML = out;
     }
 
-    /* Lightbox photo / détail plat (accessible en cliquant sur la photo OU le texte du plat) */
     function openPhoto(id) {
       const raw = products.find(x => String(x.id) === String(id));
       if (!raw) return;
@@ -1674,7 +1666,6 @@
       document.getElementById('dock-sum').textContent = eur(tot);
     }
 
-    /* Initialisation dynamique des jours et créneaux valides (horaires passés et Dimanche/Lundi bloqués) */
     function initPickupDays() {
       availableDays = buildAvailableDays();
       const btn0 = document.getElementById('day-first');
@@ -1791,7 +1782,6 @@
         return alert("Le champ N° de téléphone est obligatoire.");
       }
 
-      /* Double vérification côté validation au cas où l'heure aurait tourné pendant la saisie */
       const freshDays = buildAvailableDays();
       const stillValid = freshDays.some(d => d.slots.some(s => s.value === slot && !s.disabled));
       if (!stillValid) {
@@ -1845,7 +1835,6 @@
       loadAllData();
     }
 
-    /* Mentions légales Kalbas' */
     const LEGAL_CONTENT = {
       mentions: {
         title: "Mentions légales — Kalbas'",
