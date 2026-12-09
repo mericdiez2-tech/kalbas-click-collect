@@ -405,8 +405,27 @@
       pointer-events: none;
     }
 
-    .prod-main { flex: 1; min-width: 0; }
-    .prod-title { font-size: 14.5px; font-weight: 700; color: var(--forest); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .prod-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .prod-main:hover .prod-title {
+      color: var(--accent-dark);
+    }
+
+    .prod-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      transition: color 0.2s ease;
+    }
+
     .best-tag {
       background: var(--accent-soft);
       color: var(--accent-dark);
@@ -415,6 +434,7 @@
       padding: 2px 7px;
       border-radius: var(--r-pill);
     }
+
     .prod-sub {
       font-size: 12px;
       color: var(--muted);
@@ -422,24 +442,32 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .prod-right {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
       flex-shrink: 0;
     }
 
-    .prod-price { font-size: 14px; font-weight: 800; color: var(--forest); min-width: 58px; text-align: right; }
+    .prod-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--forest);
+      text-align: right;
+      line-height: 1.1;
+    }
 
     .add-pill {
       background: var(--accent);
       color: #fff;
       border: none;
       border-radius: var(--r-pill);
-      padding: 8px 13px;
+      padding: 7px 14px;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
@@ -556,7 +584,7 @@
       .modal-sheet { border-radius: 20px; }
     }
 
-    /* Lightbox photo plat */
+    /* Lightbox photo / détail plat */
     .lightbox-sheet {
       background: var(--surface);
       width: 100%;
@@ -629,6 +657,70 @@
       letter-spacing: 0.04em;
       color: var(--muted);
       margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .req-hint {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--accent-dark);
+    }
+
+    /* Blocs structurés du panier */
+    .bag-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .bag-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bag-step-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .step-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-toggle-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
     .day-pills {
@@ -639,7 +731,7 @@
     }
 
     .day-pill {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--line);
       border-radius: var(--r-md);
       padding: 9px 10px;
@@ -670,6 +762,10 @@
       font-size: 13.5px;
     }
 
+    .bag-card .opt-row:last-child {
+      margin-bottom: 0;
+    }
+
     .opt-row.on {
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -697,21 +793,58 @@
       padding: 10px 12px;
       border-radius: var(--r-md);
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--bg);
       font-family: inherit;
       font-size: 14px;
     }
 
-    .line-item {
+    .inp-box:focus, .sel-box:focus {
+      outline: none;
+      border-color: var(--accent);
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 10px 12px;
-      margin-bottom: 7px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .field-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .field-lbl .star {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .line-item {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+
+    .line-item:first-child {
+      padding-top: 0;
+    }
+
+    .line-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     .qty-box {
@@ -818,7 +951,7 @@
         <span class="live-dot" id="live-dot"></span>
         <span id="status-txt">Ouvert · Retrait rapide</span>
       </div>
-      <div class="quick-meta" id="prep-txt">Aujourd'hui &amp; Demain · Châtelet</div>
+      <div class="quick-meta" id="prep-txt">Mardi au Samedi · Fermé Dim &amp; Lun</div>
     </div>
 
     <div class="cat-bar" id="cat-bar"></div>
@@ -842,10 +975,10 @@
     </div>
   </div>
 
-  <!-- Lightbox Photo Plat -->
+  <!-- Lightbox Photo / Détail Plat -->
   <div class="modal-bg" id="photo-modal" onclick="if(event.target===this)closePhoto()">
     <div class="lightbox-sheet">
-      <div class="lightbox-img-wrap">
+      <div class="lightbox-img-wrap" id="lb-img-wrap">
         <img id="lb-img" src="" alt="">
         <button class="lightbox-close" onclick="closePhoto()" aria-label="Fermer">×</button>
       </div>
@@ -886,40 +1019,71 @@
   <div class="modal-bg" id="bag-modal" onclick="if(event.target===this)closeBag()">
     <div class="modal-sheet">
       <div class="sheet-head">
-        <h3>Votre panier</h3>
+        <div>
+          <h3>Votre panier</h3>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Finalisez votre commande en 3 étapes</div>
+        </div>
         <button class="x-btn" onclick="closeBag()">×</button>
       </div>
-      <div id="bag-items"></div>
-      <div style="margin:12px 0;">
-        <div class="grp-lbl">Code promo</div>
-        <div style="display:flex;gap:8px;">
-          <input class="inp-box" id="promo-inp" placeholder="Ex : KALBAS27" style="text-transform:uppercase;">
-          <button class="add-pill" onclick="applyPromo()">Appliquer</button>
+
+      <!-- Étape 1 : Articles & Code promo -->
+      <div class="bag-card">
+        <div class="bag-card-head">
+          <span class="bag-step-title"><span class="step-badge">1</span>Votre sélection</span>
+          <button type="button" class="promo-toggle-btn" id="promo-toggle-btn" onclick="togglePromoBox()">Code promo ?</button>
         </div>
-        <div id="promo-info" style="font-size:12px;margin-top:5px;"></div>
-      </div>
-      <div style="margin-bottom:12px;">
-        <div class="grp-lbl">Jour et créneau de retrait</div>
-        <div class="day-pills">
-          <button type="button" class="day-pill on" id="day-today" onclick="selectPickupDay('today')">Aujourd'hui</button>
-          <button type="button" class="day-pill" id="day-tomorrow" onclick="selectPickupDay('tomorrow')">Demain</button>
+        <div id="bag-items"></div>
+        <div id="promo-box" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);">
+          <div style="display:flex;gap:8px;">
+            <input class="inp-box" id="promo-inp" placeholder="Ex : KALBAS27" style="text-transform:uppercase;">
+            <button type="button" class="add-pill" onclick="applyPromo()">Appliquer</button>
+          </div>
+          <div id="promo-info" style="font-size:12px;margin-top:5px;"></div>
         </div>
-        <select class="sel-box" id="slot-sel"></select>
       </div>
-      <div style="margin-bottom:12px;">
-        <div class="grp-lbl">Vos coordonnées</div>
-        <input class="inp-box" id="c-name" placeholder="Prénom" style="margin-bottom:8px;">
-        <input class="inp-box" id="c-phone" type="tel" placeholder="Téléphone mobile (SMS de confirmation)">
+
+      <!-- Étape 2 : Retrait & Coordonnées -->
+      <div class="bag-card">
+        <div class="bag-card-head">
+          <span class="bag-step-title"><span class="step-badge">2</span>Retrait &amp; Coordonnées</span>
+          <span class="req-hint">* Champs obligatoires</span>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="field-lbl">Jour &amp; créneau de retrait <span class="star">*</span></label>
+          <div class="day-pills" id="day-pills-wrap">
+            <button type="button" class="day-pill on" id="day-first" onclick="selectPickupDay(0)">Aujourd'hui</button>
+            <button type="button" class="day-pill" id="day-second" onclick="selectPickupDay(1)">Demain</button>
+          </div>
+          <select class="sel-box" id="slot-sel" required></select>
+          <div id="closed-notice" style="display:none;font-size:12px;color:var(--muted);margin-top:5px;"></div>
+        </div>
+
+        <div class="field-grid">
+          <div>
+            <label class="field-lbl" for="c-name">Nom / Prénom <span class="star">*</span></label>
+            <input class="inp-box" id="c-name" placeholder="Votre nom" required>
+          </div>
+          <div>
+            <label class="field-lbl" for="c-phone">N° de téléphone <span class="star">*</span></label>
+            <input class="inp-box" id="c-phone" type="tel" placeholder="06 00 00 00 00" required>
+          </div>
+        </div>
       </div>
-      <div style="margin-bottom:10px;">
-        <div class="grp-lbl">Mode de paiement</div>
-        <div id="pay-choices"></div>
+
+      <!-- Étape 3 : Règlement & Récapitulatif -->
+      <div class="bag-card" style="margin-bottom:14px;">
+        <div class="bag-card-head">
+          <span class="bag-step-title"><span class="step-badge">3</span>Règlement</span>
+        </div>
+        <div id="pay-choices" style="margin-bottom:10px;"></div>
+        <div class="total-panel" style="margin:0;background:var(--bg);">
+          <div class="t-line"><span>Sous-total</span><span id="t-sub">0,00 €</span></div>
+          <div class="t-line" id="t-disc-line" style="display:none;color:var(--ok);"><span>Remise (<span id="t-code"></span>)</span><span id="t-disc">-0,00 €</span></div>
+          <div class="t-line final"><span>Total à régler</span><span id="t-tot">0,00 €</span></div>
+        </div>
       </div>
-      <div class="total-panel">
-        <div class="t-line"><span>Sous-total</span><span id="t-sub">0,00 €</span></div>
-        <div class="t-line" id="t-disc-line" style="display:none;color:var(--ok);"><span>Remise (<span id="t-code"></span>)</span><span id="t-disc">-0,00 €</span></div>
-        <div class="t-line final"><span>Total</span><span id="t-tot">0,00 €</span></div>
-      </div>
+
       <button class="cta-full" id="pay-submit-btn" onclick="placeOrder()">Valider</button>
     </div>
   </div>
@@ -1148,7 +1312,8 @@
     let pickDrink = '';
     let pickExtras = [];
     let payMode = 'counter';
-    let pickupDay = 'today';
+    let availableDays = [];
+    let selectedDayIdx = 0;
     let appliedPromo = null;
 
     window.addEventListener('scroll', () => {
@@ -1202,10 +1367,99 @@
       } catch (e) {}
     }
 
+    /* Vérifie si un jour donné est fermé (0 = Dimanche, 1 = Lundi) */
+    function isClosedDay(dateObj) {
+      const dow = dateObj.getDay();
+      return dow === 0 || dow === 1;
+    }
+
+    /* Génère les créneaux disponibles pour une date précise en excluant les heures déjà passées */
+    function getSlotsForDate(dateObj, dayLabel) {
+      if (isClosedDay(dateObj)) return [];
+      const now = new Date();
+      const isToday = dateObj.toDateString() === now.toDateString();
+      const minAllowedMinutes = isToday ? (now.getHours() * 60 + now.getMinutes() + 10) : -1;
+
+      const slots = [];
+      [[12, 0, 14, 45, 'Midi'], [18, 0, 21, 30, 'Soir']].forEach(([sh, sm, eh, em, lbl]) => {
+        let h = sh, m = sm;
+        while (h < eh || (h === eh && m <= em)) {
+          const slotMinutes = h * 60 + m;
+          if (!isToday || slotMinutes >= minAllowedMinutes) {
+            const timeStr = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+            const fullSlotValue = `${dayLabel} · ${timeStr}`;
+            const count = orders.filter(o =>
+              (o.pickup_slot === fullSlotValue || (isToday && o.pickup_slot === timeStr)) && o.status !== 'done'
+            ).length;
+            const full = count >= (settings.max_orders_per_slot || 5);
+            slots.push({
+              value: fullSlotValue,
+              label: `${dayLabel} · ${lbl} · ${timeStr}${full ? ' (Complet)' : ''}`,
+              disabled: full
+            });
+          }
+          m += 15;
+          if (m >= 60) { m = 0; h++; }
+        }
+      });
+      return slots;
+    }
+
+    /* Construit les 2 prochains jours d'ouverture ayant des créneaux valides (jamais Dimanche ni Lundi) */
+    function buildAvailableDays() {
+      const now = new Date();
+      const result = [];
+      const fmtShort = d => d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+      const fmtLong = d => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' });
+
+      for (let offset = 0; offset < 10 && result.length < 2; offset++) {
+        const d = new Date(now);
+        d.setDate(now.getDate() + offset);
+        if (isClosedDay(d)) continue;
+
+        let tag = '';
+        if (offset === 0) tag = "Aujourd'hui";
+        else if (offset === 1) tag = "Demain";
+        else {
+          const longStr = fmtLong(d);
+          tag = longStr.charAt(0).toUpperCase() + longStr.slice(1);
+        }
+
+        const slots = getSlotsForDate(d, tag);
+        if (slots.length > 0) {
+          const btnText = (offset === 0 || offset === 1) ? `${tag} (${fmtShort(d)})` : tag;
+          result.push({
+            date: d,
+            tag,
+            btnText,
+            slots
+          });
+        }
+      }
+      return result;
+    }
+
     function renderTopStatus() {
       const paused = !!settings.is_paused;
-      document.getElementById('live-dot').classList.toggle('paused', paused);
-      document.getElementById('status-txt').textContent = paused ? 'Commandes en pause' : 'Ouvert · Retrait rapide';
+      const now = new Date();
+      const closedToday = isClosedDay(now);
+      const todaySlots = getSlotsForDate(now, "Aujourd'hui");
+      const dot = document.getElementById('live-dot');
+      const statusTxt = document.getElementById('status-txt');
+
+      if (paused) {
+        dot.classList.add('paused');
+        statusTxt.textContent = 'Commandes en pause';
+      } else if (closedToday) {
+        dot.classList.add('paused');
+        statusTxt.textContent = 'Fermé aujourd'hui · Précommande ouverte';
+      } else if (todaySlots.length === 0) {
+        dot.classList.add('paused');
+        statusTxt.textContent = 'Service terminé · Précommande ouverte';
+      } else {
+        dot.classList.remove('paused');
+        statusTxt.textContent = 'Ouvert · Retrait rapide';
+      }
       document.getElementById('pause-alert').style.display = paused ? 'block' : 'none';
     }
 
@@ -1229,13 +1483,13 @@
             ? `<span class="rupture-pill">Épuisé</span>`
             : `<button class="add-pill" onclick="openOpt('${p.id}')">Ajouter</button>`;
           const thumb = p.image_url
-            ? `<div class="prod-thumb zoomable" onclick="openPhoto('${p.id}')" title="Agrandir la photo"><img src="${p.image_url}" alt="${p.name}" onerror="this.style.display='none';this.parentNode.classList.remove('zoomable');this.parentNode.onclick=null;this.parentNode.textContent='${(p.name || 'K').slice(0, 2).toUpperCase()}'"><span class="zoom-hint">⤢</span></div>`
+            ? `<div class="prod-thumb zoomable" onclick="openPhoto('${p.id}')" title="Voir la fiche du plat"><img src="${p.image_url}" alt="${p.name}" onerror="this.style.display='none';this.parentNode.classList.remove('zoomable');this.parentNode.textContent='${(p.name || 'K').slice(0, 2).toUpperCase()}'"><span class="zoom-hint">⤢</span></div>`
             : `<div class="prod-thumb">${(p.name || 'K').slice(0, 2).toUpperCase()}</div>`;
           const bestBadge = p.bestseller ? `<span class="best-tag">Best-seller</span>` : '';
           out += `
             <div class="prod-row ${off ? 'off' : ''}">
               ${thumb}
-              <div class="prod-main">
+              <div class="prod-main" onclick="openPhoto('${p.id}')" title="Voir les détails du plat">
                 <div class="prod-title">${p.name} ${bestBadge}</div>
                 <div class="prod-sub">${p.description || ''}</div>
               </div>
@@ -1250,13 +1504,20 @@
       document.getElementById('menu-list').innerHTML = out;
     }
 
-    /* Lightbox photo plat */
+    /* Lightbox photo / détail plat (accessible en cliquant sur la photo OU le texte du plat) */
     function openPhoto(id) {
       const raw = products.find(x => String(x.id) === String(id));
-      if (!raw || !raw.image_url) return;
+      if (!raw) return;
       const p = normalizeProduct(raw);
-      document.getElementById('lb-img').src = p.image_url;
-      document.getElementById('lb-img').alt = p.name;
+      const imgWrap = document.getElementById('lb-img-wrap');
+      const imgEl = document.getElementById('lb-img');
+      if (p.image_url) {
+        imgWrap.style.display = 'block';
+        imgEl.src = p.image_url;
+        imgEl.alt = p.name;
+      } else {
+        imgWrap.style.display = 'none';
+      }
       document.getElementById('lb-title').textContent = p.name;
       document.getElementById('lb-price').textContent = eur(p.price);
       document.getElementById('lb-desc').textContent = p.description || '';
@@ -1372,6 +1633,13 @@
       refreshDock(); renderBag();
     }
 
+    function togglePromoBox() {
+      const box = document.getElementById('promo-box');
+      const isHidden = box.style.display === 'none';
+      box.style.display = isHidden ? 'block' : 'none';
+      if (isHidden) document.getElementById('promo-inp').focus();
+    }
+
     function promoEligible() {
       return cart.some(i => i.category === 'Menus' || (i.is_kalbas_bowl && (i.extras || []).some(e => e.id === 'xl')));
     }
@@ -1406,43 +1674,62 @@
       document.getElementById('dock-sum').textContent = eur(tot);
     }
 
-    /* Sélection Aujourd'hui / Demain */
-    function formatDayLabels() {
+    /* Initialisation dynamique des jours et créneaux valides (horaires passés et Dimanche/Lundi bloqués) */
+    function initPickupDays() {
+      availableDays = buildAvailableDays();
+      const btn0 = document.getElementById('day-first');
+      const btn1 = document.getElementById('day-second');
+      const notice = document.getElementById('closed-notice');
+
+      if (availableDays[0]) {
+        btn0.style.display = 'block';
+        btn0.textContent = availableDays[0].btnText;
+      } else {
+        btn0.style.display = 'none';
+      }
+
+      if (availableDays[1]) {
+        btn1.style.display = 'block';
+        btn1.textContent = availableDays[1].btnText;
+      } else {
+        btn1.style.display = 'none';
+      }
+
       const now = new Date();
-      const tom = new Date(now);
-      tom.setDate(now.getDate() + 1);
-      const fmt = d => d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-      document.getElementById('day-today').textContent = `Aujourd'hui (${fmt(now)})`;
-      document.getElementById('day-tomorrow').textContent = `Demain (${fmt(tom)})`;
+      if (isClosedDay(now)) {
+        notice.style.display = 'block';
+        notice.textContent = "Fermé le dimanche et le lundi · Prochains créneaux dès mardi.";
+      } else if (getSlotsForDate(now, "Aujourd'hui").length === 0) {
+        notice.style.display = 'block';
+        notice.textContent = "Les créneaux du jour sont passés · Prochain retrait disponible ci-dessus.";
+      } else {
+        notice.style.display = 'none';
+      }
+
+      selectPickupDay(0);
     }
 
-    function selectPickupDay(day) {
-      pickupDay = day;
-      document.getElementById('day-today').classList.toggle('on', day === 'today');
-      document.getElementById('day-tomorrow').classList.toggle('on', day === 'tomorrow');
+    function selectPickupDay(idx) {
+      selectedDayIdx = idx;
+      document.getElementById('day-first').classList.toggle('on', idx === 0);
+      document.getElementById('day-second').classList.toggle('on', idx === 1);
       populateSlots();
     }
 
     function populateSlots() {
       const sel = document.getElementById('slot-sel');
-      const dayTag = pickupDay === 'tomorrow' ? 'Demain' : "Aujourd'hui";
-      let opts = '';
-      [[12,0,14,45,'Midi'],[18,0,21,30,'Soir']].forEach(([sh,sm,eh,em,lbl]) => {
-        let h = sh, m = sm;
-        while (h < eh || (h === eh && m <= em)) {
-          const timeStr = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
-          const fullSlotValue = `${dayTag} · ${timeStr}`;
-          const full = orders.filter(o => (o.pickup_slot === fullSlotValue || (pickupDay === 'today' && o.pickup_slot === timeStr)) && o.status !== 'done').length >= (settings.max_orders_per_slot || 5);
-          opts += `<option value="${fullSlotValue}" ${full ? 'disabled' : ''}>${dayTag} · ${lbl} · ${timeStr} ${full ? '(Complet)' : ''}</option>`;
-          m += 15; if (m >= 60) { m = 0; h++; }
-        }
-      });
-      sel.innerHTML = opts;
+      const dayObj = availableDays[selectedDayIdx];
+      if (!dayObj || !dayObj.slots.length) {
+        sel.innerHTML = `<option value="" disabled selected>Aucun créneau disponible</option>`;
+        return;
+      }
+      sel.innerHTML = dayObj.slots.map(s =>
+        `<option value="${s.value}" ${s.disabled ? 'disabled' : ''}>${s.label}</option>`
+      ).join('');
     }
 
     function openCart() {
-      formatDayLabels();
-      selectPickupDay('today');
+      initPickupDays();
       paintPayChoices();
       renderBag();
       document.getElementById('bag-modal').classList.add('open');
@@ -1473,23 +1760,45 @@
       box.innerHTML = cart.length ? cart.map((i, idx) => {
         const meta = [i.drink, ...(i.extras||[]).map(e=>e.name)].filter(Boolean).join(' · ');
         return `<div class="line-item"><div><div style="font-weight:700;font-size:13.5px;">${i.name}</div>${meta?`<div style="font-size:11.5px;color:var(--muted);">${meta}</div>`:''}<div style="font-size:13px;font-weight:800;color:var(--accent);">${eur(i.unitPrice*i.qty)}</div></div><div class="qty-box"><button onclick="stepCart(${idx},-1)">−</button><span style="font-size:13px;font-weight:700;">${i.qty}</span><button onclick="stepCart(${idx},1)">+</button></div></div>`;
-      }).join('') : `<p style="text-align:center;color:var(--muted);">Panier vide.</p>`;
+      }).join('') : `<p style="text-align:center;color:var(--muted);margin:6px 0;">Panier vide.</p>`;
       const { sub, disc, tot } = calcAmounts();
       document.getElementById('t-sub').textContent = eur(sub);
       document.getElementById('t-disc-line').style.display = disc > 0 ? 'flex' : 'none';
       document.getElementById('t-code').textContent = appliedPromo || '';
       document.getElementById('t-disc').textContent = `-${eur(disc)}`;
       document.getElementById('t-tot').textContent = eur(tot);
-      document.getElementById('pay-submit-btn').disabled = !cart.length || !!settings.is_paused;
+      const hasSlot = !!document.getElementById('slot-sel').value;
+      document.getElementById('pay-submit-btn').disabled = !cart.length || !!settings.is_paused || !hasSlot;
       paintSubmitLabel();
       refreshDock();
     }
 
     async function placeOrder() {
-      const name = document.getElementById('c-name').value.trim();
-      const phone = document.getElementById('c-phone').value.trim();
-      const slot = document.getElementById('slot-sel').value;
-      if (!name || !phone) return alert("Prénom et mobile requis.");
+      const nameInput = document.getElementById('c-name');
+      const phoneInput = document.getElementById('c-phone');
+      const slotSelect = document.getElementById('slot-sel');
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const slot = slotSelect.value;
+
+      if (!slot) return alert("Veuillez sélectionner un créneau de retrait disponible.");
+      if (!name) {
+        nameInput.focus();
+        return alert("Le champ Nom / Prénom est obligatoire.");
+      }
+      if (!phone) {
+        phoneInput.focus();
+        return alert("Le champ N° de téléphone est obligatoire.");
+      }
+
+      /* Double vérification côté validation au cas où l'heure aurait tourné pendant la saisie */
+      const freshDays = buildAvailableDays();
+      const stillValid = freshDays.some(d => d.slots.some(s => s.value === slot && !s.disabled));
+      if (!stillValid) {
+        initPickupDays();
+        renderBag();
+        return alert("Ce créneau horaire n'est plus disponible. Merci de choisir le nouveau créneau proposé.");
+      }
 
       const btn = document.getElementById('pay-submit-btn');
       btn.disabled = true;
@@ -1578,7 +1887,7 @@
         html: `
           <div class="legal-block">
             <h4>Commandes et retrait</h4>
-            <div>Les commandes sont préparées à la minute pour le jour et le créneau horaire sélectionnés (aujourd'hui ou demain) au comptoir Kalbas' · Click &amp; Collect - Paris les Halles, 2 Passage des Lingères, 75001 Paris.</div>
+            <div>Les commandes sont préparées à la minute pour le jour et le créneau horaire sélectionnés (du mardi au samedi) au comptoir Kalbas' · Click &amp; Collect - Paris les Halles, 2 Passage des Lingères, 75001 Paris.</div>
           </div>
           <div class="legal-block">
             <h4>Tarifs et règlement</h4>
