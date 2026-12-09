@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kalbas' — Click &amp; Collect · Châtelet</title>
+  <title>Kalbas' Les Halles — Click &amp; Collect · Passage des Lingères</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: linear-gradient(to bottom, rgba(19, 42, 32, 0.72) 0%, rgba(19, 42, 32, 0) 100%);
+      background: linear-gradient(to bottom, rgba(19, 42, 32, 0.78) 0%, rgba(19, 42, 32, 0) 100%);
       padding: 12px 16px;
       transition: background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
       border-bottom: 1px solid transparent;
@@ -80,8 +80,8 @@
     }
 
     .logo-circle {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
@@ -97,11 +97,17 @@
     .brand-name {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       color: #FFFFFF;
       display: block;
-      line-height: 1.1;
+      line-height: 1.15;
       transition: color 0.25s ease;
+    }
+
+    @media (min-width: 480px) {
+      .brand-name {
+        font-size: 16px;
+      }
     }
 
     .topbar.scrolled .brand-name {
@@ -110,8 +116,10 @@
 
     .brand-meta {
       font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       font-weight: 500;
+      display: block;
+      margin-top: 1px;
       transition: color 0.25s ease;
     }
 
@@ -119,7 +127,7 @@
       color: var(--muted);
     }
 
-    /* Carrousel plein écran bord à bord calibré pour voir la carte sans trop scroller */
+    /* Carrousel plein écran bord à bord */
     .hero-carousel {
       position: relative;
       width: 100%;
@@ -355,8 +363,9 @@
     .prod-row.off { opacity: 0.52; }
 
     .prod-thumb {
-      width: 68px;
-      height: 68px;
+      position: relative;
+      width: 72px;
+      height: 72px;
       border-radius: 10px;
       object-fit: cover;
       background: var(--surface-alt);
@@ -370,11 +379,36 @@
       overflow: hidden;
     }
 
+    .prod-thumb.zoomable {
+      cursor: zoom-in;
+    }
+
     .prod-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .prod-thumb.zoomable:hover img {
+      transform: scale(1.06);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(19, 42, 32, 0.72);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      pointer-events: none;
     }
 
     .prod-main { flex: 1; min-width: 0; }
@@ -427,6 +461,43 @@
       border-radius: var(--r-pill);
     }
 
+    /* Footer & Mentions légales */
+    .site-footer {
+      max-width: 720px;
+      margin: 28px auto 0;
+      padding: 18px 16px 24px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      margin-top: 8px;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .footer-link-btn:hover { color: var(--forest); }
+
     .checkout-dock {
       display: none;
       position: fixed;
@@ -470,7 +541,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(19, 34, 27, 0.52);
+      background: rgba(19, 34, 27, 0.62);
       align-items: flex-end;
       justify-content: center;
     }
@@ -489,6 +560,52 @@
     @media (min-width: 640px) {
       .modal-bg { align-items: center; padding: 16px; }
       .modal-sheet { border-radius: 20px; }
+    }
+
+    /* Lightbox photo plat */
+    .lightbox-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 16px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--forest);
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(19, 42, 32, 0.8);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-body {
+      padding: 16px 18px 20px;
     }
 
     .sheet-head {
@@ -518,6 +635,32 @@
       letter-spacing: 0.04em;
       color: var(--muted);
       margin-bottom: 7px;
+    }
+
+    .day-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .day-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .day-pill.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
     }
 
     .opt-row {
@@ -615,6 +758,21 @@
       font-size: 16px;
       color: var(--forest);
     }
+
+    .legal-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .legal-block h4 {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      color: var(--forest);
+    }
   </style>
 </head>
 <body>
@@ -629,8 +787,8 @@
           </svg>
         </div>
         <div>
-          <span class="brand-name">Kalbas'</span>
-          <span class="brand-meta">Click &amp; Collect · Passage des Lingères</span>
+          <span class="brand-name">Kalbas' Les Halles - Comptoir caribéen</span>
+          <span class="brand-meta">Click and collect - Passage des Lingères</span>
         </div>
       </div>
     </div>
@@ -638,7 +796,7 @@
 
   <section class="hero-carousel" id="ambiance-carousel" onmouseenter="pauseAmbiance(true)" onmouseleave="pauseAmbiance(false)">
     <img src="kalbas-ambiance.jpg" alt="Ambiance Kalbas'" class="ambiance-slide active">
-    <img src="kalbas-ambiance2.jpg" alt="Bols frais Kalbas'" class="ambiance-slide">
+    <img src="kalbas-ambiance2.jpg" alt="Bowls frais Kalbas'" class="ambiance-slide">
     <img src="kalbas-ambiance3.jpg" alt="Comptoir Kalbas'" class="ambiance-slide">
     <div class="ambiance-overlay">
       <div class="hero-inner">
@@ -666,17 +824,45 @@
         <span class="live-dot" id="live-dot"></span>
         <span id="status-txt">Ouvert · Retrait rapide</span>
       </div>
-      <div class="quick-meta" id="prep-txt">Midi &amp; Soir · Châtelet</div>
+      <div class="quick-meta" id="prep-txt">Aujourd'hui &amp; Demain · Châtelet</div>
     </div>
 
     <div class="cat-bar" id="cat-bar"></div>
     <div id="menu-list"></div>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-brand">© KALBAS 2026 — Kalbas' Les Halles · Comptoir caribéen</div>
+    <div>2 Passage des Lingères, 75001 Paris · Tél. : 06 19 56 60 74</div>
+    <div class="footer-links">
+      <button class="footer-link-btn" onclick="openLegal('mentions')">Mentions légales</button>
+      <button class="footer-link-btn" onclick="openLegal('privacy')">Protection des données</button>
+      <button class="footer-link-btn" onclick="openLegal('cgv')">Conditions de service</button>
+    </div>
+  </footer>
+
   <div class="checkout-dock" id="checkout-dock">
     <div class="checkout-bar" onclick="openCart()">
       <div><span class="dock-badge" id="dock-cnt">0</span>Voir le panier</div>
       <div id="dock-sum">0,00 €</div>
+    </div>
+  </div>
+
+  <!-- Lightbox Photo Plat -->
+  <div class="modal-bg" id="photo-modal" onclick="if(event.target===this)closePhoto()">
+    <div class="lightbox-sheet">
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="">
+        <button class="lightbox-close" onclick="closePhoto()" aria-label="Fermer">×</button>
+      </div>
+      <div class="lightbox-body">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;">
+          <h3 id="lb-title" style="font-size:18px;color:var(--forest);"></h3>
+          <span id="lb-price" style="font-size:16px;font-weight:800;color:var(--accent);white-space:nowrap;"></span>
+        </div>
+        <p id="lb-desc" style="font-size:13.5px;color:var(--muted);margin:0 0 16px;"></p>
+        <button class="cta-full" id="lb-add-btn">Ajouter au panier</button>
+      </div>
     </div>
   </div>
 
@@ -723,7 +909,11 @@
         <div id="promo-info" style="font-size:12px;margin-top:5px;"></div>
       </div>
       <div style="margin-bottom:12px;">
-        <div class="grp-lbl">Créneau de retrait</div>
+        <div class="grp-lbl">Jour et créneau de retrait</div>
+        <div class="day-pills">
+          <button type="button" class="day-pill on" id="day-today" onclick="selectPickupDay('today')">Aujourd'hui</button>
+          <button type="button" class="day-pill" id="day-tomorrow" onclick="selectPickupDay('tomorrow')">Demain</button>
+        </div>
         <select class="sel-box" id="slot-sel"></select>
       </div>
       <div style="margin-bottom:12px;">
@@ -732,8 +922,8 @@
         <input class="inp-box" id="c-phone" type="tel" placeholder="Téléphone mobile (SMS de confirmation)">
       </div>
       <div style="margin-bottom:10px;">
-        <div class="grp-lbl">Paiement</div>
-        <div id="yavin-choices"></div>
+        <div class="grp-lbl">Mode de paiement</div>
+        <div id="pay-choices"></div>
       </div>
       <div class="total-panel">
         <div class="t-line"><span>Sous-total</span><span id="t-sub">0,00 €</span></div>
@@ -748,9 +938,21 @@
   <div class="modal-bg" id="ok-modal">
     <div class="modal-sheet" style="text-align:center;">
       <h2 style="color:var(--ok);">Commande confirmée</h2>
-      <p style="color:var(--muted);margin:6px 0 14px;">Retrait à <strong id="ok-slot"></strong> · N° <strong id="ok-num"></strong></p>
-      <div class="box-card" id="ok-pay-label" style="font-weight:700;"></div>
+      <p style="color:var(--muted);margin:6px 0 14px;">Retrait <strong id="ok-slot"></strong> · N° <strong id="ok-num"></strong></p>
+      <div class="legal-block" id="ok-pay-label" style="font-weight:700;text-align:center;"></div>
       <button class="cta-full" onclick="document.getElementById('ok-modal').classList.remove('open')">Retour à la carte</button>
+    </div>
+  </div>
+
+  <!-- Mentions Légales Modal -->
+  <div class="modal-bg" id="legal-modal" onclick="if(event.target===this)closeLegal()">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3 id="legal-title">Mentions légales</h3>
+        <button class="x-btn" onclick="closeLegal()">×</button>
+      </div>
+      <div id="legal-body"></div>
+      <button class="cta-full" style="margin-top:8px;" onclick="closeLegal()">Fermer</button>
     </div>
   </div>
 
@@ -760,11 +962,18 @@
     const hasSupabaseKey = SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('REMPLACEZ');
     const db = hasSupabaseKey ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-    /* Carte complète intégrée (s'affiche immédiatement même sans connexion Supabase) */
+    function cleanProductTitle(title) {
+      if (!title) return '';
+      return title
+        .replace(/kalbas['’]?\s*poulet\s*r[ôo]ti/gi, "Kalbas' Poulet")
+        .replace(/bokits?\s*\/\s*sandwich\s*kalbas['’]?/gi, "Sandwich Kalbas'")
+        .replace(/bokits?\s*kalbas['’]?/gi, "Sandwich Kalbas'");
+    }
+
     const DEFAULT_PRODUCTS = [
       {
         id: 1,
-        name: "Kalbas' Poulet Rôti",
+        name: "Kalbas' Poulet",
         category: "Plats",
         description: "Poulet mariné aux épices douces, riz parfumé, haricots rouges, banane plantain dorée et sauce chien maison.",
         price: 12.50,
@@ -790,7 +999,7 @@
       },
       {
         id: 3,
-        name: "Bokits / Sandwich Kalbas'",
+        name: "Sandwich Kalbas'",
         category: "Plats",
         description: "Pain chaud maison garni de poulet effiloché, crudités croquantes, avocat et sauce créole légèrement relevée.",
         price: 9.50,
@@ -805,7 +1014,7 @@
         id: 4,
         name: "Menu Kalbas' Poulet",
         category: "Menus",
-        description: "Kalbas' Poulet Rôti + Boisson maison au choix (Bissap ou Gingembre) + Dessert maison.",
+        description: "Kalbas' Poulet + Boisson maison au choix (Bissap ou Gingembre) + Dessert maison.",
         price: 15.90,
         available: true,
         is_kalbas_bowl: true,
@@ -929,7 +1138,8 @@
     let editProd = null;
     let pickDrink = '';
     let pickExtras = [];
-    let payMode = 'yavin_counter';
+    let payMode = 'counter';
+    let pickupDay = 'today';
     let appliedPromo = null;
 
     window.addEventListener('scroll', () => {
@@ -959,7 +1169,9 @@
           db.from('settings').select('*').eq('id', 1).maybeSingle(),
           db.from('orders').select('*').order('created_at', { ascending: false }).limit(50)
         ]);
-        if (prods && prods.length) products = prods;
+        if (prods && prods.length) {
+          products = prods.map(p => ({ ...p, name: cleanProductTitle(p.name) }));
+        }
         if (sets) settings = { ...settings, ...sets };
         if (ords) orders = ords;
 
@@ -1002,19 +1214,20 @@
       groups.forEach(g => {
         out += `<div class="sec-label">${g}</div><div class="prod-grid">`;
         list.filter(p => p.category === g).forEach(p => {
+          const displayName = cleanProductTitle(p.name);
           const off = !p.available;
           const ctrl = off
             ? `<span class="rupture-pill">Épuisé</span>`
             : `<button class="add-pill" onclick="openOpt('${p.id}')">Ajouter</button>`;
           const thumb = p.image_url
-            ? `<div class="prod-thumb"><img src="${p.image_url}" alt="${p.name}" onerror="this.style.display='none';this.parentNode.textContent='${(p.name || 'K').slice(0, 2).toUpperCase()}'"></div>`
-            : `<div class="prod-thumb">${(p.name || 'K').slice(0, 2).toUpperCase()}</div>`;
+            ? `<div class="prod-thumb zoomable" onclick="openPhoto('${p.id}')" title="Agrandir la photo"><img src="${p.image_url}" alt="${displayName}" onerror="this.style.display='none';this.parentNode.classList.remove('zoomable');this.parentNode.onclick=null;this.parentNode.textContent='${(displayName || 'K').slice(0, 2).toUpperCase()}'"><span class="zoom-hint">⤢</span></div>`
+            : `<div class="prod-thumb">${(displayName || 'K').slice(0, 2).toUpperCase()}</div>`;
           const bestBadge = p.bestseller ? `<span class="best-tag">Best-seller</span>` : '';
           out += `
             <div class="prod-row ${off ? 'off' : ''}">
               ${thumb}
               <div class="prod-main">
-                <div class="prod-title">${p.name} ${bestBadge}</div>
+                <div class="prod-title">${displayName} ${bestBadge}</div>
                 <div class="prod-sub">${p.description || ''}</div>
               </div>
               <div class="prod-right">
@@ -1028,14 +1241,42 @@
       document.getElementById('menu-list').innerHTML = out;
     }
 
+    /* Lightbox photo plat */
+    function openPhoto(id) {
+      const p = products.find(x => String(x.id) === String(id));
+      if (!p || !p.image_url) return;
+      const displayName = cleanProductTitle(p.name);
+      document.getElementById('lb-img').src = p.image_url;
+      document.getElementById('lb-img').alt = displayName;
+      document.getElementById('lb-title').textContent = displayName;
+      document.getElementById('lb-price').textContent = eur(p.price);
+      document.getElementById('lb-desc').textContent = p.description || '';
+      const addBtn = document.getElementById('lb-add-btn');
+      if (!p.available) {
+        addBtn.disabled = true;
+        addBtn.textContent = "Produit épuisé";
+        addBtn.onclick = null;
+      } else {
+        addBtn.disabled = false;
+        addBtn.textContent = `Ajouter · ${eur(p.price)}`;
+        addBtn.onclick = () => { closePhoto(); openOpt(p.id); };
+      }
+      document.getElementById('photo-modal').classList.add('open');
+    }
+
+    function closePhoto() {
+      document.getElementById('photo-modal').classList.remove('open');
+    }
+
     function openOpt(id) {
       if (settings.is_paused) return alert("Commandes momentanément en pause.");
       const p = products.find(x => String(x.id) === String(id));
       if (!p || !p.available) return;
+      const displayName = cleanProductTitle(p.name);
       if (!p.has_drink && !p.has_dessert && p.is_kalbas_bowl !== true && p.category !== 'Menus') {
         addItem({
           productId: p.id,
-          name: p.name,
+          name: displayName,
           category: p.category,
           is_kalbas_bowl: p.is_kalbas_bowl,
           unitPrice: Number(p.price),
@@ -1045,11 +1286,11 @@
         });
         return;
       }
-      editProd = p;
+      editProd = { ...p, name: displayName };
       pickExtras = [];
       const firstOk = drinksAvail().find(d => d.available);
       pickDrink = firstOk ? firstOk.name : '';
-      document.getElementById('o-title').textContent = p.name;
+      document.getElementById('o-title').textContent = displayName;
       document.getElementById('o-sub').textContent = p.description || '';
       document.getElementById('o-drink-sec').style.display = p.has_drink ? 'block' : 'none';
       document.getElementById('o-dessert-sec').style.display = p.has_dessert ? 'block' : 'none';
@@ -1155,41 +1396,66 @@
       document.getElementById('dock-sum').textContent = eur(tot);
     }
 
-    function openCart() {
+    /* Sélection Aujourd'hui / Demain */
+    function formatDayLabels() {
+      const now = new Date();
+      const tom = new Date(now);
+      tom.setDate(now.getDate() + 1);
+      const fmt = d => d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+      document.getElementById('day-today').textContent = `Aujourd'hui (${fmt(now)})`;
+      document.getElementById('day-tomorrow').textContent = `Demain (${fmt(tom)})`;
+    }
+
+    function selectPickupDay(day) {
+      pickupDay = day;
+      document.getElementById('day-today').classList.toggle('on', day === 'today');
+      document.getElementById('day-tomorrow').classList.toggle('on', day === 'tomorrow');
+      populateSlots();
+    }
+
+    function populateSlots() {
       const sel = document.getElementById('slot-sel');
+      const dayTag = pickupDay === 'tomorrow' ? 'Demain' : "Aujourd'hui";
       let opts = '';
-      [[12,0,14,45,'Midi'],[18,0,21,15,'Soir']].forEach(([sh,sm,eh,em,lbl]) => {
+      [[12,0,14,45,'Midi'],[18,0,21,30,'Soir']].forEach(([sh,sm,eh,em,lbl]) => {
         let h = sh, m = sm;
         while (h < eh || (h === eh && m <= em)) {
-          const s = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
-          const full = orders.filter(o => o.pickup_slot === s && o.status !== 'done').length >= (settings.max_orders_per_slot || 5);
-          opts += `<option value="${s}" ${full ? 'disabled' : ''}>${lbl} · ${s} ${full ? '(Complet)' : ''}</option>`;
+          const timeStr = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+          const fullSlotValue = `${dayTag} · ${timeStr}`;
+          const full = orders.filter(o => (o.pickup_slot === fullSlotValue || (pickupDay === 'today' && o.pickup_slot === timeStr)) && o.status !== 'done').length >= (settings.max_orders_per_slot || 5);
+          opts += `<option value="${fullSlotValue}" ${full ? 'disabled' : ''}>${dayTag} · ${lbl} · ${timeStr} ${full ? '(Complet)' : ''}</option>`;
           m += 15; if (m >= 60) { m = 0; h++; }
         }
       });
       sel.innerHTML = opts;
-      paintYavin(); renderBag();
+    }
+
+    function openCart() {
+      formatDayLabels();
+      selectPickupDay('today');
+      paintPayChoices();
+      renderBag();
       document.getElementById('bag-modal').classList.add('open');
     }
 
     function closeBag() { document.getElementById('bag-modal').classList.remove('open'); }
 
-    function paintYavin() {
+    function paintPayChoices() {
       let h = '';
+      h += `<div class="opt-row ${payMode==='counter'?'on':''}" onclick="payMode='counter';paintPayChoices();paintSubmitLabel();"><span>Sur place au comptoir (CB, Espèces, Ticket Restaurant)</span><span>${payMode==='counter'?'✓':''}</span></div>`;
       if (settings.yavin_online_enabled) {
-        h += `<div class="opt-row ${payMode==='yavin_online'?'on':''}" onclick="payMode='yavin_online';paintYavin();paintSubmitLabel();"><span>Payer en ligne (Yavin CB)</span><span>${payMode==='yavin_online'?'✓':''}</span></div>`;
+        h += `<div class="opt-row ${payMode==='online'?'on':''}" onclick="payMode='online';paintPayChoices();paintSubmitLabel();"><span>En ligne (CB / Carte Ticket Restaurant)</span><span>${payMode==='online'?'✓':''}</span></div>`;
       }
-      h += `<div class="opt-row ${payMode==='yavin_counter'?'on':''}" onclick="payMode='yavin_counter';paintYavin();paintSubmitLabel();"><span>Comptoir Yavin (CB &amp; Titres-Resto)</span><span>${payMode==='yavin_counter'?'✓':''}</span></div>`;
-      document.getElementById('yavin-choices').innerHTML = h;
+      document.getElementById('pay-choices').innerHTML = h;
       paintSubmitLabel();
     }
 
     function paintSubmitLabel() {
       const { tot } = calcAmounts();
       const btn = document.getElementById('pay-submit-btn');
-      btn.textContent = settings.yavin_online_enabled && payMode === 'yavin_online'
-        ? `Payer ${eur(tot)} avec Yavin`
-        : `Valider · ${eur(tot)} au comptoir`;
+      btn.textContent = settings.yavin_online_enabled && payMode === 'online'
+        ? `Payer en ligne · ${eur(tot)}`
+        : `Valider · ${eur(tot)} sur place`;
     }
 
     function renderBag() {
@@ -1221,7 +1487,7 @@
 
       const { sub, disc, tot } = calcAmounts();
       const num = 'K-' + Math.floor(100 + Math.random() * 900);
-      const isOnline = !!(settings.yavin_online_enabled && payMode === 'yavin_online');
+      const isOnline = !!(settings.yavin_online_enabled && payMode === 'online');
 
       const row = {
         order_number: num,
@@ -1233,7 +1499,7 @@
         promo_code: disc > 0 ? appliedPromo : null,
         discount: disc,
         total: tot,
-        payment_method: isOnline ? 'yavin_online' : 'yavin_counter',
+        payment_method: isOnline ? 'online_cb_tr' : 'on_site',
         payment_status: isOnline ? 'paid' : 'unpaid',
         status: 'new'
       };
@@ -1251,16 +1517,81 @@
 
       document.getElementById('ok-num').textContent = num;
       document.getElementById('ok-slot').textContent = slot;
-      document.getElementById('ok-pay-label').textContent = isOnline ? `Payé Yavin (${eur(tot)})` : `À régler Yavin (${eur(tot)})`;
+      document.getElementById('ok-pay-label').textContent = isOnline
+        ? `Payé en ligne · CB / Carte Ticket Restaurant (${eur(tot)})`
+        : `À régler sur place au comptoir · CB, Espèces ou Ticket Restaurant (${eur(tot)})`;
       document.getElementById('ok-modal').classList.add('open');
 
       btn.disabled = false;
       loadAllData();
     }
 
+    /* Mentions légales Kalbas' */
+    const LEGAL_CONTENT = {
+      mentions: {
+        title: "Mentions légales — Kalbas'",
+        html: `
+          <div class="legal-block">
+            <h4>Éditeur du site</h4>
+            <div><strong>KALBAS</strong> — Société par Actions Simplifiée (SAS)</div>
+            <div>SIREN : 882 923 998 · SIRET (établissement Paris) : 882 923 998 00034 · Code NAF : 5610C</div>
+            <div>Adresse du restaurant : 2 Passage des Lingères, 75001 Paris (Châtelet – Les Halles)</div>
+            <div>Siège social : 3 Avenue François Arago, 92160 Antony</div>
+            <div>Téléphone : +33 6 19 56 60 74 · Site vitrine : kalbas.fr</div>
+          </div>
+          <div class="legal-block">
+            <h4>Hébergement &amp; Infrastructure</h4>
+            <div>Interface web hébergée par Vercel Inc. (440 N Barranca Ave #4133, Covina, CA 91723, États-Unis).</div>
+            <div>Base de données hébergée en Union Européenne (Paris, eu-west-3) via Supabase.</div>
+          </div>
+          <div class="legal-block">
+            <h4>Propriété intellectuelle</h4>
+            <div>L'ensemble des éléments graphiques, logos, photographies, recettes et textes présents sur commander.kalbas.fr sont la propriété exclusive de KALBAS. Toute reproduction sans autorisation écrite préalable est interdite.</div>
+          </div>
+        `
+      },
+      privacy: {
+        title: "Protection des données (RGPD)",
+        html: `
+          <div class="legal-block">
+            <h4>Données collectées</h4>
+            <div>Dans le cadre du service Click &amp; Collect, KALBAS collecte uniquement votre prénom, votre numéro de téléphone mobile et le détail de votre commande afin d'en assurer la préparation et le retrait au comptoir.</div>
+          </div>
+          <div class="legal-block">
+            <h4>Conservation et droits</h4>
+            <div>Vos données ne sont jamais revendues à des tiers. Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos informations en contactant l'établissement au 2 Passage des Lingères, 75001 Paris ou au +33 6 19 56 60 74.</div>
+          </div>
+        `
+      },
+      cgv: {
+        title: "Conditions de service — Click & Collect",
+        html: `
+          <div class="legal-block">
+            <h4>Commandes et retrait</h4>
+            <div>Les commandes sont préparées à la minute pour le jour et le créneau horaire sélectionnés (aujourd'hui ou demain) au comptoir Kalbas' Les Halles, 2 Passage des Lingères, 75001 Paris.</div>
+          </div>
+          <div class="legal-block">
+            <h4>Tarifs et règlement</h4>
+            <div>Les prix sont indiqués en euros TTC. Le règlement s'effectue sur place lors du retrait (Carte Bancaire, Titres-Restaurant, Espèces) ou en ligne par CB / carte Titre-Restaurant selon l'option choisie.</div>
+          </div>
+        `
+      }
+    };
+
+    function openLegal(section) {
+      const item = LEGAL_CONTENT[section] || LEGAL_CONTENT.mentions;
+      document.getElementById('legal-title').textContent = item.title;
+      document.getElementById('legal-body').innerHTML = item.html;
+      document.getElementById('legal-modal').classList.add('open');
+    }
+
+    function closeLegal() {
+      document.getElementById('legal-modal').classList.remove('open');
+    }
+
     const ambSlidesMeta = [
       { title: "Comptoir caribéen · Châtelet", sub: "Préparé minute, prêt à emporter sans attente" },
-      { title: "Bols frais & boissons", sub: "À récupérer au comptoir sans faire la queue" },
+      { title: "Bowls frais & boissons", sub: "À récupérer au comptoir sans faire la queue" },
       { title: "Service midi & soir", sub: "Passage des Lingères · Paris 1er" }
     ];
     let ambIdx = 0;
