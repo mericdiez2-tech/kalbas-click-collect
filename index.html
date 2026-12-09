@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kalbas' Les Halles — Click &amp; Collect · Passage des Lingères</title>
+  <title>Kalbas' — Click &amp; Collect · Paris les Halles</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -97,17 +97,11 @@
     .brand-name {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 16px;
       color: #FFFFFF;
       display: block;
       line-height: 1.15;
       transition: color 0.25s ease;
-    }
-
-    @media (min-width: 480px) {
-      .brand-name {
-        font-size: 16px;
-      }
     }
 
     .topbar.scrolled .brand-name {
@@ -787,8 +781,8 @@
           </svg>
         </div>
         <div>
-          <span class="brand-name">Kalbas' Les Halles - Comptoir caribéen</span>
-          <span class="brand-meta">Click and collect - Passage des Lingères</span>
+          <span class="brand-name">Kalbas'</span>
+          <span class="brand-meta">Click &amp; Collect - Paris les Halles</span>
         </div>
       </div>
     </div>
@@ -832,7 +826,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-brand">© KALBAS 2026 — Kalbas' Les Halles · Comptoir caribéen</div>
+    <div class="footer-brand">© KALBAS 2026 — Kalbas' · Click &amp; Collect - Paris les Halles</div>
     <div>2 Passage des Lingères, 75001 Paris · Tél. : 06 19 56 60 74</div>
     <div class="footer-links">
       <button class="footer-link-btn" onclick="openLegal('mentions')">Mentions légales</button>
@@ -879,10 +873,6 @@
       <div id="o-drink-sec" style="display:none;margin-bottom:14px;">
         <div class="grp-lbl">Boisson incluse</div>
         <div id="o-drinks"></div>
-      </div>
-      <div id="o-dessert-sec" style="display:none;margin-bottom:14px;">
-        <div class="grp-lbl">Dessert inclus</div>
-        <div class="opt-row on"><span>Dessert maison du jour</span><span>Inclus</span></div>
       </div>
       <div style="margin-bottom:16px;">
         <div class="grp-lbl">Suppléments</div>
@@ -962,12 +952,31 @@
     const hasSupabaseKey = SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('REMPLACEZ');
     const db = hasSupabaseKey ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-    function cleanProductTitle(title) {
-      if (!title) return '';
-      return title
+    function normalizeProduct(p) {
+      let name = (p.name || '')
         .replace(/kalbas['’]?\s*poulet\s*r[ôo]ti/gi, "Kalbas' Poulet")
-        .replace(/bokits?\s*\/\s*sandwich\s*kalbas['’]?/gi, "Sandwich Kalbas'")
-        .replace(/bokits?\s*kalbas['’]?/gi, "Sandwich Kalbas'");
+        .replace(/bokits?\s*\/\s*sandwich\s*kalbas['’]?/gi, "Sandwich Peyi poulet")
+        .replace(/sandwich\s*kalbas['’]?/gi, "Sandwich Peyi poulet");
+
+      let price = Number(p.price);
+      if (/^sandwich\s*peyi\s*poulet$/i.test(name.trim())) {
+        price = 7.80;
+      } else if (/^menu\s*sandwich/i.test(name.trim())) {
+        name = "Menu Sandwich Peyi poulet";
+        price = 14.00;
+      } else if (p.category === 'Menus' && (!p.price || Number(p.price) === 15.90 || Number(p.price) === 14.90)) {
+        price = 17.80;
+      }
+
+      const isBowlOrPlat = p.category === 'Plats' || p.category === 'Menus' || !!p.is_kalbas_bowl;
+
+      return {
+        ...p,
+        name,
+        price,
+        is_kalbas_bowl: isBowlOrPlat,
+        has_dessert: false
+      };
     }
 
     const DEFAULT_PRODUCTS = [
@@ -999,12 +1008,12 @@
       },
       {
         id: 3,
-        name: "Sandwich Kalbas'",
+        name: "Sandwich Peyi poulet",
         category: "Plats",
         description: "Pain chaud maison garni de poulet effiloché, crudités croquantes, avocat et sauce créole légèrement relevée.",
-        price: 9.50,
+        price: 7.80,
         available: true,
-        is_kalbas_bowl: false,
+        is_kalbas_bowl: true,
         has_drink: false,
         has_dessert: false,
         bestseller: false,
@@ -1014,12 +1023,12 @@
         id: 4,
         name: "Menu Kalbas' Poulet",
         category: "Menus",
-        description: "Kalbas' Poulet + Boisson maison au choix (Bissap ou Gingembre) + Dessert maison.",
-        price: 15.90,
+        description: "Kalbas' Poulet + Boisson maison au choix (Bissap ou Gingembre).",
+        price: 17.80,
         available: true,
         is_kalbas_bowl: true,
         has_drink: true,
-        has_dessert: true,
+        has_dessert: false,
         bestseller: true,
         image_url: "kalbas_menu_poulet.jpg"
       },
@@ -1027,23 +1036,23 @@
         id: 5,
         name: "Menu Kalbas' Végé",
         category: "Menus",
-        description: "Kalbas' Végé Tropical + Boisson maison au choix + Dessert maison.",
-        price: 14.90,
+        description: "Kalbas' Végé Tropical + Boisson maison au choix.",
+        price: 17.80,
         available: true,
         is_kalbas_bowl: true,
         has_drink: true,
-        has_dessert: true,
+        has_dessert: false,
         bestseller: false,
         image_url: "kalbas_menu_vege.jpg"
       },
       {
         id: 6,
-        name: "Menu Sandwich Kalbas'",
+        name: "Menu Sandwich Peyi poulet",
         category: "Menus",
-        description: "Sandwich Kalbas' + Frites de patate douce + Boisson maison au choix.",
-        price: 13.50,
+        description: "Sandwich Peyi poulet + Frites de patate douce + Boisson maison au choix.",
+        price: 14.00,
         available: true,
-        is_kalbas_bowl: false,
+        is_kalbas_bowl: true,
         has_drink: true,
         has_dessert: false,
         bestseller: false,
@@ -1114,12 +1123,12 @@
         bestseller: false,
         image_url: ""
       }
-    ];
+    ].map(normalizeProduct);
 
     const EXTRAS = [
-      { id: 'xl', name: 'Format XL (+30 % de garniture)', price: 3, onlyKalbas: true },
-      { id: 'avocat', name: 'Supplément Avocat frais', price: 1.5, onlyKalbas: false },
-      { id: 'plantain', name: 'Supplément Alloco / Plantain', price: 2, onlyKalbas: false }
+      { id: 'xl', name: 'Format XL', price: 2, onlyPlat: true },
+      { id: 'avocat', name: 'Supplément Avocat frais', price: 1.5, onlyPlat: false },
+      { id: 'plantain', name: 'Supplément Alloco / Plantain', price: 2, onlyPlat: false }
     ];
 
     const eur = n => Number(n || 0).toFixed(2).replace('.', ',') + ' €';
@@ -1170,7 +1179,7 @@
           db.from('orders').select('*').order('created_at', { ascending: false }).limit(50)
         ]);
         if (prods && prods.length) {
-          products = prods.map(p => ({ ...p, name: cleanProductTitle(p.name) }));
+          products = prods.map(normalizeProduct);
         }
         if (sets) settings = { ...settings, ...sets };
         if (ords) orders = ords;
@@ -1213,21 +1222,21 @@
       let out = '';
       groups.forEach(g => {
         out += `<div class="sec-label">${g}</div><div class="prod-grid">`;
-        list.filter(p => p.category === g).forEach(p => {
-          const displayName = cleanProductTitle(p.name);
+        list.filter(p => p.category === g).forEach(rawP => {
+          const p = normalizeProduct(rawP);
           const off = !p.available;
           const ctrl = off
             ? `<span class="rupture-pill">Épuisé</span>`
             : `<button class="add-pill" onclick="openOpt('${p.id}')">Ajouter</button>`;
           const thumb = p.image_url
-            ? `<div class="prod-thumb zoomable" onclick="openPhoto('${p.id}')" title="Agrandir la photo"><img src="${p.image_url}" alt="${displayName}" onerror="this.style.display='none';this.parentNode.classList.remove('zoomable');this.parentNode.onclick=null;this.parentNode.textContent='${(displayName || 'K').slice(0, 2).toUpperCase()}'"><span class="zoom-hint">⤢</span></div>`
-            : `<div class="prod-thumb">${(displayName || 'K').slice(0, 2).toUpperCase()}</div>`;
+            ? `<div class="prod-thumb zoomable" onclick="openPhoto('${p.id}')" title="Agrandir la photo"><img src="${p.image_url}" alt="${p.name}" onerror="this.style.display='none';this.parentNode.classList.remove('zoomable');this.parentNode.onclick=null;this.parentNode.textContent='${(p.name || 'K').slice(0, 2).toUpperCase()}'"><span class="zoom-hint">⤢</span></div>`
+            : `<div class="prod-thumb">${(p.name || 'K').slice(0, 2).toUpperCase()}</div>`;
           const bestBadge = p.bestseller ? `<span class="best-tag">Best-seller</span>` : '';
           out += `
             <div class="prod-row ${off ? 'off' : ''}">
               ${thumb}
               <div class="prod-main">
-                <div class="prod-title">${displayName} ${bestBadge}</div>
+                <div class="prod-title">${p.name} ${bestBadge}</div>
                 <div class="prod-sub">${p.description || ''}</div>
               </div>
               <div class="prod-right">
@@ -1243,12 +1252,12 @@
 
     /* Lightbox photo plat */
     function openPhoto(id) {
-      const p = products.find(x => String(x.id) === String(id));
-      if (!p || !p.image_url) return;
-      const displayName = cleanProductTitle(p.name);
+      const raw = products.find(x => String(x.id) === String(id));
+      if (!raw || !raw.image_url) return;
+      const p = normalizeProduct(raw);
       document.getElementById('lb-img').src = p.image_url;
-      document.getElementById('lb-img').alt = displayName;
-      document.getElementById('lb-title').textContent = displayName;
+      document.getElementById('lb-img').alt = p.name;
+      document.getElementById('lb-title').textContent = p.name;
       document.getElementById('lb-price').textContent = eur(p.price);
       document.getElementById('lb-desc').textContent = p.description || '';
       const addBtn = document.getElementById('lb-add-btn');
@@ -1270,13 +1279,14 @@
 
     function openOpt(id) {
       if (settings.is_paused) return alert("Commandes momentanément en pause.");
-      const p = products.find(x => String(x.id) === String(id));
-      if (!p || !p.available) return;
-      const displayName = cleanProductTitle(p.name);
-      if (!p.has_drink && !p.has_dessert && p.is_kalbas_bowl !== true && p.category !== 'Menus') {
+      const raw = products.find(x => String(x.id) === String(id));
+      if (!raw || !raw.available) return;
+      const p = normalizeProduct(raw);
+      const supportsExtras = p.category === 'Plats' || p.category === 'Menus' || !!p.is_kalbas_bowl;
+      if (!p.has_drink && !supportsExtras) {
         addItem({
           productId: p.id,
-          name: displayName,
+          name: p.name,
           category: p.category,
           is_kalbas_bowl: p.is_kalbas_bowl,
           unitPrice: Number(p.price),
@@ -1286,14 +1296,13 @@
         });
         return;
       }
-      editProd = { ...p, name: displayName };
+      editProd = p;
       pickExtras = [];
       const firstOk = drinksAvail().find(d => d.available);
       pickDrink = firstOk ? firstOk.name : '';
-      document.getElementById('o-title').textContent = displayName;
+      document.getElementById('o-title').textContent = p.name;
       document.getElementById('o-sub').textContent = p.description || '';
       document.getElementById('o-drink-sec').style.display = p.has_drink ? 'block' : 'none';
-      document.getElementById('o-dessert-sec').style.display = p.has_dessert ? 'block' : 'none';
       paintDrinks();
       paintExtras();
       paintOptBtn();
@@ -1309,7 +1318,8 @@
     }
 
     function paintExtras() {
-      const list = EXTRAS.filter(e => !e.onlyKalbas || editProd.is_kalbas_bowl);
+      const isPlatOrMenu = editProd.category === 'Plats' || editProd.category === 'Menus' || !!editProd.is_kalbas_bowl;
+      const list = EXTRAS.filter(e => !e.onlyPlat || isPlatOrMenu);
       document.getElementById('o-extras').innerHTML = list.map(e => {
         const on = pickExtras.some(x => x.id === e.id);
         return `<div class="opt-row ${on ? 'on' : ''}" onclick="toggleEx('${e.id}')"><span>${e.name}</span><span>+${eur(e.price)}</span></div>`;
@@ -1568,7 +1578,7 @@
         html: `
           <div class="legal-block">
             <h4>Commandes et retrait</h4>
-            <div>Les commandes sont préparées à la minute pour le jour et le créneau horaire sélectionnés (aujourd'hui ou demain) au comptoir Kalbas' Les Halles, 2 Passage des Lingères, 75001 Paris.</div>
+            <div>Les commandes sont préparées à la minute pour le jour et le créneau horaire sélectionnés (aujourd'hui ou demain) au comptoir Kalbas' · Click &amp; Collect - Paris les Halles, 2 Passage des Lingères, 75001 Paris.</div>
           </div>
           <div class="legal-block">
             <h4>Tarifs et règlement</h4>
