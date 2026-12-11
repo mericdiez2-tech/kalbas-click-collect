@@ -1798,7 +1798,18 @@ console.log("Yavin:", settings.yavin_online_enabled);
       const { sub, disc, tot } = calcAmounts();
       const num = 'K-' + Math.floor(100 + Math.random() * 900);
       const isOnline = !!(settings.yavin_online_enabled && payMode === 'online');
-
+if (isOnline) {
+  const { data, error } = await db.functions.invoke('create-payment', {
+    body: { cart, name, phone, slot, promo: appliedPromo }
+  });
+  if (error || !data?.url) {
+    btn.disabled = false;
+    paintSubmitLabel();
+    return alert("Paiement impossible, merci de réessayer.");
+  }
+  window.location.href = data.url;
+  return;
+}
       const row = {
         order_number: num,
         customer_name: name,
@@ -1931,6 +1942,8 @@ console.log("Yavin:", settings.yavin_online_enabled);
     startAmbianceCarousel();
     loadAllData();
     subscribeRealtime();
+    if (new URLSearchParams(location.search).get('paiement') === 'ok')
+  alert("Merci ! Votre paiement est en cours de validation.");
   </script>
 </body>
 </html>
