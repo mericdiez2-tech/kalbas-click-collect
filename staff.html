@@ -1,103 +1,298 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Staff - Kalbas' Click & Collect</title>
-    <style>
-        body { font-family: sans-serif; margin: 0; padding: 20px; background: #f4f4f9; display: flex; flex-direction: column; align-items: center; }
-        #auth-screen, #admin-screen { width: 100%; max-width: 600px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        #admin-screen { display: none; }
-        .tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid #ccc; }
-        .tab-btn { padding: 10px 20px; cursor: pointer; border: none; background: none; font-size: 16px; }
-        .tab-btn.active { border-bottom: 2px solid #000; font-weight: bold; }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        .item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
-        .order-card { background: #fff; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 15px; }
-        .yavin-btn { background: #007bff; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Staff · Kalbas'</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#F7F5F0;--card:#fff;--ink:#14221B;--mut:#5A655F;--line:#E2DBD0;--forest:#132A20;--acc:#E16E41;--accd:#C6572B;--ok:#197A43;--bad:#C32F25;--warn:#9A6700}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+h2,h3{margin:18px 0 8px}
+a{color:var(--accd)}
+.hide{display:none!important}
+.muted{color:var(--mut);font-size:13px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700}
+.btn:hover{background:var(--accd)}
+.btn.sec{background:#fff;color:var(--forest);border:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#login{min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--forest)}
+.box{background:var(--bg);border-radius:16px;padding:28px 24px;width:100%;max-width:380px}
+.box h1{margin:0 0 4px;font-size:24px}
+.box .btn{width:100%;margin-top:18px;padding:14px}
+.pw{position:relative}
+.pw button{position:absolute;right:6px;top:6px;bottom:6px;border:0;background:none;color:var(--mut);font-weight:700;padding:0 10px}
+#err{color:var(--bad);font-size:13px;min-height:18px;margin:10px 0 0}
+header{position:sticky;top:0;z-index:5;background:var(--forest);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:18px}
+.bar{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #ffffff55;background:none;color:#fff;border-radius:99px;padding:7px 13px;font-weight:700;font-size:13px}
+.chip.on{background:var(--ok);border-color:var(--ok)}
+.chip.bad{background:var(--bad);border-color:var(--bad)}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:14px 18px;font-weight:700;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--forest);border-color:var(--acc)}
+.tabs i{font-style:normal;background:var(--acc);color:#fff;border-radius:99px;padding:1px 8px;margin-left:4px;font-size:12px}
+.tabs i:empty{display:none}
+section{max-width:1200px;margin:0 auto;padding:6px 14px 40px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;align-items:start}
+.col h3 i{font-style:normal;color:var(--mut);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:12px;padding:14px;margin-bottom:12px;display:grid;gap:8px}
+.card.preparing{border-left-color:var(--warn)}
+.card.ready{border-left-color:var(--ok)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slot{font-size:22px;letter-spacing:-.02em}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{font-size:16px;padding:3px 0}
+.card li small{display:block;color:var(--mut);font-size:13px;margin-left:24px}
+.b{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.b.ok{background:#E3F4EA;color:var(--ok)}
+.b.due{background:#FFF1D6;color:var(--warn)}
+.b.wait{background:#EEE;color:var(--mut)}
+.row .btn{margin-left:6px}
+.hrow,.prod{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hrow .r,.prod .act{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.filters{display:grid;grid-template-columns:200px 1fr;gap:10px;margin:14px 0 4px}
+.sw{position:relative;display:inline-block;width:52px;height:30px;margin:0}
+.sw input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;background:#C9C3B8;border-radius:99px;transition:.15s}
+.sw span:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.15s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span:after{transform:translateX(22px)}
+.set{max-width:420px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 16px 16px}
+.set .ck,#dlg .ck{display:flex;align-items:center;gap:8px;font-weight:500}
+.ck input{width:auto}
+dialog{border:0;border-radius:16px;padding:20px;width:min(480px,94vw);background:var(--bg)}
+dialog::backdrop{background:#132A2299}
+</style>
 </head>
 <body>
 
-    <!-- Écran d'authentification -->
-    <div id="auth-screen">
-        <h2>Accès Staff</h2>
-        <input type="password" id="password-input" placeholder="Mot de passe">
-        <button onclick="checkPassword()">Accéder</button>
-        <p id="auth-error" style="color: red; display: none;">Mot de passe incorrect.</p>
+<main id="login" class="hide">
+  <form class="box" id="lf">
+    <h1>Kalbas' · Staff</h1>
+    <div class="muted">Connectez-vous pour gérer les commandes.</div>
+    <label for="em">E-mail</label>
+    <input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Mot de passe</label>
+    <div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="eye">Afficher</button></div>
+    <p id="err" role="alert"></p>
+    <button class="btn" id="go">Se connecter</button>
+  </form>
+</main>
+
+<div id="app" class="hide">
+  <header>
+    <b>Kalbas' · Staff</b>
+    <div class="bar">
+      <button id="bp" class="chip" onclick="tog('is_paused')"></button>
+      <button id="bo" class="chip" onclick="tog('yavin_online_enabled')"></button>
+      <button id="bs" class="chip" onclick="sound()"></button>
+      <button class="chip" onclick="out()">Se déconnecter</button>
     </div>
+  </header>
+  <nav class="tabs">
+    <button data-t="orders" class="on">Commandes <i id="cnt"></i></button>
+    <button data-t="hist">Historique</button>
+    <button data-t="menu">Carte et réglages</button>
+  </nav>
+  <section id="orders"></section>
+  <section id="hist" class="hide">
+    <div class="filters"><input type="date" id="hd" aria-label="Jour"><input id="hq" placeholder="Rechercher un nom, un téléphone, un numéro" aria-label="Recherche"></div>
+    <p class="muted" id="hsum"></p>
+    <div id="hlist"></div>
+  </section>
+  <section id="menu" class="hide"></section>
+</div>
 
-    <!-- Écran principal Staff -->
-    <div id="admin-screen">
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('orders')">Cuisine (Commandes)</button>
-            <button class="tab-btn" onclick="switchTab('menu')">Gestion Carte</button>
-        </div>
-
-        <!-- Vue Cuisine -->
-        <div id="orders-tab" class="tab-content active">
-            <h2>Commandes en cours</h2>
-            <div id="orders-container"></div>
-        </div>
-
-        <!-- Vue Gestion Carte -->
-        <div id="menu-tab" class="tab-content">
-            <h2>Disponibilité des plats</h2>
-            <div class="item-row">
-                <span>Sandwich Peyi poulet</span>
-                <input type="checkbox" checked onchange="toggleItem('poulet', this.checked)">
-            </div>
-            <div class="item-row">
-                <span>Bowl Veggie</span>
-                <input type="checkbox" checked onchange="toggleItem('veggie', this.checked)">
-            </div>
-        </div>
+<dialog id="dlg">
+  <form id="f">
+    <h2 style="margin-top:0" id="ft">Produit</h2>
+    <label for="f_name">Nom</label><input id="f_name" required>
+    <label for="f_description">Description</label><textarea id="f_description" rows="3"></textarea>
+    <div class="row" style="align-items:flex-start">
+      <div style="flex:1"><label for="f_price">Prix (€)</label><input id="f_price" inputmode="decimal" required></div>
+      <div style="flex:1"><label for="f_sort_order">Ordre d'affichage</label><input id="f_sort_order" type="number"></div>
     </div>
+    <label for="f_category">Catégorie</label><input id="f_category" list="cats" required><datalist id="cats"></datalist>
+    <label for="f_image">Photo (nom du fichier ou adresse)</label><input id="f_image" placeholder="kalbas_poulet.jpg">
+    <label class="ck"><input type="checkbox" id="f_has_drink"> Boisson incluse (menu)</label>
+    <label class="ck"><input type="checkbox" id="f_is_kalbas_bowl"> Propose les suppléments (plat ou menu)</label>
+    <div class="row" style="margin-top:18px"><button type="button" class="btn sec" onclick="$('dlg').close()">Annuler</button><button class="btn">Enregistrer</button></div>
+  </form>
+</dialog>
 
-    <script>
-        function checkPassword() {
-            const pwd = document.getElementById('password-input').value;
-            if (pwd === '4bas2026') {
-                document.getElementById('auth-screen').style.display = 'none';
-                document.getElementById('admin-screen').style.display = 'block';
-                loadOrders();
-            } else {
-                document.getElementById('auth-error').style.display = 'block';
-            }
-        }
+<script>
+const sb=supabase.createClient('https://zzmjuvggqgxohhuctyie.supabase.co','sb_publishable_N-6G7b-oYGbx6ly-ofa4AQ_3qDAAacs');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Number(n||0).toFixed(2).replace('.',',')+' €';
+const hm=d=>new Date(d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const NEXT={new:['preparing','Lancer la préparation'],preparing:['ready','Commande prête'],ready:['done','Remise au client']};
+const LAB={new:'Nouvelle',preparing:'En préparation',ready:'Prête',done:'Remise',cancelled:'Annulée'};
+const st={orders:[],hist:[],products:[],settings:{},known:null,audio:null,sound:true,tab:'orders',on:false};
+const awaiting=o=>o.payment_method==='online_cb_tr'&&o.payment_status!=='paid';
+const isNew=o=>o.status==='new'&&!awaiting(o);
+const pay=o=>o.payment_status==='paid'?['ok',o.payment_method==='on_site'?'Encaissé':'Payé en ligne']:awaiting(o)?['wait','Paiement en attente']:['due','À encaisser sur place'];
 
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            
-            if (tabName === 'orders') {
-                document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
-                document.getElementById('orders-tab').classList.add('active');
-            } else {
-                document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
-                document.getElementById('menu-tab').classList.add('active');
-            }
-        }
+/* Connexion */
+$('eye').onclick=()=>{const p=$('pw'),h=p.type==='password';p.type=h?'text':'password';$('eye').textContent=h?'Masquer':'Afficher'};
+$('lf').onsubmit=async e=>{
+  e.preventDefault();unlock();$('go').disabled=true;$('err').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+  $('go').disabled=false;
+  if(error)return $('err').textContent='E-mail ou mot de passe incorrect.';
+  start();
+};
+async function out(){await sb.auth.signOut();location.reload()}
+(async()=>{const {data}=await sb.auth.getSession();data.session?start():$('login').classList.remove('hide')})();
+document.addEventListener('click',unlock,{once:true});
+window.addEventListener('focus',()=>document.title="Staff · Kalbas'");
 
-        function loadOrders() {
-            const container = document.getElementById('orders-container');
-            container.innerHTML = `
-                <div class="order-card">
-                    <p><strong>Commande #101</strong> - Jean Dupont</p>
-                    <p>Heure souhaitée : 12:30</p>
-                    <p>Contenu : 1x Sandwich Peyi poulet</p>
-                    <button class="yavin-btn" onclick="validatePayment('101')">Valider paiement Yavin</button>
-                </div>
-            `;
-        }
+function start(){
+  if(st.on)return;st.on=true;
+  $('login').classList.add('hide');$('app').classList.remove('hide');
+  $('hd').value=new Date().toLocaleDateString('sv-SE');
+  $('hd').onchange=loadHist;$('hq').oninput=renderHist;
+  refresh();
+  sb.channel('staff').on('postgres_changes',{event:'*',schema:'public'},refresh).subscribe();
+  setInterval(refresh,20000);
+}
 
-        function validatePayment(orderId) {
-            alert('Paiement Yavin validé pour la commande #' + orderId);
-        }
+/* Onglets */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  st.tab=b.dataset.t;
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['orders','hist','menu'].forEach(t=>$(t).classList.toggle('hide',t!==st.tab));
+  if(st.tab==='hist')loadHist();
+  render(true);
+});
 
-        function toggleItem(itemId, isAvailable) {
-            console.log('Plat ' + itemId + ' disponible : ' + isAvailable);
-        }
-    </script>
+/* Données */
+async function refresh(){
+  const since=new Date(Date.now()-36*36e5).toISOString();
+  const [o,p,s]=await Promise.all([
+    sb.from('orders').select('*').in('status',['new','preparing','ready']).gte('created_at',since).order('created_at'),
+    sb.from('products').select('*').order('sort_order').order('name'),
+    sb.from('settings').select('*').eq('id',1).maybeSingle()]);
+  if(o.error){if(/jwt|auth/i.test(o.error.message))return out();return console.error(o.error)}
+  st.orders=o.data||[];st.products=p.data||[];st.settings=s.data||{};
+  notify();render();
+}
+function render(force){
+  const s=st.settings;
+  $('bp').className='chip '+(s.is_paused?'bad':'on');$('bp').textContent=s.is_paused?'Commandes en pause':'Commandes ouvertes';
+  $('bo').className='chip '+(s.yavin_online_enabled?'on':'');$('bo').textContent='Paiement en ligne : '+(s.yavin_online_enabled?'oui':'non');
+  $('bs').textContent=st.sound?'Son activé':'Son coupé';
+  const n=st.orders.filter(isNew).length;$('cnt').textContent=n||'';
+  if(st.tab==='orders')renderOrders();
+  if(st.tab==='menu'&&(force||!$('menu').contains(document.activeElement)))renderMenu();
+}
+async function tog(k){await sb.from('settings').update({[k]:!st.settings[k]}).eq('id',1);refresh()}
+function sound(){st.sound=!st.sound;render()}
+
+/* Alertes */
+function unlock(){try{st.audio=st.audio||new(window.AudioContext||window.webkitAudioContext)();st.audio.resume()}catch(e){}}
+function beep(){
+  if(!st.sound||!st.audio)return;
+  [0,.3,.6].forEach(t=>{const o=st.audio.createOscillator(),g=st.audio.createGain(),c=st.audio.currentTime+t;
+    o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(st.audio.destination);o.start(c);o.stop(c+.18)});
+}
+function notify(){
+  const ids=new Set(st.orders.filter(isNew).map(o=>o.id));
+  if(st.known&&[...ids].some(i=>!st.known.has(i))){beep();document.title='🔔 Nouvelle commande'}
+  st.known=ids;
+}
+
+/* Commandes */
+function card(o){
+  const [c,l]=pay(o),nx=NEXT[o.status];
+  const it=(o.items||[]).map(i=>`<li><b>${esc(i.qty)}×</b> ${esc(i.name)}${[i.drink,...(i.extras||[]).map(e=>e.name)].filter(Boolean).map(x=>`<small>${esc(x)}</small>`).join('')}</li>`).join('');
+  return `<article class="card ${o.status}"><div class="top"><b class="slot">${esc(o.pickup_slot)}</b><span class="b ${c}">${l}</span></div>
+  <div><b>${esc(o.order_number)}</b> · ${esc(o.customer_name)} · <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a></div>
+  <ul>${it}</ul>
+  <div class="muted">Reçue à ${hm(o.created_at)}${o.promo_code?' · code '+esc(o.promo_code):''}</div>
+  <div class="row"><b>${eur(o.total)}</b><span>${nx&&!awaiting(o)?`<button class="btn" onclick="adv('${o.id}','${nx[0]}')">${nx[1]}</button>`:''}<button class="btn sec" onclick="cancel('${o.id}')">Annuler</button></span></div></article>`;
+}
+function renderOrders(){
+  const live=st.orders.filter(o=>!awaiting(o));
+  const wait=st.orders.filter(o=>awaiting(o)&&Date.now()-new Date(o.created_at)<72e5);
+  const col=(t,s)=>{const l=live.filter(o=>o.status===s);return `<div class="col"><h3>${t} <i>${l.length}</i></h3>${l.map(card).join('')||'<p class="muted">Aucune commande.</p>'}</div>`};
+  $('orders').innerHTML=`<div class="cols">${col('Nouvelles','new')}${col('En préparation','preparing')}${col('Prêtes','ready')}</div>`
+    +(wait.length?`<h3>Paiement en ligne en attente</h3><p class="muted">Ne préparez pas ces commandes avant qu'elles passent en « Payé en ligne ».</p><div class="cols">${wait.map(card).join('')}</div>`:'');
+}
+async function upd(id,patch){
+  const {error}=await sb.from('orders').update(patch).eq('id',id);
+  if(error)alert('Modification impossible : '+error.message);
+  refresh();
+}
+function adv(id,to){
+  const o=st.orders.find(x=>x.id===id),patch={status:to};
+  if(to==='done'&&o.payment_method==='on_site')patch.payment_status='paid';
+  upd(id,patch);
+}
+function cancel(id){if(confirm('Annuler cette commande ?'))upd(id,{status:'cancelled'})}
+
+/* Historique */
+async function loadHist(){
+  const a=new Date($('hd').value+'T00:00:00'),b=new Date(a.getTime()+864e5);
+  const {data,error}=await sb.from('orders').select('*').gte('created_at',a.toISOString()).lt('created_at',b.toISOString()).order('created_at',{ascending:false});
+  if(error)return alert('Lecture impossible : '+error.message);
+  st.hist=data||[];renderHist();
+}
+function renderHist(){
+  const q=$('hq').value.trim().toLowerCase();
+  const list=st.hist.filter(o=>!q||[o.customer_name,o.customer_phone,o.order_number].join(' ').toLowerCase().includes(q));
+  const valid=list.filter(o=>o.status!=='cancelled'&&!awaiting(o));
+  $('hsum').textContent=`${valid.length} commande(s) · ${eur(valid.reduce((s,o)=>s+Number(o.total||0),0))}`;
+  $('hlist').innerHTML=list.map(o=>{const [c,l]=pay(o);
+    return `<div class="hrow"><div><b>${hm(o.created_at)} · ${esc(o.order_number)}</b> ${esc(o.customer_name)} · ${esc(o.customer_phone)}<div class="muted">${(o.items||[]).map(i=>esc(i.qty)+'× '+esc(i.name)).join(', ')}</div></div>
+    <div class="r"><b>${eur(o.total)}</b><span class="b ${c}">${l}</span><span class="muted">${LAB[o.status]||esc(o.status)}</span></div></div>`}).join('')||'<p class="muted">Aucune commande ce jour-là.</p>';
+}
+
+/* Carte et réglages */
+function renderMenu(){
+  const s=st.settings,cats=[...new Set(st.products.map(p=>p.category))];
+  $('menu').innerHTML=`<div class="row"><h2>Carte</h2><button class="btn" onclick="edit()">Ajouter un produit</button></div>`
+  +cats.map(c=>`<h3>${esc(c)}</h3>`+st.products.filter(p=>p.category===c).map(p=>
+    `<div class="prod"><div><b>${esc(p.name)}</b> · ${eur(p.price)}<div class="muted">${esc(p.description)}</div></div>
+    <div class="act"><span class="muted">${p.available?'Disponible':'Épuisé'}</span><label class="sw"><input type="checkbox" ${p.available?'checked':''} aria-label="Disponible" onchange="avail('${esc(p.id)}',this.checked)"><span></span></label><button class="btn sec" onclick="edit('${esc(p.id)}')">Modifier</button></div></div>`).join('')).join('')
+  +`<h2>Réglages</h2><div class="set"><label for="s1">Code promo</label><input id="s1" value="${esc(s.promo_code)}">
+  <label for="s2">Remise (€)</label><input id="s2" inputmode="decimal" value="${esc(s.promo_amount)}">
+  <label for="s3">Commandes maximum par créneau</label><input id="s3" type="number" value="${esc(s.max_orders_per_slot)}">
+  <label class="ck"><input type="checkbox" id="s4" ${s.promo_active?'checked':''}> Code promo actif</label>
+  <button class="btn" style="margin-top:14px" onclick="saveSet()">Enregistrer les réglages</button></div>`;
+}
+async function avail(id,v){await sb.from('products').update({available:v}).eq('id',id);refresh()}
+async function saveSet(){
+  const {error}=await sb.from('settings').update({promo_code:$('s1').value.trim().toUpperCase(),promo_amount:parseFloat($('s2').value.replace(',','.'))||0,max_orders_per_slot:parseInt($('s3').value)||5,promo_active:$('s4').checked}).eq('id',1);
+  if(error)return alert('Enregistrement impossible : '+error.message);
+  refresh();
+}
+function edit(id){
+  const p=st.products.find(x=>String(x.id)===id)||{category:'Plats',sort_order:99};
+  $('f').dataset.id=p.id||'';$('ft').textContent=p.id?'Modifier le produit':'Nouveau produit';
+  ['name','description','price','category','image','sort_order'].forEach(k=>$('f_'+k).value=p[k]??'');
+  $('f_has_drink').checked=!!p.has_drink;$('f_is_kalbas_bowl').checked=!!p.is_kalbas_bowl;
+  $('cats').innerHTML=[...new Set(st.products.map(x=>x.category))].map(c=>`<option value="${esc(c)}">`).join('');
+  $('dlg').showModal();
+}
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  const id=$('f').dataset.id;
+  const row={name:$('f_name').value.trim(),description:$('f_description').value.trim(),price:parseFloat($('f_price').value.replace(',','.')),category:$('f_category').value.trim(),image:$('f_image').value.trim()||null,sort_order:parseInt($('f_sort_order').value)||99,has_drink:$('f_has_drink').checked,is_kalbas_bowl:$('f_is_kalbas_bowl').checked};
+  if(!row.name||isNaN(row.price)||!row.category)return alert('Le nom, le prix et la catégorie sont obligatoires.');
+  const {error}=id?await sb.from('products').update(row).eq('id',id):await sb.from('products').insert({...row,id:'p'+Date.now().toString(36),available:true});
+  if(error)return alert('Enregistrement impossible : '+error.message);
+  $('dlg').close();refresh();
+};
+</script>
 </body>
 </html>
