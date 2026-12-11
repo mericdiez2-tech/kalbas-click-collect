@@ -1728,7 +1728,7 @@
     }
 
     function closeBag() { document.getElementById('bag-modal').classList.remove('open'); }
-
+console.log("Yavin:", settings.yavin_online_enabled);
     function paintPayChoices() {
       let h = '';
       h += `<div class="opt-row ${payMode==='counter'?'on':''}" onclick="payMode='counter';paintPayChoices();paintSubmitLabel();"><span>Sur place au comptoir (CB, Espèces, Ticket Restaurant)</span><span>${payMode==='counter'?'✓':''}</span></div>`;
