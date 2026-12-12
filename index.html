@@ -1113,11 +1113,10 @@
     const hasSupabaseKey = SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('REMPLACEZ');
     const db = hasSupabaseKey ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-    function normalizeProduct(p) {
-      let name = (p.name || '')
-        .replace(/kalbas['’]?\s*poulet\s*r[ôo]ti/gi, "Kalbas' Poulet")
-        .replace(/bokits?\s*\/\s*sandwich\s*kalbas['’]?/gi, "Sandwich Peyi poulet")
-        .replace(/sandwich\s*kalbas['’]?/gi, "Sandwich Peyi poulet");
+  function normalizeProduct(p) {
+  return { ...p, price: Number(p.price), image_url: p.image_url || p.image,
+    is_kalbas_bowl: p.category === 'Plats' || p.category === 'Menus' || !!p.is_kalbas_bowl, has_dessert: false };
+}
 
       let price = Number(p.price);
       if (/^sandwich\s*peyi\s*poulet$/i.test(name.trim())) {
@@ -1338,7 +1337,7 @@
         const [{ data: prods }, { data: sets }, { data: ords }] = await Promise.all([
           db.from('products').select('*').order('id'),
           db.from('settings').select('*').eq('id', 1).maybeSingle(),
-          db.from('orders').select('*').order('created_at', { ascending: false }).limit(50)
+          db.rpc('slot_counts').
         ]);
         if (prods && prods.length) {
           products = prods.map(normalizeProduct);
@@ -1383,10 +1382,8 @@
           if (!isToday || slotMinutes >= minAllowedMinutes) {
             const timeStr = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
             const fullSlotValue = `${dayLabel} · ${timeStr}`;
-            const count = orders.filter(o =>
-              (o.pickup_slot === fullSlotValue || (isToday && o.pickup_slot === timeStr)) && o.status !== 'done'
-            ).length;
-            const full = count >= (settings.max_orders_per_slot || 5);
+            const count = orders.filter(o => o.pickup_slot === fullSlotValue || (isToday && o.pickup_slot === timeStr)).reduce((s, o) => s + o.n, 0);
+          const full = count >= (settings.max_orders_per_slot || 5);
             slots.push({
               value: fullSlotValue,
               label: `${dayLabel} · ${lbl} · ${timeStr}${full ? ' (Complet)' : ''}`,
@@ -1825,10 +1822,17 @@ if (isOnline) {
         status: 'new'
       };
 
-      if (db) {
-        try { await db.from('orders').insert([row]); } catch (e) { orders.unshift({ ...row, id: Date.now() }); }
-      } else {
-        orders.unshift({ ...row, id: Date.now() });
+           if (!db) {
+        btn.disabled = false;
+        paintSubmitLabel();
+        return alert("Service momentanément indisponible, merci de réessayer.");
+      }
+      const { error } = await db.from('orders').insert([row]);
+      if (error) {
+        console.error(error);
+        btn.disabled = false;
+        paintSubmitLabel();
+        return alert("Commande non enregistrée, merci de réessayer.");
       }
 
       cart = []; appliedPromo = null;
