@@ -1117,28 +1117,7 @@
   return { ...p, price: Number(p.price), image_url: p.image_url || p.image,
     is_kalbas_bowl: p.category === 'Plats' || p.category === 'Menus' || !!p.is_kalbas_bowl, has_dessert: false };
 }
-
-      let price = Number(p.price);
-      if (/^sandwich\s*peyi\s*poulet$/i.test(name.trim())) {
-        price = 7.80;
-      } else if (/^menu\s*sandwich/i.test(name.trim())) {
-        name = "Menu Sandwich Peyi poulet";
-        price = 14.00;
-      } else if (p.category === 'Menus' && (!p.price || Number(p.price) === 15.90 || Number(p.price) === 14.90)) {
-        price = 17.80;
-      }
-
-      const isBowlOrPlat = p.category === 'Plats' || p.category === 'Menus' || !!p.is_kalbas_bowl;
-
-      return {
-        ...p,
-        name,
-        price,
-        is_kalbas_bowl: isBowlOrPlat,
-        has_dessert: false
-      };
-    }
-
+    
     const DEFAULT_PRODUCTS = [
       {
         id: 1,
@@ -1337,7 +1316,7 @@
         const [{ data: prods }, { data: sets }, { data: ords }] = await Promise.all([
           db.from('products').select('*').order('id'),
           db.from('settings').select('*').eq('id', 1).maybeSingle(),
-          db.rpc('slot_counts').
+          db.rpc('slot_counts')
         ]);
         if (prods && prods.length) {
           products = prods.map(normalizeProduct);
