@@ -2232,18 +2232,53 @@
     startAmbianceCarousel();
     loadAllData();
     subscribeRealtime();
-    const retour = new URLSearchParams(location.search).get('paiement');
+      const qs = new URLSearchParams(location.search);
+    const retour = qs.get('paiement');
     if (retour === 'ok' || retour === 'annule') {
-      const ok = retour === 'ok';
-      document.querySelector('#ok-modal h2').textContent = ok ? 'Merci !' : 'Paiement annulé';
-      document.querySelector('#ok-modal p').textContent = ok
-        ? 'Votre commande est transmise au restaurant.'
-        : "Votre commande n'a pas été payée. Vous pouvez la refaire depuis la carte.";
-      document.getElementById('ok-pay-label').textContent = ok
-        ? 'Elle sera préparée dès la confirmation du paiement. Un souci ? 06 19 56 60 74'
-        : 'Besoin d’aide ? 06 19 56 60 74';
-      document.getElementById('ok-modal').classList.add('open');
+      const oid = ((qs.get('oid') || '').match(/[0-9a-f-]{36}/i) || [''])[0];
       history.replaceState(null, '', location.pathname);
+      showReturn(retour === 'ok', oid);
+    }
+
+    async function showReturn(ok, id) {
+      const h = document.querySelector('#ok-modal h2');
+      const p = document.querySelector('#ok-modal p');
+      const l = document.getElementById('ok-pay-label');
+      l.style.whiteSpace = 'pre-line';
+      document.getElementById('ok-modal').classList.add('open');
+      if (!ok) {
+        h.textContent = 'Paiement annulé';
+        p.textContent = "Votre commande n'a pas été payée. Vous pouvez la refaire depuis la carte.";
+        l.textContent = 'Besoin d’aide ? Appelez-nous au 06 19 56 60 74.';
+        return;
+      }
+      h.textContent = 'Vérification de votre paiement…';
+      p.textContent = 'Un instant, nous confirmons auprès de la banque.';
+      l.textContent = '';
+      let paidSeen = 0;
+      for (let i = 0; id && db && i < 16; i++) {
+        const { data } = await db.rpc('order_status', { p_id: id });
+        const o = data && data[0];
+        if (o && o.payment_status === 'paid') {
+          paidSeen++;
+          if (o.sms_sent || paidSeen > 3) {
+            const f = (o.customer_name || '').trim().split(/\s+/)[0];
+            const prenom = f ? f.charAt(0).toUpperCase() + f.slice(1).toLowerCase() : '';
+            h.textContent = prenom ? `Merci ${prenom} !` : 'Merci !';
+            p.textContent = `Votre paiement est confirmé et la commande N° ${o.order_number} est bien transmise à notre équipe en cuisine.`;
+            l.textContent = `Retrait : ${o.pickup_slot}\n2 passage des Lingères, Paris 1er (Châtelet – Les Halles)\n\n`
+              + (o.sms_sent
+                ? `Un SMS de confirmation vient d’être envoyé au numéro se terminant par ${o.phone_hint}.`
+                : 'Gardez bien ce numéro de commande.')
+              + '\nÀ très vite chez Kalbas’ !';
+            return;
+          }
+        }
+        await new Promise(r => setTimeout(r, 2500));
+      }
+      h.textContent = 'Paiement en cours de validation';
+      p.textContent = 'Nous avons bien reçu votre commande.';
+      l.textContent = 'Elle part en cuisine dès que la banque confirme le paiement.\nSans nouvelle dans quelques minutes, appelez-nous au 06 19 56 60 74.';
     }
   </script>
 </body>
