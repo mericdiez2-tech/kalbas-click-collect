@@ -25,13 +25,16 @@ a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto}
 /* hero */
 :root{--bar-h:62px}
-.bar{position:sticky;top:0;z-index:40;height:var(--bar-h);background:var(--noir);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;padding:0 16px}
-.hero{position:relative;height:clamp(150px,24vh,210px);overflow:hidden;background:#2A2F25}
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;height:var(--bar-h);background:transparent;border-bottom:1px solid transparent;display:flex;align-items:center;gap:10px;padding:0 16px;transition:background .35s ease,border-color .35s ease}
+.bar.scrolled{background:var(--sable);border-bottom-color:rgba(27,30,24,.15)}
+.bar.scrolled .brand{color:var(--noir)}
+.bar.scrolled .pill{background:var(--noir);color:var(--creme)}
+.hero{position:relative;height:clamp(300px,40vh,380px);overflow:hidden;background:#2A2F25}
 .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;opacity:0;transition:opacity 1.8s ease}
 .slide.on{opacity:1;animation:kzoom 24s ease-in-out infinite alternate}
 @keyframes kzoom{from{transform:scale(1)}to{transform:scale(1.015)}}
 @keyframes kfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1.2deg)}}
-.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(27,30,24,.95) 0%,rgba(27,30,24,.3) 55%,rgba(27,30,24,.4) 100%)}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(27,30,24,.95) 0%,rgba(27,30,24,.25) 50%,rgba(27,30,24,.6) 100%)}
 .top{display:contents}
 .bar .logo{width:44px;height:44px;flex:none}
 .top .brand{font-family:Anton,sans-serif;font-size:22px;color:var(--creme);line-height:1}
@@ -40,10 +43,10 @@ a{color:inherit}
 .pill{margin-left:auto;flex:0 1 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;background:rgba(27,30,24,.75);color:var(--creme);font-weight:700;font-size:16px;padding:6px 12px;border-radius:999px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
 .dot.off{background:var(--danger)}
-.hero-bottom{position:absolute;left:16px;right:16px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;z-index:2}
-.hero h1{font-size:clamp(24px,6.4vw,38px);line-height:1;color:var(--creme)}
-.hero p{margin:4px 0 0;font-size:16px;color:var(--creme)}
-.dots{display:flex;gap:6px;margin-top:8px}
+.hero-bottom{position:absolute;left:16px;right:16px;bottom:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;z-index:2}
+.hero h1{font-size:clamp(30px,8vw,48px);line-height:1;color:var(--creme)}
+.hero p{margin:6px 0 0;font-size:18px;color:var(--creme)}
+.dots{display:flex;gap:6px;margin-top:12px}
 .dots button{width:10px;height:10px;border-radius:50%;background:rgba(237,224,196,.5);padding:0}
 .dots button.on{width:22px;border-radius:99px;background:var(--creme)}
 .go{background:var(--jaune);color:var(--noir);white-space:nowrap;text-decoration:none}
@@ -354,7 +357,7 @@ function normalizeProduct(p) {
 }
 const DEFAULT_PRODUCTS = [
   { id: 1, name: "Kalbas' Poulet", category: 'Plats', description: 'Poulet mariné, riz basmati et haricots rouges, sauce spicy coco + 2 accras végé', price: 12.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_poulet.webp' },
-  { id: 2, name: "Kalbas' Végé", category: 'Plats', description: '4 accras végé, bananes plantains allocos, riz basmati et légumes, sauce royal curry', price: 11.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_vege.webp' },
+  { id: 2, name: "Kalbas' Végé", category: 'Plats', description: '4 accras végé, bananes plantains allocos, riz basmati et légumes, sauce royal curry', price: 12.8, available: true, is_kalbas_bowl: true, image_url: 'kalbas_vege.webp' },
   { id: 3, name: "Kalbas' Boulettes", category: 'Plats', description: "Boulettes de bœuf à l'estragon, oignons rouges, riz basmati, légumes, sauce natural soja + 2 accras végé", price: 16.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_boulettes.webp' },
   { id: 4, name: "Kalbas' Brochettes", category: 'Plats', description: 'Brochettes de bœuf laqué, nouilles au curcuma et légumes sautés, sauce soja + 2 accras végé', price: 14.9, available: true, is_kalbas_bowl: true, image_url: 'kalbas_brochettes.webp' },
   { id: 5, name: "Kalbas' Crevettes", category: 'Plats', description: 'Crevettes au curcuma et paprika, nouilles au curcuma et légumes, sauce spicy coco + 2 accras végé', price: 15.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_crevettes.webp' },
@@ -374,8 +377,8 @@ const DEFAULT_PRODUCTS = [
 
 const EXTRAS = [
   { id: 'xl', name: 'Format XL', price: 2, onlyPlat: true },
-  { id: 'avocat', name: 'Supplément Avocat frais', price: 1.5, onlyPlat: false },
-  { id: 'plantain', name: 'Supplément Alloco / Plantain', price: 2, onlyPlat: false }
+  { id: 'plantain', name: 'Supplément Alloco / Plantain', price: 2, onlyPlat: true },
+  { id: 'piment', name: 'Supplément piment', price: 0.8, onlyPlat: false }
 ];
 
 /* ===== Style de chaque catégorie ===== */
@@ -519,7 +522,7 @@ function renderTabs() {
   }).join('');
 }
 function isConfigurable(p) {
-  return p.has_drink || p.has_dessert || p.category === 'Plats' || p.category === 'Menus' || !!p.is_kalbas_bowl;
+  return p.has_drink || p.has_dessert || p.category === 'Plats' || p.category === 'Menus' || p.category === 'Petite faim' || p.category === 'Accompagnements' || !!p.is_kalbas_bowl;
 }
 function simpleQty(id) {
   return cart.filter(c => String(c.productId) === String(id) && !c.drink && !c.dessert && (!c.extras || !c.extras.length)).reduce((s, c) => s + c.qty, 0);
@@ -618,8 +621,9 @@ function paintOpt() {
   if (needDes) document.getElementById('o-desserts').innerHTML = (desserts().length ? desserts() : [{ name: 'Dessert du jour' }]).map(d =>
     `<button class="opt ${pickDessert === d.name ? 'on' : ''}" onclick="pickDessert='${jq(d.name)}';paintOpt()"><i></i><span>${esc(d.name)}</span></button>`).join('');
   const isPlat = cur.category === 'Plats' || cur.category === 'Menus' || !!cur.is_kalbas_bowl;
+  const hasExtras = isPlat || cur.category === 'Petite faim' || cur.category === 'Accompagnements';
   const exList = EXTRAS.filter(e => !e.onlyPlat || isPlat);
-  document.getElementById('o-ext-sec').style.display = isPlat ? 'block' : 'none';
+  document.getElementById('o-ext-sec').style.display = hasExtras ? 'block' : 'none';
   document.getElementById('o-extras').innerHTML = exList.map(e =>
     `<button class="opt ${pickExtras.some(x => x.id === e.id) ? 'on' : ''}" onclick="toggleEx('${e.id}')"><i></i><span>${esc(e.name)}</span><em>+${eur(e.price)}</em></button>`).join('');
   document.getElementById('o-qty').textContent = optQty;
@@ -893,6 +897,11 @@ function startAmbiance() {
 }
 
 /* ===== Démarrage ===== */
+(function () {
+  const bar = document.querySelector('.bar');
+  const on = () => bar.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', on, { passive: true }); on();
+})();
 startAmbiance();
 loadAllData();
 subscribeRealtime();
