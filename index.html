@@ -1925,8 +1925,19 @@ if (isOnline) {
     startAmbianceCarousel();
     loadAllData();
     subscribeRealtime();
-    if (new URLSearchParams(location.search).get('paiement') === 'ok')
-  alert("Merci ! Votre paiement est en cours de validation.");
+    const retour = new URLSearchParams(location.search).get('paiement');
+    if (retour === 'ok' || retour === 'annule') {
+      const ok = retour === 'ok';
+      document.querySelector('#ok-modal h2').textContent = ok ? 'Merci !' : 'Paiement annulé';
+      document.querySelector('#ok-modal p').textContent = ok
+        ? 'Votre commande est transmise au restaurant.'
+        : "Votre commande n'a pas été payée. Vous pouvez la refaire depuis la carte.";
+      document.getElementById('ok-pay-label').textContent = ok
+        ? 'Elle sera préparée dès la confirmation du paiement. Un souci ? 06 19 56 60 74'
+        : 'Besoin d’aide ? 06 19 56 60 74';
+      document.getElementById('ok-modal').classList.add('open');
+      history.replaceState(null, '', location.pathname);
+    }
   </script>
 </body>
 </html>
