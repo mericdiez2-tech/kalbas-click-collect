@@ -19,9 +19,11 @@ a{color:var(--accd)}
 label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
 input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}
 input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;transition:.15s}
 .btn:hover{background:var(--accd)}
 .btn.sec{background:#fff;color:var(--forest);border:1px solid var(--line)}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #F2C6C3}
+.btn.danger:hover{background:#FDF2F2}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 #login{min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--forest)}
 .box{background:var(--bg);border-radius:16px;padding:28px 24px;width:100%;max-width:380px}
@@ -50,8 +52,11 @@ section{max-width:1200px;margin:0 auto;padding:6px 14px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .slot{font-size:22px;letter-spacing:-.02em}
 .card ul{margin:0;padding:0;list-style:none}
-.card li{font-size:16px;padding:3px 0}
-.card li small{display:block;color:var(--mut);font-size:13px;margin-left:24px}
+.card li{font-size:16px;padding:4px 0;border-bottom:1px dashed #F0ECE3}
+.card li:last-child{border-bottom:0}
+.card li small{display:block;color:var(--mut);font-size:13px;margin-left:28px}
+.qty-hi{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:0 6px;margin-right:4px;font-size:14px}
+.note-box{background:#FFF8E6;border:1px solid #F2D58A;color:#5C3D00;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:700}
 .b{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
 .b.ok{background:#E3F4EA;color:var(--ok)}
 .b.due{background:#FFF1D6;color:var(--warn)}
@@ -60,6 +65,8 @@ section{max-width:1200px;margin:0 auto;padding:6px 14px 40px}
 .hrow,.prod{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .hrow .r,.prod .act{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .filters{display:grid;grid-template-columns:200px 1fr;gap:10px;margin:14px 0 4px}
+.zbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 14px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.zbox b{color:var(--forest)}
 .sw{position:relative;display:inline-block;width:52px;height:30px;margin:0}
 .sw input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:1}
 .sw span{position:absolute;inset:0;background:#C9C3B8;border-radius:99px;transition:.15s}
@@ -106,7 +113,7 @@ dialog::backdrop{background:#132A2299}
   <section id="orders"></section>
   <section id="hist" class="hide">
     <div class="filters"><input type="date" id="hd" aria-label="Jour"><input id="hq" placeholder="Rechercher un nom, un téléphone, un numéro" aria-label="Recherche"></div>
-    <p class="muted" id="hsum"></p>
+    <div class="zbox" id="hsum"></div>
     <div id="hlist"></div>
   </section>
   <section id="menu" class="hide"></section>
@@ -125,7 +132,13 @@ dialog::backdrop{background:#132A2299}
     <label for="f_image">Photo (nom du fichier ou adresse)</label><input id="f_image" placeholder="kalbas_poulet.jpg">
     <label class="ck"><input type="checkbox" id="f_has_drink"> Boisson incluse (menu)</label>
     <label class="ck"><input type="checkbox" id="f_is_kalbas_bowl"> Propose les suppléments (plat ou menu)</label>
-    <div class="row" style="margin-top:18px"><button type="button" class="btn sec" onclick="$('dlg').close()">Annuler</button><button class="btn">Enregistrer</button></div>
+    <div class="row" style="margin-top:18px">
+      <button type="button" class="btn danger hide" id="f_del" onclick="delProd()">Supprimer</button>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button type="button" class="btn sec" onclick="$('dlg').close()">Annuler</button>
+        <button class="btn">Enregistrer</button>
+      </div>
+    </div>
   </form>
 </dialog>
 
@@ -137,10 +150,19 @@ const eur=n=>Number(n||0).toFixed(2).replace('.',',')+' €';
 const hm=d=>new Date(d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const NEXT={new:['preparing','Lancer la préparation'],preparing:['ready','Commande prête'],ready:['done','Remise au client']};
 const LAB={new:'Nouvelle',preparing:'En préparation',ready:'Prête',done:'Remise',cancelled:'Annulée'};
-const st={orders:[],hist:[],products:[],settings:{},known:null,audio:null,sound:true,tab:'orders',on:false};
+const st={orders:[],hist:[],products:[],settings:{},known:null,audio:null,sound:true,tab:'orders',on:false,wake:null,alarm:null};
 const awaiting=o=>o.payment_method==='online_cb_tr'&&o.payment_status!=='paid';
 const isNew=o=>o.status==='new'&&!awaiting(o);
 const pay=o=>o.payment_status==='paid'?['ok',o.payment_method==='on_site'?'Encaissé':'Payé en ligne']:awaiting(o)?['wait','Paiement en attente']:['due','À encaisser sur place'];
+
+/* Écran toujours allumé (Wake Lock) */
+async function keepAwake(){
+  if(!('wakeLock' in navigator)||!st.on)return;
+  try{st.wake=await navigator.wakeLock.request('screen')}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'){keepAwake();if(st.on)refresh()}
+});
 
 /* Connexion */
 $('eye').onclick=()=>{const p=$('pw'),h=p.type==='password';p.type=h?'text':'password';$('eye').textContent=h?'Masquer':'Afficher'};
@@ -151,7 +173,7 @@ $('lf').onsubmit=async e=>{
   if(error)return $('err').textContent='E-mail ou mot de passe incorrect.';
   start();
 };
-async function out(){await sb.auth.signOut();location.reload()}
+async function out(){if(st.alarm)clearInterval(st.alarm);await sb.auth.signOut();location.reload()}
 (async()=>{const {data}=await sb.auth.getSession();data.session?start():$('login').classList.remove('hide')})();
 document.addEventListener('click',unlock,{once:true});
 window.addEventListener('focus',()=>document.title="Staff · Kalbas'");
@@ -161,9 +183,11 @@ function start(){
   $('login').classList.add('hide');$('app').classList.remove('hide');
   $('hd').value=new Date().toLocaleDateString('sv-SE');
   $('hd').onchange=loadHist;$('hq').oninput=renderHist;
+  keepAwake();
   refresh();
   sb.channel('staff').on('postgres_changes',{event:'*',schema:'public'},refresh).subscribe();
   setInterval(refresh,20000);
+  st.alarm=setInterval(()=>{if(st.orders.some(isNew))beep()},12000);
 }
 
 /* Onglets */
@@ -195,15 +219,23 @@ function render(force){
   if(st.tab==='orders')renderOrders();
   if(st.tab==='menu'&&(force||!$('menu').contains(document.activeElement)))renderMenu();
 }
-async function tog(k){await sb.from('settings').update({[k]:!st.settings[k]}).eq('id',1);refresh()}
-function sound(){st.sound=!st.sound;render()}
+async function tog(k){
+  const nextVal=!st.settings[k];
+  const msg=k==='is_paused'
+    ?(nextVal?'Mettre les commandes en PAUSE sur le site ?':'Rouvrir les commandes sur le site ?')
+    :(nextVal?'Activer le paiement en ligne Yavin ?':'Couper le paiement en ligne Yavin ?');
+  if(!confirm(msg))return;
+  await sb.from('settings').update({[k]:nextVal}).eq('id',1);
+  refresh();
+}
+function sound(){st.sound=!st.sound;if(st.sound){unlock();beep()}render()}
 
 /* Alertes */
 function unlock(){try{st.audio=st.audio||new(window.AudioContext||window.webkitAudioContext)();st.audio.resume()}catch(e){}}
 function beep(){
   if(!st.sound||!st.audio)return;
-  [0,.3,.6].forEach(t=>{const o=st.audio.createOscillator(),g=st.audio.createGain(),c=st.audio.currentTime+t;
-    o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(st.audio.destination);o.start(c);o.stop(c+.18)});
+  [0,.28,.56].forEach(t=>{const o=st.audio.createOscillator(),g=st.audio.createGain(),c=st.audio.currentTime+t;
+    o.frequency.value=880;g.gain.value=.3;o.connect(g);g.connect(st.audio.destination);o.start(c);o.stop(c+.18)});
 }
 function notify(){
   const ids=new Set(st.orders.filter(isNew).map(o=>o.id));
@@ -212,19 +244,33 @@ function notify(){
 }
 
 /* Commandes */
+function sortSlot(a,b){
+  const sa=String(a.pickup_slot||''),sb=String(b.pickup_slot||'');
+  if(sa!==sb)return sa.localeCompare(sb,'fr');
+  return new Date(a.created_at)-new Date(b.created_at);
+}
 function card(o){
   const [c,l]=pay(o),nx=NEXT[o.status];
-  const it=(o.items||[]).map(i=>`<li><b>${esc(i.qty)}×</b> ${esc(i.name)}${[i.drink,...(i.extras||[]).map(e=>e.name)].filter(Boolean).map(x=>`<small>${esc(x)}</small>`).join('')}</li>`).join('');
+  const note=o.notes||o.comment||o.note||'';
+  const it=(o.items||[]).map(i=>{
+    const q=Number(i.qty||1);
+    const qtyHtml=q>1?`<b class="qty-hi">${q}×</b>`:`<b>${q}×</b> `;
+    return `<li>${qtyHtml}${esc(i.name)}${[i.drink,...(i.extras||[]).map(e=>e.name)].filter(Boolean).map(x=>`<small>+ ${esc(x)}</small>`).join('')}</li>`;
+  }).join('');
   return `<article class="card ${o.status}"><div class="top"><b class="slot">${esc(o.pickup_slot)}</b><span class="b ${c}">${l}</span></div>
   <div><b>${esc(o.order_number)}</b> · ${esc(o.customer_name)} · <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a></div>
   <ul>${it}</ul>
+  ${note?`<div class="note-box">Note : ${esc(note)}</div>`:''}
   <div class="muted">Reçue à ${hm(o.created_at)}${o.promo_code?' · code '+esc(o.promo_code):''}</div>
   <div class="row"><b>${eur(o.total)}</b><span>${nx&&!awaiting(o)?`<button class="btn" onclick="adv('${o.id}','${nx[0]}')">${nx[1]}</button>`:''}<button class="btn sec" onclick="cancel('${o.id}')">Annuler</button></span></div></article>`;
 }
 function renderOrders(){
   const live=st.orders.filter(o=>!awaiting(o));
   const wait=st.orders.filter(o=>awaiting(o)&&Date.now()-new Date(o.created_at)<72e5);
-  const col=(t,s)=>{const l=live.filter(o=>o.status===s);return `<div class="col"><h3>${t} <i>${l.length}</i></h3>${l.map(card).join('')||'<p class="muted">Aucune commande.</p>'}</div>`};
+  const col=(t,s)=>{
+    const l=live.filter(o=>o.status===s).sort(sortSlot);
+    return `<div class="col"><h3>${t} <i>${l.length}</i></h3>${l.map(card).join('')||'<p class="muted">Aucune commande.</p>'}</div>`;
+  };
   $('orders').innerHTML=`<div class="cols">${col('Nouvelles','new')}${col('En préparation','preparing')}${col('Prêtes','ready')}</div>`
     +(wait.length?`<h3>Paiement en ligne en attente</h3><p class="muted">Ne préparez pas ces commandes avant qu'elles passent en « Payé en ligne ».</p><div class="cols">${wait.map(card).join('')}</div>`:'');
 }
@@ -238,20 +284,27 @@ function adv(id,to){
   if(to==='done'&&o.payment_method==='on_site')patch.payment_status='paid';
   upd(id,patch);
 }
-function cancel(id){if(confirm('Annuler cette commande ?'))upd(id,{status:'cancelled'})}
+function cancel(id){if(confirm('Annuler définitivement cette commande ?'))upd(id,{status:'cancelled'})}
 
 /* Historique */
 async function loadHist(){
-  const a=new Date($('hd').value+'T00:00:00'),b=new Date(a.getTime()+864e5);
-  const {data,error}=await sb.from('orders').select('*').gte('created_at',a.toISOString()).lt('created_at',b.toISOString()).order('created_at',{ascending:false});
+  const day=$('hd').value;
+  const start=new Date(day+'T00:00:00');
+  const from=new Date(start.getTime()-6*36e5).toISOString();
+  const to=new Date(start.getTime()+30*36e5).toISOString();
+  const {data,error}=await sb.from('orders').select('*').gte('created_at',from).lt('created_at',to).order('created_at',{ascending:false});
   if(error)return alert('Lecture impossible : '+error.message);
-  st.hist=data||[];renderHist();
+  st.hist=(data||[]).filter(o=>new Date(o.created_at).toLocaleDateString('sv-SE')===day);
+  renderHist();
 }
 function renderHist(){
   const q=$('hq').value.trim().toLowerCase();
   const list=st.hist.filter(o=>!q||[o.customer_name,o.customer_phone,o.order_number].join(' ').toLowerCase().includes(q));
   const valid=list.filter(o=>o.status!=='cancelled'&&!awaiting(o));
-  $('hsum').textContent=`${valid.length} commande(s) · ${eur(valid.reduce((s,o)=>s+Number(o.total||0),0))}`;
+  const totAll=valid.reduce((s,o)=>s+Number(o.total||0),0);
+  const totOnline=valid.filter(o=>o.payment_method!=='on_site').reduce((s,o)=>s+Number(o.total||0),0);
+  const totSite=valid.filter(o=>o.payment_method==='on_site').reduce((s,o)=>s+Number(o.total||0),0);
+  $('hsum').innerHTML=`<span>Total : <b>${valid.length} cmd · ${eur(totAll)}</b></span><span>En ligne (Yavin) : <b>${eur(totOnline)}</b></span><span>Sur place : <b>${eur(totSite)}</b></span>`;
   $('hlist').innerHTML=list.map(o=>{const [c,l]=pay(o);
     return `<div class="hrow"><div><b>${hm(o.created_at)} · ${esc(o.order_number)}</b> ${esc(o.customer_name)} · ${esc(o.customer_phone)}<div class="muted">${(o.items||[]).map(i=>esc(i.qty)+'× '+esc(i.name)).join(', ')}</div></div>
     <div class="r"><b>${eur(o.total)}</b><span class="b ${c}">${l}</span><span class="muted">${LAB[o.status]||esc(o.status)}</span></div></div>`}).join('')||'<p class="muted">Aucune commande ce jour-là.</p>';
@@ -268,21 +321,33 @@ function renderMenu(){
   <label for="s2">Remise (€)</label><input id="s2" inputmode="decimal" value="${esc(s.promo_amount)}">
   <label for="s3">Commandes maximum par créneau</label><input id="s3" type="number" value="${esc(s.max_orders_per_slot)}">
   <label class="ck"><input type="checkbox" id="s4" ${s.promo_active?'checked':''}> Code promo actif</label>
-  <button class="btn" style="margin-top:14px" onclick="saveSet()">Enregistrer les réglages</button></div>`;
+  <button class="btn" id="btn_set" style="margin-top:14px" onclick="saveSet()">Enregistrer les réglages</button></div>`;
 }
 async function avail(id,v){await sb.from('products').update({available:v}).eq('id',id);refresh()}
 async function saveSet(){
+  const b=$('btn_set');b.disabled=true;
   const {error}=await sb.from('settings').update({promo_code:$('s1').value.trim().toUpperCase(),promo_amount:parseFloat($('s2').value.replace(',','.'))||0,max_orders_per_slot:parseInt($('s3').value)||5,promo_active:$('s4').checked}).eq('id',1);
+  b.disabled=false;
   if(error)return alert('Enregistrement impossible : '+error.message);
+  b.textContent='Enregistré ✓';
+  setTimeout(()=>{if($('btn_set'))$('btn_set').textContent='Enregistrer les réglages'},1500);
   refresh();
 }
 function edit(id){
   const p=st.products.find(x=>String(x.id)===id)||{category:'Plats',sort_order:99};
   $('f').dataset.id=p.id||'';$('ft').textContent=p.id?'Modifier le produit':'Nouveau produit';
+  $('f_del').classList.toggle('hide',!p.id);
   ['name','description','price','category','image','sort_order'].forEach(k=>$('f_'+k).value=p[k]??'');
   $('f_has_drink').checked=!!p.has_drink;$('f_is_kalbas_bowl').checked=!!p.is_kalbas_bowl;
   $('cats').innerHTML=[...new Set(st.products.map(x=>x.category))].map(c=>`<option value="${esc(c)}">`).join('');
   $('dlg').showModal();
+}
+async function delProd(){
+  const id=$('f').dataset.id;
+  if(!id||!confirm('Supprimer définitivement ce produit de la carte ?'))return;
+  const {error}=await sb.from('products').delete().eq('id',id);
+  if(error)return alert('Suppression impossible : '+error.message);
+  $('dlg').close();refresh();
 }
 $('f').onsubmit=async e=>{
   e.preventDefault();
