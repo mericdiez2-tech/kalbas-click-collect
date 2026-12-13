@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalbas' — Click &amp; Collect · Paris les Halles</title>
+<meta name="description" content="Comptoir caribéen à Châtelet. Commandez vos bowls Kalbas' en ligne et récupérez-les au comptoir sans attente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--jaune:#EBB021;--rouge:#9E3732;--sable:#E1CDA7;--noir:#1B1E18;--vert:#3C683C;--creme:#EDE0C4;--creme2:#F4EAD2;--noir2:#262A22;--ok:#5DBB63;--danger:#E0645C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noir);color:var(--sable);font:500 19px/1.35 "Barlow Condensed",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.d{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;letter-spacing:-.005em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{opacity:.45;cursor:not-allowed}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:19px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s,filter .2s}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+.wrap{max-width:1100px;margin:0 auto}
+/* hero */
+:root{--bar-h:62px}
+.bar{position:sticky;top:0;z-index:40;height:var(--bar-h);background:var(--noir);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;padding:0 16px}
+.hero{position:relative;height:clamp(230px,38vh,320px);overflow:hidden;background:#2A2F25}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;opacity:0;transition:opacity 1.8s ease}
+.slide.on{opacity:1;animation:kzoom 16s ease-in-out infinite alternate}
+@keyframes kzoom{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes kfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1.2deg)}}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(27,30,24,.95) 0%,rgba(27,30,24,.3) 55%,rgba(27,30,24,.4) 100%)}
+.top{display:contents}
+.bar .logo{width:44px;height:44px;flex:none}
+.top .brand{font-family:Anton,sans-serif;font-size:22px;color:var(--creme);line-height:1}
+.top .sub{font-size:16px;color:var(--creme);white-space:nowrap}
+@media(max-width:560px){.top .sub{display:none}.pill{font-size:14px;padding:5px 9px;gap:5px}.bar{padding:0 12px;gap:8px}}
+.pill{margin-left:auto;flex:0 1 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;background:rgba(27,30,24,.75);color:var(--creme);font-weight:700;font-size:16px;padding:6px 12px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.dot.off{background:var(--danger)}
+.hero-bottom{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;z-index:2}
+.hero h1{font-size:clamp(28px,7.5vw,44px);line-height:1;color:var(--creme)}
+.hero p{margin:6px 0 0;font-size:18px;color:var(--creme)}
+.dots{display:flex;gap:6px;margin-top:10px}
+.dots button{width:10px;height:10px;border-radius:50%;background:rgba(237,224,196,.5);padding:0}
+.dots button.on{width:22px;border-radius:99px;background:var(--creme)}
+.go{background:var(--jaune);color:var(--noir);white-space:nowrap;text-decoration:none}
+/* notices */
+.notice{display:none;padding:14px 20px;font-weight:700;font-size:19px;text-align:center}
+.notice.pause{background:var(--rouge);color:var(--creme2)}
+.notice.closed{background:var(--jaune);color:var(--noir)}
+/* tabs */
+.tabs{position:sticky;top:var(--bar-h);z-index:30;display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-width:84px;height:54px;padding:0 14px;font-family:Anton,sans-serif;font-size:16px;letter-spacing:.03em;text-transform:uppercase;transition:filter .2s}
+.tab:hover{filter:brightness(1.1)}
+section.cat{scroll-margin-top:calc(var(--bar-h) + 54px)}
+/* big cards */
+.cards{display:grid;grid-template-columns:1fr}
+.card{padding:26px 20px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.card h2{font-size:clamp(64px,19vw,92px);line-height:.92}
+.card img{width:min(250px,70%);aspect-ratio:1;object-fit:contain;margin:-2px 0 -4px;transition:transform .5s;animation:kfloat 6s ease-in-out infinite}
+.card img:hover{transform:scale(1.07) rotate(-2deg)}
+.card p{margin:0 auto 14px;font-size:19px;line-height:1.3;max-width:34ch}
+.card .row{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:auto}
+.price{font-weight:700;font-size:28px}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--jaune);color:var(--noir);vertical-align:middle;margin-left:6px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
+/* lists */
+.list{padding:28px 20px 26px}
+.list h2{font-size:48px;line-height:1;margin-bottom:6px}
+.list .note{margin:0 0 10px;font-size:17px}
+.items{display:grid;grid-template-columns:1fr;column-gap:40px}
+@media(min-width:760px){.items{grid-template-columns:1fr 1fr}}
+.it{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 30%,transparent)}
+.it b{font-size:20px;display:block}
+.it small{display:block;font-size:16px;opacity:.85;line-height:1.25}
+.it .pr{font-weight:700;font-size:18px}
+.round{flex:none;width:46px;height:46px;border-radius:50%;font-size:26px;font-weight:700;line-height:1;display:grid;place-items:center}
+.step{display:inline-flex;align-items:center;gap:4px;flex:none}
+.step button{width:40px;height:40px;border-radius:50%;border:2px solid currentColor;font-size:22px;line-height:1}
+.step span{min-width:24px;text-align:center;font-weight:700;font-size:20px}
+.off{opacity:.55}
+.soldout{font-weight:700;font-size:15px;border:2px solid currentColor;border-radius:99px;padding:2px 10px}
+/* footer */
+footer{background:var(--vert);color:var(--creme2);padding:40px 20px 120px}
+footer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+footer h2{font-size:64px;line-height:.9;color:var(--creme)}
+footer p{margin:6px 0}
+footer a{color:var(--creme2)}
+.soc{display:flex;gap:12px;margin-top:10px}
+.soc a{width:48px;height:48px;border:2px solid var(--creme2);border-radius:50%;display:grid;place-items:center;transition:transform .2s}
+.soc a:hover{transform:scale(1.08)}
+.legal-links{font-size:17px;line-height:1.9}
+.legal-links button{text-decoration:underline;color:var(--creme2);font-size:17px}
+/* dock */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;max-width:520px;margin:0 auto}
+.dock button{width:100%;min-height:58px;background:var(--jaune);color:var(--noir);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-weight:700;font-size:21px;box-shadow:0 10px 30px #0008}
+/* modals */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.veil.open{display:flex}
+.sheet{position:relative;width:100%;max-width:560px;max-height:94vh;display:flex;flex-direction:column;background:var(--noir);color:var(--creme);overflow:hidden;border-radius:18px 18px 0 0}
+@media(min-width:700px){.veil{align-items:center}.sheet{border-radius:18px}}
+.sheet .body{overflow:auto;padding:22px 20px 10px;flex:1}
+.sheet .foot{padding:14px 20px 20px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.sheet.light{background:var(--sable);color:var(--noir)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:rgba(127,127,127,.25);font-size:26px;line-height:1;z-index:3}
+.sheet h3{font-size:50px;line-height:.92}
+.sheet.light h3{color:var(--rouge)}
+.sheet .hd{display:flex;align-items:center;gap:6px;margin-right:30px}
+.sheet .hd img{width:140px;height:140px;object-fit:contain;flex:none;margin-left:-10px}
+.sheet .desc{font-size:18px;line-height:1.3;margin:8px 0 0}
+.grp{margin-top:20px}
+.grp h4{margin:0 0 4px;font-size:20px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grp h4 small{font-size:15px;font-weight:600;opacity:.8}
+.opt{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 4px;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:19px;cursor:pointer;width:100%;text-align:left}
+.opt i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center}
+.opt.on i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--jaune)}
+.light .opt.on i::after{background:var(--rouge)}
+.opt.on{font-weight:700}
+.opt em{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}
+.opt.lock{opacity:.45;cursor:not-allowed}
+.act{display:flex;gap:12px;align-items:center}
+.act .btn{flex:1}
+.btn.main{background:var(--jaune);color:var(--noir)}
+.light .btn.main{background:var(--rouge);color:var(--creme2)}
+.btn.line{flex:0 0 auto;border:2px solid currentColor}
+/* checkout */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 18px}
+.steps div{padding-top:10px;border-top:6px solid rgba(27,30,24,.2);font-weight:700;font-size:16px;line-height:1.1}
+.steps .on{border-color:var(--rouge);color:var(--rouge)}
+.steps .done{border-color:var(--vert)}
+.line-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(27,30,24,.2)}
+.line-item b{font-size:20px;display:block}
+.line-item small{display:block;font-size:16px;line-height:1.25}
+.upsell{margin:16px 0;background:var(--jaune);padding:14px 16px}
+.upsell p{margin:0 0 10px;font-weight:700;font-size:19px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;background:var(--noir);color:var(--jaune);font-weight:600;font-size:17px}
+.tot{display:flex;justify-content:space-between;font-size:19px;margin:4px 0}
+.tot.big{font-family:Anton,sans-serif;font-size:32px;margin-top:8px}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.pillb{min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--noir);font-weight:700;font-size:18px}
+.pillb.on{background:var(--noir);color:var(--sable)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}
+.slots .pillb{padding:0;text-align:center}
+.pillb:disabled{opacity:.35;text-decoration:line-through}
+.sub-h{margin:14px 0 4px;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.75}
+.pane h5{font-size:20px;margin:20px 0 8px;font-weight:700}
+label.f{display:block;margin-top:14px;font-weight:700;font-size:18px}
+label.f input,.promo input{display:block;width:100%;min-height:52px;margin-top:6px;border:2px solid var(--noir);background:rgba(255,255,255,.4);padding:0 14px;font-size:18px;color:var(--noir);border-radius:0}
+.promo{display:flex;gap:8px;margin:12px 0}
+.promo input{margin:0;border-radius:99px}
+.promo button{background:var(--noir);color:var(--sable);min-height:52px;padding:0 20px;border-radius:99px;font-weight:700}
+.msg{font-size:17px;font-weight:700;min-height:1.2em}
+.msg.bad{color:var(--rouge)}.msg.good{color:var(--vert)}
+.err{color:var(--rouge);font-weight:700;font-size:17px;min-height:1.3em;margin-top:8px}
+.fine{font-size:16px;line-height:1.35;margin:14px 0 0}
+.payinfo{background:var(--vert);color:var(--creme2);padding:14px 16px;margin-top:14px;font-size:18px}
+.recap{border-top:2px solid var(--noir);margin-top:16px;padding-top:6px}
+/* confirmation */
+.done{text-align:center;align-items:center}
+.done .body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 22px}
+.done h3{font-size:clamp(56px,16vw,84px);line-height:.9;color:var(--creme)}
+.done .num{font-family:Anton,sans-serif;font-size:clamp(90px,26vw,140px);line-height:1;color:var(--jaune);margin:14px 0 0}
+.done p{margin:8px auto;max-width:34ch;font-size:19px}
+.badge-ok{margin-top:14px;background:var(--vert);color:var(--creme2);font-weight:700;font-size:16px;padding:5px 14px;border-radius:99px}
+.done .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.legal-block{margin-bottom:16px}
+.legal-block h4{margin:0 0 4px;font-size:21px}
+.legal-block div{font-size:18px;line-height:1.35;margin-bottom:4px}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--creme);color:var(--noir);font-weight:700;padding:12px 20px;border-radius:99px;z-index:90;display:none;max-width:90vw;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="top">
+    <img class="logo" src="logo.svg" width="48" height="48" alt="Kalbas'">
+    <div><div class="brand">Kalbas'</div><div class="sub">Click &amp; Collect · Paris les Halles</div></div>
+    <span class="pill" id="pill"><span class="dot" id="pill-dot"></span><span id="pill-txt">Retrait rapide</span></span>
+  </div>
+</div>
+<header class="hero" id="top" aria-label="Kalbas' — Comptoir caribéen Châtelet">
+  <img class="slide on" src="kalbas-ambiance.jpg" alt="Les bowls Kalbas' sur la terrasse">
+  <img class="slide" src="kalbas-ambiance2.jpg" alt="Bowls frais Kalbas'">
+  <img class="slide" src="kalbas-ambiance3.jpg" alt="Le comptoir Kalbas'">
+  <div class="shade"></div>
+  <div class="hero-bottom">
+    <div>
+      <h1>Comptoir caribéen<br>Châtelet</h1>
+      <p>Préparé minute, prêt à emporter</p>
+      <div class="dots" id="dots"></div>
+    </div>
+    <a class="btn go" href="#carte">Commander</a>
+  </div>
+</header>
+
+<div class="notice pause" id="notice-pause" role="status">Commandes momentanément en pause. Revenez dans quelques minutes.</div>
+<div class="notice closed" id="notice-closed" role="status"></div>
+
+<nav class="tabs" id="tabs" aria-label="Catégories"></nav>
+<main id="carte"><div id="menu-list"></div></main>
+
+<footer>
+  <div class="wrap g">
+    <div>
+      <img src="logo.svg" width="56" height="56" alt="Kalbas'" style="display:block">
+      <h2 style="margin-top:10px">Kalbas'</h2>
+    </div>
+    <div>
+      <p><b>Comptoir caribéen</b></p>
+      <p>2 Passage des Lingères<br>75001 Paris · Châtelet – Les Halles</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=2+Passage+des+Ling%C3%A8res+75001+Paris" target="_blank" rel="noopener"><b>Itinéraire</b></a></p>
+      <p style="margin-top:16px"><b>Horaires</b><br>Mardi au samedi · midi et soir<br>Fermé dimanche et lundi</p>
+      <p><a href="tel:+33619566074">06 19 56 60 74</a></p>
+    </div>
+    <div>
+      <p><b>Click &amp; Collect</b><br>Commandez en ligne, payez en ligne ou au retrait. Paiement en ligne sécurisé par Yavin.</p>
+      <p style="margin-top:16px"><b>Suivez-nous</b></p>
+      <div class="soc">
+        <a href="https://www.instagram.com/kalbas_leshalles/" target="_blank" rel="noopener" aria-label="Instagram Kalbas'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@kalbas_leshalles" target="_blank" rel="noopener" aria-label="TikTok Kalbas'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.3 5 4.6"/></svg></a>
+      </div>
+      <div class="legal-links" style="margin-top:18px">
+        <button onclick="openLegal('mentions')">Mentions légales</button><br>
+        <button onclick="openLegal('privacy')">Protection des données</button><br>
+        <button onclick="openLegal('cgv')">Conditions de service</button><br>
+        © KALBAS 2026
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><button onclick="openCart()"><span id="dock-cnt">0 article</span><span>Voir le panier</span><span id="dock-sum">0,00 €</span></button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Fiche produit -->
+<div class="veil" id="opt-modal" onclick="if(event.target===this)closeOpt()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="o-title">
+    <button class="x" onclick="closeOpt()" aria-label="Fermer">×</button>
+    <div class="body">
+      <div class="hd"><img id="o-img" alt="" style="display:none"><div><h3 id="o-title"></h3></div></div>
+      <p class="desc" id="o-sub"></p>
+      <div class="grp" id="o-formula-sec" style="display:none"><h4>Formule <small>Obligatoire</small></h4><div id="o-formula"></div></div>
+      <div class="grp" id="o-drink-sec" style="display:none"><h4>Votre boisson <small>Incluse · 1 choix</small></h4><div id="o-drinks"></div></div>
+      <div class="grp" id="o-dessert-sec" style="display:none"><h4>Votre dessert <small>Inclus · 1 choix</small></h4><div id="o-desserts"></div></div>
+      <div class="grp" id="o-ext-sec"><h4>Personnalisation &amp; suppléments <small>Optionnel</small></h4><div id="o-extras"></div></div>
+    </div>
+    <div class="foot"><div class="act">
+      <div class="step"><button onclick="stepQty(-1)" aria-label="Moins">−</button><span id="o-qty">1</span><button onclick="stepQty(1)" aria-label="Plus">+</button></div>
+      <button class="btn main" id="o-btn" onclick="saveOpt()">Ajouter</button>
+    </div></div>
+  </div>
+</div>
+
+<!-- Tunnel de commande -->
+<div class="veil" id="bag-modal" onclick="if(event.target===this)closeBag()">
+  <div class="sheet light" role="dialog" aria-modal="true" aria-labelledby="bag-title" style="height:94vh">
+    <button class="x" onclick="closeBag()" aria-label="Fermer">×</button>
+    <div class="body">
+      <h3 id="bag-title">Votre<br>panier</h3>
+      <div class="steps" id="steps"><div>1. Sélection</div><div>2. Retrait &amp; coordonnées</div><div>3. Règlement</div></div>
+
+      <div class="pane" id="p1">
+        <div id="bag-items"></div>
+        <div class="upsell" id="upsell" style="display:none"><p>Compléter avec…</p><div class="chips" id="upsell-chips"></div></div>
+        <div id="promo-wrap"><div class="promo"><input id="promo-inp" placeholder="Code promo ?" autocomplete="off" aria-label="Code promo"><button type="button" onclick="applyPromo()">Appliquer</button></div><div class="msg" id="promo-info"></div></div>
+      </div>
+
+      <div class="pane" id="p2" style="display:none">
+        <h5 style="margin-top:0">Jour &amp; créneau de retrait *</h5>
+        <div class="days" id="days"></div>
+        <div id="slots"></div>
+        <h5>Couverts *</h5>
+        <div class="days"><button class="pillb" id="cut-avec" onclick="setCut('avec')" style="flex:1">Avec couverts</button><button class="pillb" id="cut-sans" onclick="setCut('sans')" style="flex:1">Sans couverts</button></div>
+        <label class="f">Prénom *<input id="c-name" autocomplete="given-name" placeholder="Votre prénom"></label>
+        <label class="f">Téléphone *<input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00"></label>
+        <p class="fine">Votre numéro sert uniquement à vous envoyer un SMS de confirmation de commande (via notre prestataire Brevo). Il n'est pas utilisé à des fins commerciales.</p>
+        <div class="err" id="s2err" role="alert"></div>
+      </div>
+
+      <div class="pane" id="p3" style="display:none">
+        <h5 style="margin-top:0">Mode de règlement</h5>
+        <div id="pay-choices"></div>
+        <div class="payinfo" id="payinfo" style="display:none">Vous serez redirigé vers la page de paiement sécurisée de notre partenaire Yavin. Votre commande est validée dès le paiement confirmé.</div>
+        <div class="recap" id="recap"></div>
+        <div class="err" id="s3err" role="alert"></div>
+      </div>
+    </div>
+    <div class="foot">
+      <div id="totals">
+        <div class="tot"><span>Sous-total</span><span id="t-sub"></span></div>
+        <div class="tot" id="t-disc-line" style="display:none"><span>Remise <span id="t-code"></span></span><span id="t-disc"></span></div>
+        <div class="tot big"><span>Total</span><span id="t-tot"></span></div>
+      </div>
+      <div class="act" style="margin-top:12px">
+        <button class="btn line" id="bag-back" onclick="goBack()">Retour</button>
+        <button class="btn main" id="bag-next" onclick="goNext()">Continuer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation -->
+<div class="veil" id="ok-modal">
+  <div class="sheet done" role="dialog" aria-modal="true" aria-labelledby="ok-title">
+    <div class="body">
+      <img src="logo.svg" width="72" height="72" alt="Kalbas'">
+      <h3 id="ok-title" style="margin-top:18px">Commande<br>confirmée</h3>
+      <span class="badge-ok" id="ok-badge"></span>
+      <div class="num" id="ok-num"></div>
+      <p style="font-weight:700">Votre numéro de retrait</p>
+      <p id="ok-slot"></p>
+      <p id="ok-msg"></p>
+      <p style="font-size:17px">2 Passage des Lingères, Paris 1er</p>
+      <div class="acts">
+        <a class="btn main" href="https://www.google.com/maps/search/?api=1&query=2+Passage+des+Ling%C3%A8res+75001+Paris" target="_blank" rel="noopener">Itinéraire</a>
+        <button class="btn line" onclick="closeOk()">Retour à la carte</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Légal -->
+<div class="veil" id="legal-modal" onclick="if(event.target===this)closeLegal()">
+  <div class="sheet light" role="dialog" aria-modal="true" aria-labelledby="legal-title" style="height:90vh">
+    <button class="x" onclick="closeLegal()" aria-label="Fermer">×</button>
+    <div class="body"><h3 id="legal-title" style="font-size:40px;margin-bottom:14px"></h3><div id="legal-body"></div></div>
+  </div>
+</div>
+<script>
+/* ===== Connexion Supabase (inchangé) ===== */
+const SUPABASE_URL = 'https://zzmjuvggqgxohhuctyie.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_N-6G7b-oYGbx6ly-ofa4AQ_3qDAAacs';
+const hasSupabaseKey = SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('REMPLACEZ');
+const db = hasSupabaseKey ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+/* ===== Horaires de retrait ===== */
+const SERVICES = [[12, 0, 15, 0, 'Midi'], [18, 0, 21, 15, 'Soir']]; // début h, min, fin h, min
+const SLOT_STEP = 15;      // un créneau tous les 15 min
+const LEAD_MIN = 5;        // on peut commander jusqu'à 5 min avant le retrait
+const CLOSED_DAYS = [0, 1]; // dimanche, lundi
+
+/* ===== Carte de secours (si Supabase ne répond pas) ===== */
+function normalizeProduct(p) {
+  return { ...p, price: Number(p.price), image_url: p.image_url || p.image,
+    is_kalbas_bowl: p.category === 'Plats' || p.category === 'Menus' || !!p.is_kalbas_bowl,
+    has_drink: !!p.has_drink, has_dessert: !!p.has_dessert };
+}
+const DEFAULT_PRODUCTS = [
+  { id: 1, name: "Kalbas' Poulet", category: 'Plats', description: 'Poulet mariné, riz basmati et haricots rouges, sauce spicy coco + 2 accras végé', price: 12.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_poulet.webp' },
+  { id: 2, name: "Kalbas' Végé", category: 'Plats', description: '4 accras végé, bananes plantains allocos, riz basmati et légumes, sauce royal curry', price: 11.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_vege.webp' },
+  { id: 3, name: "Kalbas' Boulettes", category: 'Plats', description: "Boulettes de bœuf à l'estragon, oignons rouges, riz basmati, légumes, sauce natural soja + 2 accras végé", price: 16.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_boulettes.webp' },
+  { id: 4, name: "Kalbas' Brochettes", category: 'Plats', description: 'Brochettes de bœuf laqué, nouilles au curcuma et légumes sautés, sauce soja + 2 accras végé', price: 14.9, available: true, is_kalbas_bowl: true, image_url: 'kalbas_brochettes.webp' },
+  { id: 5, name: "Kalbas' Crevettes", category: 'Plats', description: 'Crevettes au curcuma et paprika, nouilles au curcuma et légumes, sauce spicy coco + 2 accras végé', price: 15.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_crevettes.webp' },
+  { id: 6, name: "Menu Kalbas' Poulet", category: 'Menus', description: 'Plat + boisson', price: 14.2, available: true, has_drink: true },
+  { id: 7, name: "Menu Kalbas' Poulet", category: 'Menus', description: 'Plat + boisson + dessert', price: 17.8, available: true, has_drink: true, has_dessert: true },
+  { id: 8, name: "Menu Kalbas' Végé", category: 'Menus', description: 'Plat + boisson', price: 14.2, available: true, has_drink: true },
+  { id: 9, name: "Menu Kalbas' Végé", category: 'Menus', description: 'Plat + boisson + dessert', price: 17.8, available: true, has_drink: true, has_dessert: true },
+  { id: 10, name: 'Accras x5', category: 'Petite faim', description: '', price: 4, available: true },
+  { id: 11, name: 'Frites', category: 'Petite faim', description: '', price: 5, available: true },
+  { id: 12, name: 'Bissap maison', category: 'Boissons', description: '', price: 3, available: true },
+  { id: 13, name: 'Coca-Cola 33 cl', category: 'Boissons', description: '', price: 2, available: true },
+  { id: 14, name: 'Evian 50 cl', category: 'Boissons', description: '', price: 2.2, available: true },
+  { id: 15, name: 'San Pellegrino', category: 'Boissons', description: '', price: 2.2, available: true },
+  { id: 16, name: 'Tiramisu mangue-passion', category: 'Desserts', description: '', price: 4.9, available: true },
+  { id: 17, name: 'Flan coco antillais', category: 'Desserts', description: '', price: 4.9, available: true }
+].map(normalizeProduct);
+
+const EXTRAS = [
+  { id: 'xl', name: 'Format XL', price: 2, onlyPlat: true },
+  { id: 'avocat', name: 'Supplément Avocat frais', price: 1.5, onlyPlat: false },
+  { id: 'plantain', name: 'Supplément Alloco / Plantain', price: 2, onlyPlat: false }
+];
+
+/* ===== Style de chaque catégorie ===== */
+const CAT_ORDER = ['Plats', 'Menus', 'Petite faim', 'Accompagnements', 'Boissons', 'Desserts'];
+const CAT_LABEL = { 'Accompagnements': 'Petite faim' };
+const CAT_THEME = {
+  'Menus':           { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18', note: 'Disponible avec nos bowls Poulet et Végé.' },
+  'Petite faim':     { bg: '#262A22', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
+  'Accompagnements': { bg: '#262A22', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
+  'Boissons':        { bg: '#3C683C', fg: '#F4EAD2', title: '#E1CDA7', btn: '#EBB021', btnfg: '#1B1E18' },
+  'Desserts':        { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' }
+};
+const TAB_STYLE = {
+  'Plats': ['#EBB021', '#1B1E18'], 'Menus': ['#9E3732', '#F4EAD2'], 'Petite faim': ['#262A22', '#EBB021'],
+  'Accompagnements': ['#262A22', '#EBB021'], 'Boissons': ['#3C683C', '#F4EAD2'], 'Desserts': ['#E1CDA7', '#7E2A26']
+};
+const CARD_THEMES = [
+  { bg: '#1B1E18', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
+  { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18' },
+  { bg: '#E1CDA7', fg: '#1B1E18', title: '#3C683C', btn: '#1B1E18', btnfg: '#E1CDA7' },
+  { bg: '#3C683C', fg: '#F4EAD2', title: '#E1CDA7', btn: '#EBB021', btnfg: '#1B1E18' },
+  { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' }
+];
+
+/* ===== État ===== */
+const eur = n => Number(n || 0).toFixed(2).replace('.', ',') + ' €';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const jq = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+let products = [...DEFAULT_PRODUCTS];
+let settings = { is_paused: false, yavin_online_enabled: false, promo_active: false, promo_code: '', promo_amount: 0, max_orders_per_slot: 5 };
+let orders = [];
+let cart = [];
+let appliedPromo = null;
+let payMode = 'counter';
+let step = 1;
+let availableDays = [], selectedDayIdx = 0, selSlot = '', cutlery = 'sans';
+// fiche produit
+let baseProd = null, formulaId = null, pickDrink = '', pickDessert = '', pickExtras = [], optQty = 1;
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 3200);
+}
+const catLabel = c => CAT_LABEL[c] || c;
+const slug = c => 'cat-' + catLabel(c).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const prodById = id => products.find(p => String(p.id) === String(id));
+const baseName = n => String(n || '').replace(/^menu\s+/i, '').split(/\s+\+\s+/)[0].trim().toLowerCase();
+
+/* ===== Chargement des données ===== */
+async function loadAllData() {
+  renderAll();
+  if (!db) return;
+  try {
+    const [{ data: prods }, { data: sets }, { data: ords }] = await Promise.all([
+      db.from('products').select('*').order('sort_order', { ascending: true }).order('id'),
+      db.from('settings').select('*').eq('id', 1).maybeSingle(),
+      db.rpc('slot_counts')
+    ]);
+    if (prods && prods.length) products = prods.map(normalizeProduct);
+    if (sets) settings = { ...settings, ...sets };
+    if (ords) orders = ords;
+    renderAll();
+  } catch (e) {}
+}
+function renderAll() { renderTopStatus(); renderTabs(); renderMenu(); refreshDock(); }
+function subscribeRealtime() {
+  if (!db) return;
+  try {
+    db.channel('kalbas-public')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadAllData())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'settings' }, () => loadAllData())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => loadAllData())
+      .subscribe();
+  } catch (e) {}
+}
+
+/* ===== Créneaux ===== */
+function isClosedDay(d) { return CLOSED_DAYS.includes(d.getDay()); }
+function getSlotsForDate(dateObj, dayLabel) {
+  if (isClosedDay(dateObj)) return [];
+  const now = new Date();
+  const isToday = dateObj.toDateString() === now.toDateString();
+  const minAllowed = isToday ? now.getHours() * 60 + now.getMinutes() + LEAD_MIN : -1;
+  const slots = [];
+  SERVICES.forEach(([sh, sm, eh, em, lbl]) => {
+    for (let t = sh * 60 + sm; t <= eh * 60 + em; t += SLOT_STEP) {
+      if (isToday && t < minAllowed) continue;
+      const timeStr = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+      const value = `${dayLabel} · ${timeStr}`;
+      const count = orders.filter(o => o.pickup_slot === value || (isToday && o.pickup_slot === timeStr)).reduce((s, o) => s + o.n, 0);
+      slots.push({ value, timeStr, service: lbl, disabled: count >= (settings.max_orders_per_slot || 5) });
+    }
+  });
+  return slots;
+}
+function buildAvailableDays() {
+  const now = new Date(), result = [];
+  const fmtShort = d => d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+  const fmtLong = d => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' });
+  for (let off = 0; off < 10 && result.length < 2; off++) {
+    const d = new Date(now); d.setDate(now.getDate() + off);
+    if (isClosedDay(d)) continue;
+    let tag;
+    if (off === 0) tag = "Aujourd'hui"; else if (off === 1) tag = 'Demain';
+    else { const l = fmtLong(d); tag = l.charAt(0).toUpperCase() + l.slice(1); }
+    const slots = getSlotsForDate(d, tag);
+    if (slots.length) result.push({ date: d, tag, btnText: off <= 1 ? `${tag} (${fmtShort(d)})` : tag, slots });
+  }
+  return result;
+}
+function getNextOpenSlotText() {
+  for (const d of buildAvailableDays()) {
+    const f = d.slots.find(s => !s.disabled);
+    if (f) return d.tag === "Aujourd'hui" ? `dès ${f.timeStr}` : `${d.tag.toLowerCase()} · ${f.timeStr}`;
+  }
+  return '';
+}
+function renderTopStatus() {
+  const paused = !!settings.is_paused, now = new Date();
+  const next = !paused ? getNextOpenSlotText() : '';
+  const dot = document.getElementById('pill-dot'), txt = document.getElementById('pill-txt');
+  dot.classList.toggle('off', paused);
+  txt.textContent = paused ? 'Commandes en pause' : (next ? `Retrait ${next}` : 'Retrait rapide');
+  document.getElementById('notice-pause').style.display = paused ? 'block' : 'none';
+  document.getElementById('notice-closed').style.display = 'none';
+}
+
+/* ===== Carte ===== */
+function visibleCats() {
+  const cats = [...new Set(products.map(p => p.category))];
+  return cats.sort((a, b) => {
+    const ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+}
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = visibleCats().map(c => {
+    const [bg, fg] = TAB_STYLE[c] || ['#E1CDA7', '#7E2A26'];
+    return `<button class="tab" style="background:${bg};color:${fg}" onclick="document.getElementById('${slug(c)}').scrollIntoView({behavior:'smooth'})">${esc(catLabel(c))}</button>`;
+  }).join('');
+}
+function isConfigurable(p) {
+  return p.has_drink || p.has_dessert || p.category === 'Plats' || p.category === 'Menus' || !!p.is_kalbas_bowl;
+}
+function simpleQty(id) {
+  return cart.filter(c => String(c.productId) === String(id) && !c.drink && !c.dessert && (!c.extras || !c.extras.length)).reduce((s, c) => s + c.qty, 0);
+}
+function stepSimple(id, delta) {
+  if (settings.is_paused) return toast('Commandes momentanément en pause.');
+  const idx = cart.findIndex(c => String(c.productId) === String(id) && !c.drink && !c.dessert && (!c.extras || !c.extras.length));
+  if (idx > -1) { cart[idx].qty += delta; if (cart[idx].qty <= 0) cart.splice(idx, 1); }
+  else if (delta > 0) { const p = prodById(id); if (!p || !p.available) return; addItem(plainItem(p)); }
+  refreshDock(); renderMenu();
+}
+function plainItem(p) {
+  return { productId: p.id, name: p.name, category: p.category, is_kalbas_bowl: !!p.is_kalbas_bowl, unitPrice: Number(p.price), drink: null, dessert: null, extras: [], qty: 1 };
+}
+function splitTitle(name) {
+  const m = String(name).match(/^Kalbas['’]?\s+(.+)$/i);
+  return m ? `Kalbas'<br>${esc(m[1].charAt(0).toUpperCase() + m[1].slice(1))}` : esc(name);
+}
+function renderMenu() {
+  let out = '';
+  visibleCats().forEach(cat => {
+    const list = products.filter(p => p.category === cat);
+    if (!list.length) return;
+    if (cat === 'Plats') {
+      out += `<section class="cat" id="${slug(cat)}"><div class="cards">` + list.map((p, i) => {
+        const t = CARD_THEMES[i % CARD_THEMES.length];
+        const off = !p.available;
+        const inCart = cart.filter(c => String(c.productId) === String(p.id) || (c.baseId && String(c.baseId) === String(p.id))).reduce((s, c) => s + c.qty, 0);
+        return `<article class="card ${off ? 'off' : ''}" style="background:${t.bg};color:${t.fg}">
+          <h2 style="color:${t.title}">${splitTitle(p.name)}</h2>
+          ${p.image_url ? `<img src="${esc(p.image_url)}" alt="Bowl ${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">` : ''}
+          <p>${esc(p.description || '')}</p>
+          <div class="row"><span class="price">${eur(p.price)}</span>
+          ${off ? '<span class="soldout">Épuisé</span>' : `<button class="btn" style="background:${t.btn};color:${t.btnfg}" onclick="openOpt('${jq(p.id)}')">${inCart ? `Choisir (${inCart})` : 'Choisir'}</button>`}</div>
+        </article>`;
+      }).join('') + `</div></section>`;
+      return;
+    }
+    const th = CAT_THEME[cat] || { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' };
+    out += `<section class="cat list" id="${slug(cat)}" style="background:${th.bg};color:${th.fg}"><div class="wrap"><h2 style="color:${th.title}">${esc(catLabel(cat))}</h2>
+      ${th.note ? `<p class="note">${th.note}</p>` : ''}<div class="items">` + list.map(p => {
+      const off = !p.available, cfg = isConfigurable(p), q = !cfg ? simpleQty(p.id) : 0;
+      const totalInCart = cart.filter(c => String(c.productId) === String(p.id)).reduce((s, c) => s + c.qty, 0);
+      let ctrl;
+      if (off) ctrl = '<span class="soldout">Épuisé</span>';
+      else if (!cfg && q > 0) ctrl = `<div class="step"><button onclick="stepSimple('${jq(p.id)}',-1)" aria-label="Retirer">−</button><span>${q}</span><button onclick="stepSimple('${jq(p.id)}',1)" aria-label="Ajouter">+</button></div>`;
+      else ctrl = `<button class="round" style="background:${th.btn};color:${th.btnfg}" aria-label="${cfg ? 'Choisir' : 'Ajouter'} ${esc(p.name)}" onclick="${cfg ? `openOpt('${jq(p.id)}')` : `stepSimple('${jq(p.id)}',1)`}">${totalInCart && cfg ? totalInCart : '+'}</button>`;
+      return `<div class="it ${off ? 'off' : ''}"><div><b>${esc(p.name)}</b><small>${p.description ? esc(p.description) + ' · ' : ''}${eur(p.price)}</small></div>${ctrl}</div>`;
+    }).join('') + `</div></div></section>`;
+  });
+  document.getElementById('menu-list').innerHTML = out;
+}
+
+/* ===== Fiche produit (formules, boisson, dessert, suppléments) ===== */
+function variantsOf(p) {
+  if (p.category !== 'Plats') return [];
+  const n = baseName(p.name);
+  return products.filter(x => x.category === 'Menus' && x.available && baseName(x.name) === n).sort((a, b) => Number(a.price) - Number(b.price));
+}
+function curProd() { return prodById(formulaId) || baseProd; }
+function desserts() { return products.filter(p => p.category === 'Desserts' && p.available); }
+function drinksAvail() {
+  const l = products.filter(p => p.category === 'Boissons');
+  return l.length ? l : [{ name: 'Bissap maison', available: true }];
+}
+function openOpt(id) {
+  if (settings.is_paused) return toast('Commandes momentanément en pause.');
+  const p = prodById(id);
+  if (!p || !p.available) return;
+  if (!isConfigurable(p)) { stepSimple(id, 1); return; }
+  baseProd = p; formulaId = p.id; pickExtras = []; optQty = 1;
+  const firstDrink = drinksAvail().find(d => d.available); pickDrink = firstDrink ? firstDrink.name : '';
+  const firstDes = desserts()[0]; pickDessert = firstDes ? firstDes.name : '';
+  document.getElementById('o-title').innerHTML = splitTitle(p.name);
+  document.getElementById('o-sub').textContent = p.description || '';
+  const im = document.getElementById('o-img');
+  if (p.image_url) { im.src = p.image_url; im.alt = p.name; im.style.display = 'block'; im.onerror = () => im.style.display = 'none'; } else im.style.display = 'none';
+  paintOpt();
+  document.getElementById('opt-modal').classList.add('open');
+}
+function paintOpt() {
+  const cur = curProd(), vars = variantsOf(baseProd);
+  const fSec = document.getElementById('o-formula-sec');
+  if (vars.length) {
+    const opts = [{ p: baseProd, label: 'Plat seul' }, ...vars.map(v => ({ p: v, label: v.has_dessert ? 'Menu avec boisson + dessert' : 'Menu avec boisson' }))];
+    fSec.style.display = 'block';
+    document.getElementById('o-formula').innerHTML = opts.map(o =>
+      `<button class="opt ${String(o.p.id) === String(formulaId) ? 'on' : ''}" onclick="formulaId='${jq(o.p.id)}';optQty=optQty;paintOpt()"><i></i><span>${esc(o.label)}</span><em>${eur(o.p.price)}</em></button>`).join('');
+  } else fSec.style.display = 'none';
+  const needDrink = !!cur.has_drink, needDes = !!cur.has_dessert;
+  document.getElementById('o-drink-sec').style.display = needDrink ? 'block' : 'none';
+  document.getElementById('o-dessert-sec').style.display = needDes ? 'block' : 'none';
+  if (needDrink) document.getElementById('o-drinks').innerHTML = drinksAvail().map(d => d.available === false
+    ? `<div class="opt lock"><i></i><span>${esc(d.name)}</span><em>Épuisé</em></div>`
+    : `<button class="opt ${pickDrink === d.name ? 'on' : ''}" onclick="pickDrink='${jq(d.name)}';paintOpt()"><i></i><span>${esc(d.name)}</span></button>`).join('');
+  if (needDes) document.getElementById('o-desserts').innerHTML = (desserts().length ? desserts() : [{ name: 'Dessert du jour' }]).map(d =>
+    `<button class="opt ${pickDessert === d.name ? 'on' : ''}" onclick="pickDessert='${jq(d.name)}';paintOpt()"><i></i><span>${esc(d.name)}</span></button>`).join('');
+  const isPlat = cur.category === 'Plats' || cur.category === 'Menus' || !!cur.is_kalbas_bowl;
+  const exList = EXTRAS.filter(e => !e.onlyPlat || isPlat);
+  document.getElementById('o-ext-sec').style.display = isPlat ? 'block' : 'none';
+  document.getElementById('o-extras').innerHTML = exList.map(e =>
+    `<button class="opt ${pickExtras.some(x => x.id === e.id) ? 'on' : ''}" onclick="toggleEx('${e.id}')"><i></i><span>${esc(e.name)}</span><em>+${eur(e.price)}</em></button>`).join('');
+  document.getElementById('o-qty').textContent = optQty;
+  const btn = document.getElementById('o-btn');
+  if (needDrink && !pickDrink) { btn.disabled = true; btn.textContent = 'Aucune boisson disponible'; return; }
+  btn.disabled = false;
+  btn.textContent = `Ajouter · ${eur((Number(cur.price) + pickExtras.reduce((a, b) => a + b.price, 0)) * optQty)}`;
+}
+function toggleEx(id) {
+  const ex = EXTRAS.find(x => x.id === id), i = pickExtras.findIndex(x => x.id === id);
+  if (i > -1) pickExtras.splice(i, 1); else pickExtras.push(ex);
+  paintOpt();
+}
+function stepQty(d) { optQty = Math.min(20, Math.max(1, optQty + d)); paintOpt(); }
+function closeOpt() { document.getElementById('opt-modal').classList.remove('open'); baseProd = null; }
+function saveOpt() {
+  const cur = curProd();
+  if (!cur || (cur.has_drink && !pickDrink)) return;
+  const unit = Number(cur.price) + pickExtras.reduce((a, b) => a + b.price, 0);
+  addItem({ productId: cur.id, baseId: baseProd.id, name: cur.name, category: cur.category, is_kalbas_bowl: !!cur.is_kalbas_bowl,
+    unitPrice: unit, drink: cur.has_drink ? pickDrink : null, dessert: cur.has_dessert ? pickDessert : null, extras: [...pickExtras], qty: optQty });
+  closeOpt(); renderMenu();
+  toast('Ajouté au panier');
+}
+function addItem(item) {
+  const key = JSON.stringify({ id: item.productId, d: item.drink, s: item.dessert, e: item.extras.map(x => x.id).sort() });
+  const ex = cart.find(c => c.key === key);
+  if (ex) ex.qty += item.qty; else cart.push({ ...item, key });
+  refreshDock();
+}
+function addUpsell(id) {
+  const p = prodById(id);
+  if (!p || !p.available) return;
+  addItem(plainItem(p)); renderMenu(); renderBag();
+}
+function stepCart(i, d) {
+  cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1);
+  refreshDock(); renderMenu(); renderBag();
+  if (!cart.length) closeBag();
+}
+
+/* ===== Promo & totaux ===== */
+function promoEligible() { return cart.some(i => i.category === 'Menus' || (i.is_kalbas_bowl && (i.extras || []).some(e => e.id === 'xl'))); }
+function applyPromo() {
+  const code = document.getElementById('promo-inp').value.trim().toUpperCase();
+  const info = document.getElementById('promo-info'), target = (settings.promo_code || '').toUpperCase();
+  const bad = m => { appliedPromo = null; info.className = 'msg bad'; info.textContent = m; renderBag(); };
+  if (!settings.promo_active || !target) return bad('Code inactif.');
+  if (code !== target) return bad('Code invalide.');
+  if (!promoEligible()) return bad("Valable sur un Menu ou un Kalbas' XL.");
+  appliedPromo = target; info.className = 'msg good'; info.textContent = `${target} : -${eur(settings.promo_amount)}`; renderBag();
+}
+function calcAmounts() {
+  const sub = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  let disc = 0;
+  if (appliedPromo && settings.promo_active && promoEligible()) disc = Math.min(sub, Number(settings.promo_amount || 0));
+  else appliedPromo = null;
+  return { sub, disc, tot: Math.max(0, sub - disc) };
+}
+function refreshDock() {
+  const qty = cart.reduce((s, i) => s + i.qty, 0), { tot } = calcAmounts();
+  document.getElementById('dock').style.display = qty > 0 ? 'block' : 'none';
+  document.getElementById('dock-cnt').textContent = qty + (qty > 1 ? ' articles' : ' article');
+  document.getElementById('dock-sum').textContent = eur(tot);
+}
+
+/* ===== Tunnel : 1 sélection · 2 retrait & coordonnées · 3 règlement ===== */
+function openCart() {
+  step = 1; loadSavedCustomer(); availableDays = buildAvailableDays(); selectedDayIdx = 0; selSlot = '';
+  if (!settings.yavin_online_enabled) payMode = 'counter';
+  document.getElementById('promo-wrap').style.display = settings.promo_active ? 'block' : 'none';
+  showStep(); document.getElementById('bag-modal').classList.add('open');
+}
+function closeBag() { document.getElementById('bag-modal').classList.remove('open'); }
+function showStep() {
+  [...document.getElementById('steps').children].forEach((d, i) => d.className = i + 1 === step ? 'on' : i + 1 < step ? 'done' : '');
+  [1, 2, 3].forEach(n => document.getElementById('p' + n).style.display = n === step ? 'block' : 'none');
+  document.getElementById('bag-title').innerHTML = step === 1 ? 'Votre<br>panier' : 'Commande';
+  document.getElementById('bag-back').textContent = step === 1 ? 'Fermer' : 'Retour';
+  if (step === 1) renderBag(); else { updateTotals(); if (step === 2) paintPickup(); else paintPay(); }
+  document.getElementById('bag-next').textContent = step === 1 ? 'Continuer' : step === 2 ? 'Continuer' : payLabel();
+  document.querySelector('#bag-modal .body').scrollTop = 0;
+}
+function goBack() { if (step === 1) closeBag(); else { step--; showStep(); } }
+function payLabel() {
+  const { tot } = calcAmounts();
+  return settings.yavin_online_enabled && payMode === 'online' ? `Payer en ligne · ${eur(tot)}` : `Valider · ${eur(tot)} sur place`;
+}
+function updateTotals() {
+  const { sub, disc, tot } = calcAmounts();
+  document.getElementById('t-sub').textContent = eur(sub);
+  document.getElementById('t-disc-line').style.display = disc > 0 ? 'flex' : 'none';
+  document.getElementById('t-code').textContent = appliedPromo ? `(${appliedPromo})` : '';
+  document.getElementById('t-disc').textContent = `-${eur(disc)}`;
+  document.getElementById('t-tot').textContent = eur(tot);
+}
+function renderBag() {
+  document.getElementById('bag-items').innerHTML = cart.length ? cart.map((i, idx) => {
+    const meta = [i.drink, i.dessert, ...(i.extras || []).map(e => e.name)].filter(Boolean).join(' · ');
+    return `<div class="line-item"><div><b>${esc(i.name)}</b>${meta ? `<small>${esc(meta)}</small>` : ''}<b style="font-size:18px">${eur(i.unitPrice * i.qty)}</b></div>
+      <div class="step"><button onclick="stepCart(${idx},-1)" aria-label="Moins">−</button><span>${i.qty}</span><button onclick="stepCart(${idx},1)" aria-label="Plus">+</button></div></div>`;
+  }).join('') : '<p>Votre panier est vide.</p>';
+  const inCart = new Set(cart.map(c => String(c.productId)));
+  const sugg = products.filter(p => p.available && ['Petite faim', 'Accompagnements', 'Boissons', 'Desserts'].includes(p.category) && !inCart.has(String(p.id)) && !isConfigurable(p)).slice(0, 4);
+  const up = document.getElementById('upsell');
+  up.style.display = cart.length && sugg.length ? 'block' : 'none';
+  document.getElementById('upsell-chips').innerHTML = sugg.map(p => `<button class="chip" onclick="addUpsell('${jq(p.id)}')">+ ${esc(p.name)} · ${eur(p.price)}</button>`).join('');
+  updateTotals();
+  document.getElementById('bag-next').disabled = !cart.length || !!settings.is_paused;
+}
+function loadSavedCustomer() {
+  try {
+    const n = localStorage.getItem('kalbas_customer_name'), p = localStorage.getItem('kalbas_customer_phone');
+    if (n && !document.getElementById('c-name').value) document.getElementById('c-name').value = n;
+    if (p && !document.getElementById('c-phone').value) document.getElementById('c-phone').value = p;
+  } catch (e) {}
+}
+function paintPickup() {
+  document.getElementById('days').innerHTML = availableDays.length ? availableDays.map((d, i) =>
+    `<button class="pillb ${i === selectedDayIdx ? 'on' : ''}" onclick="selectedDayIdx=${i};selSlot='';paintPickup()">${esc(d.btnText)}</button>`).join('') : '<p>Aucun créneau disponible pour le moment.</p>';
+  const day = availableDays[selectedDayIdx];
+  let h = '';
+  if (day) ['Midi', 'Soir'].forEach(svc => {
+    const l = day.slots.filter(s => s.service === svc);
+    if (l.length) h += `<div class="sub-h">${svc}</div><div class="slots">` + l.map(s =>
+      `<button class="pillb ${selSlot === s.value ? 'on' : ''}" ${s.disabled ? 'disabled' : ''} onclick="selSlot='${jq(s.value)}';paintPickup()" aria-label="${s.timeStr}${s.disabled ? ' complet' : ''}">${s.timeStr}</button>`).join('') + '</div>';
+  });
+  document.getElementById('slots').innerHTML = h + (h ? '<p class="fine" style="margin-top:8px">Les créneaux barrés sont complets.</p>' : '');
+  document.getElementById('cut-avec').classList.toggle('on', cutlery === 'avec');
+  document.getElementById('cut-sans').classList.toggle('on', cutlery === 'sans');
+}
+function setCut(v) { cutlery = v; paintPickup(); }
+function paintPay() {
+  let h = `<button class="opt ${payMode === 'counter' ? 'on' : ''}" onclick="payMode='counter';paintPay();showStepLabel()"><i></i><span><b style="display:block">Payer au retrait</b><small style="font-size:16px">CB, espèces ou titre-restaurant au comptoir</small></span></button>`;
+  if (settings.yavin_online_enabled) h += `<button class="opt ${payMode === 'online' ? 'on' : ''}" onclick="payMode='online';paintPay();showStepLabel()"><i></i><span><b style="display:block">Payer en ligne</b><small style="font-size:16px">CB ou carte titre-restaurant</small></span></button>`;
+  document.getElementById('pay-choices').innerHTML = h;
+  document.getElementById('payinfo').style.display = settings.yavin_online_enabled && payMode === 'online' ? 'block' : 'none';
+  const row = (a, b) => `<div class="tot"><span>${a}</span><span>${b}</span></div>`;
+  document.getElementById('recap').innerHTML =
+    row('Retrait', esc(selSlot)) + row('Au nom de', esc(document.getElementById('c-name').value.trim())) +
+    row('Couverts', cutlery === 'avec' ? 'Avec' : 'Sans') +
+    cart.map(i => row(`${i.qty} × ${esc(i.name)}`, eur(i.unitPrice * i.qty))).join('');
+  showStepLabel();
+}
+function showStepLabel() { document.getElementById('bag-next').textContent = payLabel(); }
+function normPhone(p) { return String(p).replace(/[\s.\-]/g, ''); }
+function goNext() {
+  if (step === 1) {
+    if (!cart.length) return;
+    step = 2; return showStep();
+  }
+  if (step === 2) {
+    const err = document.getElementById('s2err'), name = document.getElementById('c-name').value.trim(), ph = normPhone(document.getElementById('c-phone').value);
+    const fresh = buildAvailableDays();
+    if (!selSlot) err.textContent = 'Choisissez un jour et un créneau de retrait.';
+    else if (!fresh.some(d => d.slots.some(s => s.value === selSlot && !s.disabled))) { selSlot = ''; availableDays = fresh; paintPickup(); err.textContent = "Ce créneau n'est plus disponible, merci d'en choisir un autre."; }
+    else if (!name) err.textContent = 'Indiquez votre prénom.';
+    else if (!/^(\+33|0033|0)[1-9]\d{8}$/.test(ph)) err.textContent = 'Indiquez un numéro de mobile valide (ex. 06 12 34 56 78).';
+    else { err.textContent = ''; step = 3; showStep(); }
+    return;
+  }
+  placeOrder();
+}
+
+/* ===== Envoi de la commande (même logique qu'avant) ===== */
+async function placeOrder() {
+  const name = document.getElementById('c-name').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  const slot = selSlot, err = document.getElementById('s3err');
+  err.textContent = '';
+  if (!slot || !name || !phone) { step = 2; return showStep(); }
+  if (settings.is_paused) { err.textContent = 'Commandes momentanément en pause.'; return; }
+  try { localStorage.setItem('kalbas_customer_name', name); localStorage.setItem('kalbas_customer_phone', phone); } catch (e) {}
+  const fresh = buildAvailableDays();
+  if (!fresh.some(d => d.slots.some(s => s.value === slot && !s.disabled))) { selSlot = ''; availableDays = fresh; step = 2; showStep(); document.getElementById('s2err').textContent = "Ce créneau n'est plus disponible, merci d'en choisir un autre."; return; }
+
+  const btn = document.getElementById('bag-next'); btn.disabled = true; btn.textContent = 'Traitement…';
+  const { sub, disc, tot } = calcAmounts();
+  const num = 'K-' + Math.floor(100 + Math.random() * 900);
+  const isOnline = !!(settings.yavin_online_enabled && payMode === 'online');
+  const orderCart = cart.map(i => ({ ...i, cutlery }));
+
+  if (isOnline) {
+    const { data, error } = await db.functions.invoke('create-payment', { body: { cart: orderCart, name, phone, slot, promo: appliedPromo, cutlery } });
+    if (error || !data?.url) { btn.disabled = false; showStepLabel(); err.textContent = 'Paiement impossible, merci de réessayer.'; return; }
+    window.location.href = data.url; return;
+  }
+  if (!db) { btn.disabled = false; showStepLabel(); err.textContent = 'Service momentanément indisponible, merci de réessayer.'; return; }
+  const row = { order_number: num, customer_name: name, customer_phone: phone, pickup_slot: slot, items: orderCart, subtotal: sub,
+    promo_code: disc > 0 ? appliedPromo : null, discount: disc, total: tot, payment_method: 'on_site', payment_status: 'unpaid', status: 'new' };
+  const { error } = await db.from('orders').insert([row]);
+  if (error) { console.error(error); btn.disabled = false; showStepLabel(); err.textContent = 'Commande non enregistrée, merci de réessayer.'; return; }
+  cart = []; appliedPromo = null; document.getElementById('promo-inp').value = ''; document.getElementById('promo-info').textContent = '';
+  refreshDock(); renderMenu(); closeBag();
+  showConfirm({ title: 'Commande<br>confirmée', badge: 'À régler au comptoir', num, slot,
+    msg: `Allez directement au comptoir, sans faire la queue : donnez votre numéro. Total à régler : ${eur(tot)}.` });
+  btn.disabled = false; loadAllData();
+}
+
+/* ===== Confirmation & retour de paiement ===== */
+function showConfirm(o) {
+  document.getElementById('ok-title').innerHTML = o.title;
+  const b = document.getElementById('ok-badge'); b.textContent = o.badge || ''; b.style.display = o.badge ? 'inline-block' : 'none';
+  document.getElementById('ok-num').textContent = o.num || '';
+  document.getElementById('ok-num').style.display = o.num ? 'block' : 'none';
+  document.getElementById('ok-slot').textContent = o.slot || '';
+  document.getElementById('ok-msg').textContent = o.msg || '';
+  document.getElementById('ok-modal').classList.add('open');
+}
+function closeOk() { document.getElementById('ok-modal').classList.remove('open'); }
+async function fetchOrderStatus(oid) {
+  for (const arg of ['oid', 'order_id', 'p_id', 'id', 'o_id', 'p_order_id']) {
+    const { data, error } = await db.rpc('order_status', { [arg]: oid });
+    if (!error) return Array.isArray(data) ? data[0] : data;
+  }
+  return null;
+}
+async function showReturn(ok, oid) {
+  if (!ok) { showConfirm({ title: 'Paiement<br>annulé', badge: '', num: '', slot: '', msg: "Votre commande n'a pas été payée. Vous pouvez la refaire depuis la carte. Un souci ? 06 19 56 60 74" }); return; }
+  showConfirm({ title: 'Merci !', badge: 'Vérification du paiement…', num: '', slot: '', msg: 'Votre commande est transmise au restaurant. Un souci ? 06 19 56 60 74' });
+  if (!db || !oid) return;
+  for (let k = 0; k < 12; k++) {
+    let s = null; try { s = await fetchOrderStatus(oid); } catch (e) {}
+    if (s && s.order_number) {
+      const paid = s.payment_status === 'paid';
+      showConfirm({ title: paid ? 'Commande<br>confirmée' : 'Merci !', badge: paid ? 'Payée en ligne' : 'Paiement en cours de vérification', num: s.order_number, slot: s.pickup_slot || '',
+        msg: paid ? (s.sms_sent ? "Un SMS de confirmation vient de vous être envoyé. Au comptoir, donnez simplement votre numéro : pas de file d'attente." : "Au comptoir, donnez simplement votre numéro : pas de file d'attente.") : 'Elle sera préparée dès la confirmation du paiement.' });
+      if (paid && (s.sms_sent || k >= 4)) return;
+    }
+    await new Promise(r => setTimeout(r, 3000));
+  }
+}
+
+/* ===== Mentions légales ===== */
+const LEGAL_CONTENT = {
+  mentions: { title: "Mentions légales — Kalbas'", html: `
+    <div class="legal-block"><h4>Éditeur du site</h4><div><strong>KALBAS</strong> — Société par Actions Simplifiée (SAS)</div><div>SIREN : 882 923 998 · SIRET (établissement Paris) : 882 923 998 00034 · Code NAF : 5610C</div><div>Adresse du restaurant : 2 Passage des Lingères, 75001 Paris (Châtelet – Les Halles)</div><div>Siège social : 3 Avenue François Arago, 92160 Antony</div><div>Téléphone : +33 6 19 56 60 74 · Site vitrine : kalbas.fr</div></div>
+    <div class="legal-block"><h4>Hébergement &amp; Infrastructure</h4><div>Interface web hébergée par Vercel Inc. (440 N Barranca Ave #4133, Covina, CA 91723, États-Unis).</div><div>Base de données hébergée en Union Européenne (Paris, eu-west-3) via Supabase.</div></div>
+    <div class="legal-block"><h4>Propriété intellectuelle</h4><div>L'ensemble des éléments graphiques, logos, photographies, recettes et textes présents sur commander.kalbas.fr sont la propriété exclusive de KALBAS. Toute reproduction sans autorisation écrite préalable est interdite.</div></div>` },
+  privacy: { title: 'Protection des données (RGPD)', html: `
+    <div class="legal-block"><h4>Données collectées</h4><div>Dans le cadre du service Click &amp; Collect, KALBAS collecte uniquement votre prénom, votre numéro de téléphone mobile et le détail de votre commande afin d'en assurer la préparation et le retrait au comptoir.</div></div>
+    <div class="legal-block"><h4>SMS de confirmation</h4><div>Votre numéro est transmis à notre prestataire d'envoi de SMS (Brevo) uniquement pour vous envoyer la confirmation de votre commande. Il n'est pas utilisé à des fins commerciales.</div></div>
+    <div class="legal-block"><h4>Conservation et droits</h4><div>Vos données ne sont jamais revendues à des tiers. Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos informations en contactant l'établissement au 2 Passage des Lingères, 75001 Paris ou au +33 6 19 56 60 74.</div></div>` },
+  cgv: { title: 'Conditions de service — Click & Collect', html: `
+    <div class="legal-block"><h4>Commandes et retrait</h4><div>Les commandes sont préparées à la minute pour le jour et le créneau horaire sélectionnés (du mardi au samedi, midi et soir) au comptoir Kalbas' · Click &amp; Collect - Paris les Halles, 2 Passage des Lingères, 75001 Paris.</div></div>
+    <div class="legal-block"><h4>Tarifs et règlement</h4><div>Les prix sont indiqués en euros TTC. Le règlement s'effectue sur place lors du retrait (Carte Bancaire, Titres-Restaurant, Espèces) ou en ligne par CB / carte Titre-Restaurant selon l'option choisie.</div></div>` }
+};
+function openLegal(section) {
+  const it = LEGAL_CONTENT[section] || LEGAL_CONTENT.mentions;
+  document.getElementById('legal-title').textContent = it.title;
+  document.getElementById('legal-body').innerHTML = it.html;
+  document.getElementById('legal-modal').classList.add('open');
+}
+function closeLegal() { document.getElementById('legal-modal').classList.remove('open'); }
+
+/* ===== Carrousel du haut ===== */
+let ambIdx = 0, ambTimer = null;
+function goAmbiance(i) {
+  const slides = document.querySelectorAll('.hero .slide'), dots = document.querySelectorAll('#dots button');
+  if (!slides.length) return;
+  ambIdx = ((i % slides.length) + slides.length) % slides.length;
+  slides.forEach((el, k) => el.classList.toggle('on', k === ambIdx));
+  dots.forEach((el, k) => el.classList.toggle('on', k === ambIdx));
+}
+function startAmbiance() {
+  const n = document.querySelectorAll('.hero .slide').length;
+  document.getElementById('dots').innerHTML = Array.from({ length: n }, (_, k) => `<button class="${k === 0 ? 'on' : ''}" aria-label="Photo ${k + 1}" onclick="goAmbiance(${k});startAmbiance()"></button>`).join('');
+  if (ambTimer) clearInterval(ambTimer);
+  ambTimer = setInterval(() => goAmbiance(ambIdx + 1), 7000);
+}
+
+/* ===== Démarrage ===== */
+startAmbiance();
+loadAllData();
+subscribeRealtime();
+setInterval(() => { renderTopStatus(); }, 60000);
+(function () {
+  const q = new URLSearchParams(location.search), r = q.get('paiement');
+  if (r === 'ok' || r === 'annule') { showReturn(r === 'ok', q.get('oid')); history.replaceState(null, '', location.pathname); }
+})();
+</script>
+</body>
+</html>
