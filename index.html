@@ -1833,7 +1833,7 @@
     }
 
     function slugCat(c) {
-      return 'sec-' + c.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+      return 'sec-' + c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
     }
 
     function scrollToCategory(cat) {
@@ -1848,7 +1848,7 @@
     function renderCats() {
       const cats = getOrderedCategories();
       document.getElementById('cat-bar').innerHTML = cats.map(c =>
-        `<button type="button" class="cat-chip ${activeCat === c ? 'active' : ''}" onclick="scrollToCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
+        `<button type="button" class="cat-chip ${activeCat === c ? 'active' : ''}" onclick="scrollToCategory('${c.replace(/'/g, "\'")}')">${c}</button>`
       ).join('');
     }
 
@@ -1912,7 +1912,7 @@
             }
 
             const bowlHtml = p.image_url
-              ? `<div class="cb-bowl-wrap"><img class="cb-bowl-img" src="${p.image_url}" alt="${p.name}" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=\\'cb-bowl-fallback\\'>${(p.name || 'K').slice(0, 2).toUpperCase()}</div>'"></div>`
+              ? `<div class="cb-bowl-wrap"><img class="cb-bowl-img" src="${p.image_url}" alt="${p.name}" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=\'cb-bowl-fallback\'>${(p.name || 'K').slice(0, 2).toUpperCase()}</div>'"></div>`
               : `<div class="cb-bowl-wrap"><div class="cb-bowl-fallback">${(p.name || 'K').slice(0, 2).toUpperCase()}</div></div>`;
 
             out += `
@@ -1928,7 +1928,6 @@
             `;
           });
 
-          // Si nombre impair de blocs sur grand écran, bloc éditorial "Prêt sans attente" comme sur la maquette
           if (items.length % 2 === 1 && g === 'Plats') {
             out += `
               <div class="cb-card cb-dark" onclick="openCart()" style="cursor:pointer;">
@@ -1943,7 +1942,6 @@
 
           out += `</div></section>`;
         } else {
-          // Sections Boissons / Desserts / Accompagnements en panneau Crème éditorial avec titres rouges massifs
           out += `
             <section class="cat-section cb-extras-panel" id="${slugCat(g)}">
               <h2 class="cb-extras-title">${g}</h2>
@@ -2053,7 +2051,7 @@
       document.getElementById('o-drinks').innerHTML = drinksAvail().map(d => {
         if (!d.available) return `<div class="opt-row locked"><span>${d.name}</span><span class="rupture-tag">Épuisé</span></div>`;
         const on = pickDrink === d.name;
-        return `<div class="opt-row ${on ? 'on' : ''}" onclick="pickDrink='${d.name.replace(/'/g, "\\'")}';paintDrinks();paintOptBtn();"><span>${d.name}</span><span>${on ? '✓' : ''}</span></div>`;
+        return `<div class="opt-row ${on ? 'on' : ''}" onclick="pickDrink='${d.name.replace(/'/g, "\'")}';paintDrinks();paintOptBtn();"><span>${d.name}</span><span>${on ? '✓' : ''}</span></div>`;
       }).join('');
     }
 
@@ -2283,7 +2281,7 @@
       grid.innerHTML = dayObj.slots.map((s, idx) => {
         const isDefault = idx === firstOpenIdx;
         if (isDefault) hiddenInp.value = s.value;
-        return `<button type="button" class="slot-pill ${isDefault ? 'on' : ''}" ${s.disabled ? 'disabled' : ''} onclick="selectSlotPill('${s.value.replace(/'/g, "\\'")}', this)">${s.timeStr}</button>`;
+        return `<button type="button" class="slot-pill ${isDefault ? 'on' : ''}" ${s.disabled ? 'disabled' : ''} onclick="selectSlotPill('${s.value.replace(/'/g, "\'")}', this)">${s.timeStr}</button>`;
       }).join('');
     }
 
@@ -2675,11 +2673,15 @@
             const prenom = f ? f.charAt(0).toUpperCase() + f.slice(1).toLowerCase() : '';
             h.textContent = prenom ? `Merci ${prenom} !` : 'Merci !';
             p.textContent = `Votre paiement est confirmé et la commande N° ${o.order_number} est bien transmise à notre équipe en cuisine.`;
-            l.textContent = `Retrait : ${o.pickup_slot}\n2 passage des Lingères, Paris 1er (Châtelet – Les Halles)\n\n`
+            l.textContent = `Retrait : ${o.pickup_slot}
+2 passage des Lingères, Paris 1er (Châtelet – Les Halles)
+
+`
               + (o.sms_sent
                 ? `Un SMS de confirmation vient d’être envoyé au numéro se terminant par ${o.phone_hint}.`
                 : 'Gardez bien ce numéro de commande.')
-              + '\nÀ très vite chez Kalbas’ !';
+              + '
+À très vite chez Kalbas’ !';
             return;
           }
         }
@@ -2687,7 +2689,8 @@
       }
       h.textContent = 'Paiement en cours de validation';
       p.textContent = 'Nous avons bien reçu votre commande.';
-      l.textContent = 'Elle part en cuisine dès que la banque confirme le paiement.\nSans nouvelle dans quelques minutes, appelez-nous au 06 19 56 60 74.';
+      l.textContent = 'Elle part en cuisine dès que la banque confirme le paiement.
+Sans nouvelle dans quelques minutes, appelez-nous au 06 19 56 60 74.';
     }
   </script>
 </body>
