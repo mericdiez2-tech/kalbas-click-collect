@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--jaune:#EBB021;--rouge:#9E3732;--sable:#E1CDA7;--noir:#1B1E18;--vert:#3C683C;--creme:#EDE0C4;--creme2:#F4EAD2;--noir2:#262A22;--ok:#5DBB63;--danger:#E0645C}
+:root{--jaune:#EBB021;--rouge:#9E3732;--sable:#E1CDA7;--noir:#1B1E18;--vert:#3C683C;--rose:#D9827A;--creme:#EDE0C4;--creme2:#F4EAD2;--noir2:#262A22;--ok:#5DBB63;--danger:#E0645C}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--noir);color:var(--sable);font:500 19px/1.35 "Barlow Condensed",system-ui,sans-serif;overflow-x:clip}
@@ -386,25 +386,25 @@ const EXTRAS = [
 ];
 
 /* ===== Style de chaque catégorie ===== */
-const CAT_ORDER = ['Plats', 'Menus', 'Petite faim', 'Accompagnements', 'Boissons', 'Desserts'];
+const CAT_ORDER = ['Plats', 'Menus', 'Boissons', 'Desserts', 'Petite faim', 'Accompagnements'];
 const CAT_LABEL = { 'Accompagnements': 'Petite faim' };
 const CAT_THEME = {
-  'Menus':           { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18', note: 'Disponible avec nos bowls Poulet et Végé.' },
-  'Petite faim':     { bg: '#262A22', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
-  'Accompagnements': { bg: '#262A22', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
-  'Boissons':        { bg: '#3C683C', fg: '#F4EAD2', title: '#E1CDA7', btn: '#EBB021', btnfg: '#1B1E18' },
-  'Desserts':        { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' }
+  'Menus':           { bg: '#D9827A', fg: '#1B1E18', title: '#7E2A26', btn: '#1B1E18', btnfg: '#F6C9C3', note: 'Disponible avec nos bowls Poulet et Végé.' },
+  'Petite faim':     { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18' },
+  'Accompagnements': { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18' },
+  'Boissons':        { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' },
+  'Desserts':        { bg: '#262A22', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' }
 };
 const TAB_STYLE = {
-  'Plats': ['#EBB021', '#1B1E18'], 'Menus': ['#9E3732', '#F4EAD2'], 'Petite faim': ['#262A22', '#EBB021'],
-  'Accompagnements': ['#262A22', '#EBB021'], 'Boissons': ['#3C683C', '#F4EAD2'], 'Desserts': ['#E1CDA7', '#7E2A26']
+  'Plats': ['#EBB021', '#1B1E18'], 'Menus': ['#D9827A', '#7E2A26'], 'Petite faim': ['#9E3732', '#F4EAD2'],
+  'Accompagnements': ['#9E3732', '#F4EAD2'], 'Boissons': ['#E1CDA7', '#7E2A26'], 'Desserts': ['#262A22', '#EBB021']
 };
 const CARD_THEMES = [
   { bg: '#1B1E18', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
   { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18' },
   { bg: '#E1CDA7', fg: '#1B1E18', title: '#3C683C', btn: '#1B1E18', btnfg: '#E1CDA7' },
-  { bg: '#3C683C', fg: '#F4EAD2', title: '#E1CDA7', btn: '#EBB021', btnfg: '#1B1E18' },
-  { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' }
+  { bg: '#D9827A', fg: '#1B1E18', title: '#7E2A26', btn: '#1B1E18', btnfg: '#F6C9C3' },
+  { bg: '#EBB021', fg: '#1B1E18', title: '#2F5230', btn: '#1B1E18', btnfg: '#EBB021' }
 ];
 
 /* ===== État ===== */
