@@ -382,6 +382,7 @@ const DEFAULT_PRODUCTS = [
 
 const EXTRAS = [
   { id: 'xl', name: 'Format XL', price: 2, onlyPlat: true },
+  { id: 'allocos', name: 'Bananes plantain allocos', price: 2, onlyPlat: true },
   { id: 'piment', name: 'Supplément piment', price: 0.8, onlyPlat: false }
 ];
 
@@ -389,22 +390,22 @@ const EXTRAS = [
 const CAT_ORDER = ['Plats', 'Menus', 'Boissons', 'Desserts', 'Petite faim', 'Accompagnements'];
 const CAT_LABEL = { 'Accompagnements': 'Petite faim' };
 const CAT_THEME = {
-  'Menus':           { bg: '#D9827A', fg: '#1B1E18', title: '#7E2A26', btn: '#1B1E18', btnfg: '#F6C9C3', note: 'Disponible avec nos bowls Poulet et Végé.' },
-  'Petite faim':     { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18' },
-  'Accompagnements': { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18' },
-  'Boissons':        { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' },
-  'Desserts':        { bg: '#262A22', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' }
+  'Menus':           { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18', note: 'Disponible avec nos bowls Poulet et Végé.' },
+  'Petite faim':     { bg: '#262A22', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
+  'Accompagnements': { bg: '#262A22', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
+  'Boissons':        { bg: '#3C683C', fg: '#F4EAD2', title: '#E1CDA7', btn: '#EBB021', btnfg: '#1B1E18' },
+  'Desserts':        { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' }
 };
 const TAB_STYLE = {
-  'Plats': ['#EBB021', '#1B1E18'], 'Menus': ['#D9827A', '#7E2A26'], 'Petite faim': ['#9E3732', '#F4EAD2'],
-  'Accompagnements': ['#9E3732', '#F4EAD2'], 'Boissons': ['#E1CDA7', '#7E2A26'], 'Desserts': ['#262A22', '#EBB021']
+  'Plats': ['#EBB021', '#1B1E18'], 'Menus': ['#9E3732', '#F4EAD2'], 'Petite faim': ['#262A22', '#EBB021'],
+  'Accompagnements': ['#262A22', '#EBB021'], 'Boissons': ['#3C683C', '#F4EAD2'], 'Desserts': ['#E1CDA7', '#7E2A26']
 };
 const CARD_THEMES = [
   { bg: '#1B1E18', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
   { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18' },
   { bg: '#E1CDA7', fg: '#1B1E18', title: '#3C683C', btn: '#1B1E18', btnfg: '#E1CDA7' },
-  { bg: '#D9827A', fg: '#1B1E18', title: '#7E2A26', btn: '#1B1E18', btnfg: '#F6C9C3' },
-  { bg: '#EBB021', fg: '#1B1E18', title: '#2F5230', btn: '#1B1E18', btnfg: '#EBB021' }
+  { bg: '#3C683C', fg: '#F4EAD2', title: '#E1CDA7', btn: '#EBB021', btnfg: '#1B1E18' },
+  { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' }
 ];
 
 /* ===== État ===== */
@@ -627,7 +628,7 @@ function paintOpt() {
   const isPlat = cur.category === 'Plats' || cur.category === 'Menus' || !!cur.is_kalbas_bowl;
   const hasExtras = isPlat || cur.category === 'Petite faim' || cur.category === 'Accompagnements';
   const isSandwich = /sandwich/i.test(cur.name) || /sandwich/i.test(String(cur.id));
-  const exList = EXTRAS.filter(e => (!e.onlyPlat || isPlat) && !(e.id === 'xl' && isSandwich));
+  const exList = EXTRAS.filter(e => (!e.onlyPlat || isPlat) && !((e.id === 'xl' || e.id === 'allocos') && isSandwich));
   document.getElementById('o-ext-sec').style.display = hasExtras ? 'block' : 'none';
   document.getElementById('o-extras').innerHTML = exList.map(e =>
     `<button class="opt ${pickExtras.some(x => x.id === e.id) ? 'on' : ''}" onclick="toggleEx('${e.id}')"><i></i><span>${esc(e.name)}</span><em>+${eur(e.price)}</em></button>`).join('');
