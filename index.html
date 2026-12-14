@@ -68,7 +68,7 @@ section.cat{scroll-margin-top:calc(var(--bar-h) + 54px)}
 .cards{display:grid;grid-template-columns:1fr}
 .card{padding:26px 20px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .card h2{font-size:clamp(64px,19vw,92px);line-height:.92}
-.card img{width:min(250px,70%);aspect-ratio:1;object-fit:contain;margin:-2px 0 -4px;transition:transform .5s;animation:kfloat 6s ease-in-out infinite}
+.card img{translate:0 calc(var(--p,0)*-26px);rotate:calc(var(--p,0)*9deg);scale:calc(1 + var(--p,0)*var(--p,0)*-.06);will-change:translate,rotate;width:min(250px,70%);aspect-ratio:1;object-fit:contain;margin:-2px 0 -4px;transition:transform .5s;animation:kfloat 6s ease-in-out infinite}
 .card img:hover{transform:scale(1.07) rotate(-2deg)}
 .card p{margin:0 auto 14px;font-size:19px;line-height:1.3;max-width:34ch}
 .card .row{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:auto}
@@ -913,6 +913,26 @@ setInterval(() => { renderTopStatus(); }, 60000);
 (function () {
   const q = new URLSearchParams(location.search), r = q.get('paiement');
   if (r === 'ok' || r === 'annule') { showReturn(r === 'ok', q.get('oid')); history.replaceState(null, '', location.pathname); }
+})();
+
+/* Bowls : bougent légèrement avec le scroll */
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  let tick = false;
+  function upd(){
+    tick = false;
+    const h = window.innerHeight;
+    document.querySelectorAll('.card img').forEach(im => {
+      const r = im.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > h + 50) return;
+      const p = ((r.top + r.height / 2) - h / 2) / (h / 2); // -1 (haut) .. 1 (bas)
+      im.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3));
+    });
+  }
+  window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  window.addEventListener('resize', upd);
+  setTimeout(upd, 400);
 })();
 </script>
 </body>
