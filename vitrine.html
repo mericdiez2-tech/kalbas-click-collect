@@ -17,7 +17,15 @@ a{text-decoration:none;color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;box-sizing:border-box}
 .btn:hover{filter:brightness(1.08)}
 
+
+.topnav{color:#F4EAD2;transition:background .3s ease,color .3s ease,box-shadow .3s ease}
+.topnav.scrolled{background:#F4EAD2;color:#1B1E18;box-shadow:0 1px 0 rgba(27,30,24,.18)}
+.topnav.scrolled .b-res{background:#1B1E18!important;color:#F4EAD2!important}
+.topnav.scrolled .b-com{border-color:#1B1E18!important;color:#1B1E18!important}
+section{scroll-margin-top:84px}
+@media(max-width:720px){.topnav .nl,.topnav .brand-t{display:none}.topnav{flex-wrap:nowrap!important}.topnav{padding-top:14px!important;padding-bottom:14px!important}.topnav .b-res,.topnav .b-com{padding:0 14px!important;font-size:16px!important}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -28,17 +36,17 @@ a{text-decoration:none;color:inherit}
     <img src="vitrine-ambiance1.jpg" alt="Bowls Kalbas sur la terrasse" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%">
     <div style="position:absolute;inset:0;background:rgba(27,30,24,.58)"></div>
 
-    <nav style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px clamp(20px,5vw,80px)">
+    <nav id="topnav" class="topnav" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px clamp(20px,5vw,80px)">
       <a href="#top" style="display:flex;align-items:center;gap:12px">
         <img src="logo.svg" width="46" height="46" alt="Logo Kalbas" style="display:block">
-        <span style="font-family:Fraunces,serif;font-weight:500;font-size:28px;line-height:1;letter-spacing:.02em">Kalbas</span>
+        <span class="brand-t" style="font-family:Fraunces,serif;font-weight:500;font-size:28px;line-height:1;letter-spacing:.02em">Kalbas</span>
       </a>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.16em;text-transform:uppercase">
-        <a href="#histoire">Notre histoire</a>
-        <a href="#carte">La carte</a>
-        <a href="#infos">Infos pratiques</a>
-        <a href="#reserver" class="btn" style="background:#F4EAD2;color:#1B1E18;min-height:42px;padding:0 22px">Réserver</a>
-        <a href="https://commander.kalbas.fr" class="btn" style="border:1px solid #F4EAD2;color:#F4EAD2;min-height:42px;padding:0 22px">Commander</a>
+        <a href="#histoire" class="nl">Notre histoire</a>
+        <a href="#carte" class="nl">La carte</a>
+        <a href="#infos" class="nl">Infos pratiques</a>
+        <a href="#reserver" class="btn b-res" style="background:#F4EAD2;color:#1B1E18;min-height:42px;padding:0 22px">Réserver</a>
+        <a href="https://commander.kalbas.fr" class="btn b-com" style="border:1px solid #F4EAD2;color:#F4EAD2;min-height:42px;padding:0 22px">Commander</a>
       </div>
     </nav>
 
@@ -72,12 +80,12 @@ a{text-decoration:none;color:inherit}
       <p style="margin:0;font-size:20px;line-height:1.7;max-width:540px">Chez Kalbas, on s’engage aussi en faveur de la qualité, en garantissant une expérience culinaire aussi délicieuse que respectueuse.</p>
       <div style="margin-top:12px;max-width:540px;background:#3C683C;color:#F4EAD2;border-radius:2px;padding:28px 30px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px">
         <div style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-family:Fraunces,serif;font-weight:400;font-size:96px;color:#E1CDA7">15</span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#E1CDA7">places</span></div>
-        <div style="flex:1 1 220px;font-family:Fraunces,serif;font-weight:400;font-size:25px;line-height:1.3">L’un des plus petits restaurants de Paris. Et l’un des plus centraux. On se serre un peu, on se sourit beaucoup.</div>
+        <div style="flex:1 1 220px;font-family:Fraunces,serif;font-weight:400;font-size:25px;line-height:1.3"><span style="display:block;font-size:32px;line-height:1.1">Petite salle, grandes assiettes.</span><span style="display:block;margin-top:10px;font-size:21px;line-height:1.4;color:#E1CDA7">Quinze places au cœur de Paris, pour se sentir un peu comme à la maison.</span></div>
       </div>
     </div>
     <div style="flex:1 1 380px;min-width:0;display:flex;gap:16px;align-items:flex-start">
-      <img src="vitrine-ambiance2.jpg" alt="Bowls Kalbas" style="display:block;width:calc(56% - 8px);aspect-ratio:3/4;object-fit:cover;border-radius:2px">
-      <img src="vitrine-ambiance3.jpg" alt="Le comptoir Kalbas" style="display:block;width:calc(44% - 8px);aspect-ratio:3/4;object-fit:cover;border-radius:2px;margin-top:64px">
+      <img src="vitrine-ambiance2.jpg" alt="Bowls Kalbas" style="display:block;width:calc(50% - 8px);aspect-ratio:3/4;object-fit:cover;border-radius:2px">
+      <img src="vitrine-ambiance3.jpg" alt="Le comptoir Kalbas" style="display:block;width:calc(50% - 8px);aspect-ratio:3/4;object-fit:cover;border-radius:2px">
     </div>
   </section>
 
@@ -155,10 +163,10 @@ a{text-decoration:none;color:inherit}
       <h2 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.08">Réservez votre table.</h2>
       <p style="margin:0;font-size:20px;line-height:1.6;max-width:480px">Notre salle est petite, avec 15 places : réservez, et gardez votre chaise. Vous recevez une confirmation dès la réservation.</p>
       <div style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
-          <label for="r-date" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Date<select id="r-date" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"><option>Mardi 15 décembre</option><option>Mercredi 16 décembre</option><option>Jeudi 17 décembre</option></select></label>
-          <label for="r-heure" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Heure<select id="r-heure" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"><option>12h00</option><option>12h30</option><option>13h00</option><option>13h30</option><option>19h00</option><option>19h30</option><option>20h00</option></select></label>
-          <label for="r-nb" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Personnes<select id="r-nb" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"><option>1 personne</option><option>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option><option>6 personnes</option></select></label>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+          <label for="r-date" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Date<select id="r-date" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"></select></label>
+          <label for="r-heure" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Heure<select id="r-heure" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"><option value="">Choisir une date</option></select></label>
+          <label for="r-nb" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Personnes<select id="r-nb" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option><option value="6">6 personnes</option></select></label>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
           <label for="r-nom" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Prénom et nom<input id="r-nom" type="text" placeholder="Prénom Nom" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"></label>
@@ -166,7 +174,7 @@ a{text-decoration:none;color:inherit}
         </div>
         <label for="r-mail" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">E-mail<input id="r-mail" type="email" placeholder="vous@exemple.fr" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"></label>
         <label for="r-note" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Précisions (allergies, occasion…)<input id="r-note" type="text" placeholder="Facultatif" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"></label>
-        <div><button type="button" class="btn" style="background:#1B1E18;color:#F4EAD2;border:0;cursor:pointer" onclick="document.getElementById('r-msg').style.display='block'">Confirmer ma réservation</button></div><div id="r-msg" style="display:none;font-size:18px;line-height:1.5;color:#9E3732" role="status">La réservation en ligne arrive très bientôt. En attendant, appelez-nous au 06 19 56 60 74.</div>
+        <div><button type="button" class="btn" style="background:#1B1E18;color:#F4EAD2;border:0;cursor:pointer" id="r-btn">Confirmer ma réservation</button></div><div id="r-msg" style="display:none;font-size:18px;line-height:1.5;color:#9E3732" role="status"></div>
         <div style="font-size:16px;line-height:1.5;color:#1B1E18">Au-delà de 6 personnes, appelez-nous au 06 19 56 60 74.</div>
       </div>
     </div>
@@ -224,5 +232,74 @@ a{text-decoration:none;color:inherit}
   </footer>
 </div>
 
+<script>
+(function(){
+  var db=null;
+  try{db=window.supabase.createClient('https://zzmjuvggqgxohhuctyie.supabase.co','sb_publishable_N-6G7b-oYGbx6ly-ofa4AQ_3qDAAacs');}catch(e){}
+  var $=function(id){return document.getElementById(id)};
+  var PHONE='06 19 56 60 74';
+  function msg(t,ok){var m=$('r-msg');m.style.display='block';m.style.color=ok?'#3C683C':'#9E3732';m.textContent=t;}
+  function parisISO(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());}
+  function fillDates(){
+    var sel=$('r-date'),iso=parisISO(),d=new Date(iso+'T12:00:00Z'),n=0;
+    var fmt=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+    for(var i=0;i<30&&n<14;i++){
+      var dow=d.getUTCDay();
+      if(dow!==0&&dow!==1){
+        var o=document.createElement('option');o.value=d.toISOString().slice(0,10);
+        var l=fmt.format(d);o.textContent=l.charAt(0).toUpperCase()+l.slice(1);sel.appendChild(o);n++;
+      }
+      d=new Date(d.getTime()+86400000);
+    }
+  }
+  function loadSlots(){
+    var date=$('r-date').value,size=+$('r-nb').value,sel=$('r-heure');
+    if(!db||!date)return;
+    $('r-msg').style.display='none';
+    db.rpc('reservation_availability',{p_date:date}).then(function(r){
+      if(r.error)throw r.error;
+      sel.innerHTML='';var any=false;
+      (r.data||[]).forEach(function(s){
+        var o=document.createElement('option');o.value=s.slot;
+        var ok=s.free>=size;o.disabled=!ok;
+        o.textContent=s.slot.replace(':','h')+(ok?'':' (complet)');
+        sel.appendChild(o);if(ok)any=true;
+      });
+      if(!(r.data||[]).length||!any){sel.innerHTML='<option value="">Aucun créneau</option>';msg('Plus de place ce jour-là pour '+size+' personne(s). Essayez un autre jour ou appelez-nous au '+PHONE+'.',false);}
+      else{for(var i=0;i<sel.options.length;i++){if(!sel.options[i].disabled){sel.selectedIndex=i;break;}}}
+      $('r-btn').disabled=false;
+    }).catch(function(){
+      sel.innerHTML='<option value="">Indisponible</option>';
+      msg('La réservation en ligne est momentanément indisponible. Appelez-nous au '+PHONE+'.',false);
+      $('r-btn').disabled=true;
+    });
+  }
+  function submit(){
+    var name=$('r-nom').value.trim(),phone=$('r-tel').value.replace(/[\s.\-]/g,''),mail=$('r-mail').value.trim();
+    var date=$('r-date').value,time=$('r-heure').value,size=+$('r-nb').value;
+    if(!time)return msg('Choisissez un horaire.',false);
+    if(name.length<2)return msg('Indiquez votre nom.',false);
+    if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(phone))return msg('Indiquez un numéro de mobile valide (ex. 06 12 34 56 78).',false);
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return msg('Indiquez une adresse e-mail valide.',false);
+    var b=$('r-btn');b.disabled=true;b.textContent='Envoi…';
+    db.rpc('create_reservation',{p_date:date,p_time:time,p_size:size,p_name:name,p_phone:phone,p_email:mail,p_note:$('r-note').value}).then(function(r){
+      if(r.error)throw r.error;
+      try{db.functions.invoke('reservation-confirm',{body:{id:r.data}});}catch(e){}
+      var d=$('r-date').selectedOptions[0].textContent;
+      msg('Merci '+name.split(' ')[0]+' ! Votre table est réservée : '+d+' à '+time.replace(':','h')+', '+size+' personne'+(size>1?'s':'')+'. Une confirmation arrive par e-mail et par SMS.',true);
+      b.textContent='Réservation confirmée';
+    }).catch(function(e){
+      b.disabled=false;b.textContent='Confirmer ma réservation';
+      msg((e&&e.message)||('Un problème est survenu. Appelez-nous au '+PHONE+'.'),false);loadSlots();
+    });
+  }
+  fillDates();
+  $('r-date').addEventListener('change',loadSlots);$('r-nb').addEventListener('change',loadSlots);
+  $('r-btn').addEventListener('click',submit);
+  loadSlots();
+  var nav=$('topnav');function sc(){nav.classList.toggle('scrolled',window.scrollY>40)}
+  window.addEventListener('scroll',sc,{passive:true});sc();
+})();
+</script>
 </body>
 </html>
