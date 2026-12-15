@@ -284,10 +284,10 @@ section{scroll-margin-top:84px}
     var b=$('r-btn');b.disabled=true;b.textContent='Envoi…';
     db.rpc('create_reservation',{p_date:date,p_time:time,p_size:size,p_name:name,p_phone:phone,p_email:mail,p_note:$('r-note').value}).then(function(r){
       if(r.error)throw r.error;
-      try{db.functions.invoke('reservation-confirm',{body:{id:r.data}});}catch(e){}
+      try{db.functions.invoke('reservation-confirm',{body:{id:r.data}}).then(function(x){if(x&&x.error)console.error('reservation-confirm',x.error);else console.log('reservation-confirm',x&&x.data);}).catch(function(e){console.error('reservation-confirm',e);});}catch(e){console.error(e);}
       var d=$('r-date').selectedOptions[0].textContent;
       msg('Merci '+name.split(' ')[0]+' ! Votre table est réservée : '+d+' à '+time.replace(':','h')+', '+size+' personne'+(size>1?'s':'')+'. Une confirmation arrive par e-mail et par SMS.',true);
-      b.textContent='Réservation confirmée';
+      ['r-nom','r-tel','r-mail','r-note'].forEach(function(i){$(i).value='';});b.disabled=false;b.textContent='Faire une autre réservation';loadSlots();$('r-msg').style.display='block';$('r-msg').scrollIntoView({behavior:'smooth',block:'center'});
     }).catch(function(e){
       b.disabled=false;b.textContent='Confirmer ma réservation';
       msg((e&&e.message)||('Un problème est survenu. Appelez-nous au '+PHONE+'.'),false);loadSlots();
