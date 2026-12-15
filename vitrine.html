@@ -65,15 +65,16 @@ section{scroll-margin-top:84px}
 .marq span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .marq i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#EBB021}
 .plx{will-change:transform}
-.sticker{position:fixed;right:22px;bottom:22px;z-index:60;width:116px;height:116px;border-radius:50%;background:#EBB021;color:#1B1E18;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .3s,opacity .3s}
+@keyframes kpop{0%,86%,100%{transform:scale(1)}90%{transform:scale(1.14) rotate(-6deg)}94%{transform:scale(.96) rotate(4deg)}}
+.sticker{position:fixed;right:28px;bottom:28px;z-index:60;width:156px;height:156px;animation:kpop 5s ease-in-out infinite;border:3px solid #1B1E18;border-radius:50%;background:#EBB021;color:#1B1E18;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .3s,opacity .3s}
 .sticker svg{position:absolute;inset:0;width:100%;height:100%;animation:kspin 14s linear infinite}
-.sticker b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1}
-.sticker:hover{transform:scale(1.1) rotate(-8deg)}
+.sticker b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1}
+.sticker:hover{animation:none;transform:scale(1.12) rotate(-8deg)}
 .sticker.off{opacity:0;pointer-events:none;transform:scale(.6)}
-@media(max-width:720px){.sticker{width:88px;height:88px;right:14px;bottom:14px}.sticker b{font-size:24px}.marq span{font-size:18px}}
+@media(max-width:720px){.sticker{width:108px;height:108px;right:14px;bottom:14px}.sticker b{font-size:28px}.marq span{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.plx{transform:none!important}}
 
-@media(max-width:720px){.topnav .nl,.topnav .brand-t{display:none}.topnav{flex-wrap:nowrap!important}.topnav{padding-top:14px!important;padding-bottom:14px!important}.topnav .b-res,.topnav .b-com{padding:0 14px!important;font-size:16px!important}}
+@media(max-width:720px){.topnav .nl,.topnav .brand-t{display:none}.topnav{flex-wrap:nowrap!important}.topnav{padding-top:14px!important;padding-bottom:14px!important}.topnav .b-res,.topnav .b-com{padding:0 12px!important;font-size:15px!important;white-space:nowrap;min-height:40px!important}.topnav>div{flex-wrap:nowrap!important;gap:8px!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -96,7 +97,7 @@ section{scroll-margin-top:84px}
         <a href="#carte" class="nl">La carte</a>
         <a href="#infos" class="nl">Infos pratiques</a>
         <a href="#reserver" class="btn b-res" style="background:#F4EAD2;color:#1B1E18;min-height:42px;padding:0 22px">Réserver</a>
-        <a href="https://commander.kalbas.fr" class="btn street b-com" style="border:1px solid #F4EAD2;color:#F4EAD2;min-height:42px;padding:0 22px">Commander</a>
+        <a href="https://commander.kalbas.fr" class="btn street b-com" style="border:1px solid #F4EAD2;color:#F4EAD2;min-height:42px;padding:0 22px">Click &amp; Collect</a>
       </div>
     </nav>
 
@@ -106,7 +107,7 @@ section{scroll-margin-top:84px}
       <p style="margin:0;max-width:540px;font-size:21px;line-height:1.55;color:#EDE0C4">Des plats généreux et réconfortants, aux saveurs d’ailleurs, servis à deux pas de Châtelet.</p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px">
         <a href="#reserver" class="btn" style="background:#F4EAD2;color:#1B1E18">Réserver une table</a>
-        <a href="https://commander.kalbas.fr" class="btn street" style="border:1px solid #F4EAD2;color:#F4EAD2">Commander à emporter</a>
+        <a href="https://commander.kalbas.fr" class="btn street" style="border:1px solid #F4EAD2;color:#F4EAD2">Click &amp; Collect</a>
       </div>
     </div>
   </header>
@@ -114,8 +115,8 @@ section{scroll-margin-top:84px}
   <!-- RÉASSURANCE -->
   <section style="background:#F4EAD2;border-bottom:1px solid rgba(27,30,24,.18);padding:24px clamp(20px,5vw,80px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:#3C683C">
     <span>Plats réconfortants</span>
-    <span>Options vegan · Options halal</span>
     <span>Carte Ticket Restaurant acceptée</span>
+    <span>Option vegan · Option halal</span>
     <span>Terrasse · Accès PMR</span>
     <span>Recommandé par le Petit Futé</span>
   </section>
@@ -180,8 +181,8 @@ section{scroll-margin-top:84px}
 
       <div style="display:flex;flex-direction:column;justify-content:center;gap:16px;padding:8px 0">
         <h3 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:36px;line-height:1.1;color:#3C683C">Et pour finir en douceur.</h3>
-        <p style="margin:0;font-size:18px;line-height:1.6">Accras, frites de patates douces, tiramisu à la mangue, flan coco, bissap… La carte complète se découvre en ligne.</p>
-        <div><a href="https://commander.kalbas.fr" class="btn street" style="background:#1B1E18;color:#F4EAD2">Découvrir la carte</a></div>
+        <p style="margin:0;font-size:18px;line-height:1.6">Accras, frites de patates douces, tiramisu à la mangue, flan coco, bissap… La carte complète vous attend à table.</p>
+        <div><a href="#reserver" class="btn" style="background:#1B1E18;color:#F4EAD2">Réserver une table</a></div>
       </div>
     </div>
   </section>
@@ -229,7 +230,7 @@ section{scroll-margin-top:84px}
       </div>
     </div>
     <div style="background:#1B1E18;color:#F4EAD2;padding:clamp(48px,6vw,96px) clamp(20px,5vw,80px);display:flex;flex-direction:column;gap:20px;align-items:flex-start">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#E1CDA7">À emporter</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#E1CDA7">Click &amp; Collect</div>
       <h2 class="rv" style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.08">Commandez, on prépare.</h2>
       <p style="margin:0;font-size:20px;line-height:1.6;max-width:440px;color:#E1CDA7">Choisissez vos plats et votre créneau de retrait, puis venez les récupérer au comptoir.</p>
       <a href="https://commander.kalbas.fr" class="btn street" style="background:#F4EAD2;color:#1B1E18">Commander en ligne</a>
@@ -282,9 +283,9 @@ section{scroll-margin-top:84px}
   </footer>
 </div>
 
-<a href="https://commander.kalbas.fr" class="sticker" id="sticker" aria-label="Commander à emporter">
+<a href="https://commander.kalbas.fr" class="sticker" id="sticker" aria-label="Click &amp; Collect : commander en ligne">
   <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="kc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-  <text style="font-family:Anton,Impact,sans-serif;font-size:14px;fill:#1B1E18"><textPath href="#kc" textLength="274" lengthAdjust="spacing">COMMANDER · À EMPORTER · </textPath></text></svg>
+  <text style="font-family:Anton,Impact,sans-serif;font-size:14px;fill:#1B1E18"><textPath href="#kc" textLength="274" lengthAdjust="spacing">CLICK &amp; COLLECT · CLICK &amp; COLLECT · </textPath></text></svg>
   <b aria-hidden="true">→</b></a>
 <script>
 (function(){
@@ -367,7 +368,7 @@ section{scroll-margin-top:84px}
     if(!reduce)plx.forEach(function(el){var r=el.getBoundingClientRect(),c=r.top+r.height/2-vh/2,sp=+el.dataset.speed||0;
       if(r.bottom<-200||r.top>vh+200)return;
       el.style.transform='translate3d(0,'+(el.closest('header')?window.scrollY*sp:c*-sp).toFixed(1)+'px,0)'+(el.classList.contains('rv')&&!el.classList.contains('in')?' translateY(44px)':'');});
-    var rr=res.getBoundingClientRect();st.classList.toggle('off',window.scrollY<300||(rr.top<vh&&rr.bottom>0));
+    var rr=res.getBoundingClientRect();st.classList.toggle('off',window.innerWidth<1000&&rr.top<vh*0.6&&rr.bottom>vh*0.4);
   }
   function onScroll(){if(!tick){tick=true;requestAnimationFrame(frame);}}
   window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);frame();
