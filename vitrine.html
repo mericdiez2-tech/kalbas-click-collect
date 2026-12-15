@@ -27,6 +27,23 @@ a{text-decoration:none;color:inherit}
 .topnav.scrolled .b-res{background:#1B1E18!important;color:#F4EAD2!important}
 .topnav.scrolled .b-com{border-color:#1B1E18!important;color:#1B1E18!important}
 section{scroll-margin-top:84px}
+
+/* ===== Ordinateur : moins de vide ===== */
+@media(min-width:1000px){
+  #histoire,#carte,#infos,section.gal{padding-top:84px!important;padding-bottom:84px!important}
+  #histoire,#infos{gap:56px!important}
+  .shd{max-width:none!important;display:grid!important;grid-template-columns:1.15fr 1fr;grid-template-areas:"lab lab" "tit txt";column-gap:64px;align-items:end;margin-bottom:44px!important}
+  .shd>:nth-child(1){grid-area:lab}.shd>:nth-child(2){grid-area:tit}.shd>:nth-child(3){grid-area:txt;padding-bottom:8px}
+  .ghd{max-width:none!important;flex-direction:row!important;align-items:baseline;justify-content:space-between;gap:40px!important;margin-bottom:32px!important}
+  .ghd h2{max-width:780px}
+  section.avis{padding-top:72px!important;padding-bottom:72px!important;align-items:center;text-align:center}
+  section.avis h2{max-width:1100px!important;font-size:clamp(40px,4.4vw,64px)!important}
+  #reserver .rpan,#reserver>div{padding-top:72px!important;padding-bottom:72px!important}
+  #carte>div:last-child{gap:40px 40px!important}
+}
+@media(min-width:1600px){
+  #histoire,#carte>div,#infos,section.gal>div{max-width:1440px;margin-left:auto;margin-right:auto}
+}
 /* ===== Animations (vitrine vivante) ===== */
 @keyframes kfloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) * -1))}}
 @keyframes kmarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -94,8 +111,14 @@ section{scroll-margin-top:84px}
     </div>
   </header>
 
-  <!-- RÉASSURANCE (bandeau défilant) -->
-  <section class="marq" aria-label="Plats réconfortants · Options vegan · Options halal · Carte Ticket Restaurant acceptée · Terrasse · Accès PMR · Recommandé par le Petit Futé"><div class="tr" aria-hidden="true"><span>Plats réconfortants<i></i></span><span>Options vegan · Options halal<i></i></span><span>Carte Ticket Restaurant acceptée<i></i></span><span>Terrasse · Accès PMR<i></i></span><span>Recommandé par le Petit Futé<i></i></span><span>La chaleur des Caraïbes à Paris<i></i></span><span>Plats réconfortants<i></i></span><span>Options vegan · Options halal<i></i></span><span>Carte Ticket Restaurant acceptée<i></i></span><span>Terrasse · Accès PMR<i></i></span><span>Recommandé par le Petit Futé<i></i></span><span>La chaleur des Caraïbes à Paris<i></i></span><span>Plats réconfortants<i></i></span><span>Options vegan · Options halal<i></i></span><span>Carte Ticket Restaurant acceptée<i></i></span><span>Terrasse · Accès PMR<i></i></span><span>Recommandé par le Petit Futé<i></i></span><span>La chaleur des Caraïbes à Paris<i></i></span><span>Plats réconfortants<i></i></span><span>Options vegan · Options halal<i></i></span><span>Carte Ticket Restaurant acceptée<i></i></span><span>Terrasse · Accès PMR<i></i></span><span>Recommandé par le Petit Futé<i></i></span><span>La chaleur des Caraïbes à Paris<i></i></span></div></section>
+  <!-- RÉASSURANCE -->
+  <section style="background:#F4EAD2;border-bottom:1px solid rgba(27,30,24,.18);padding:24px clamp(20px,5vw,80px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:#3C683C">
+    <span>Plats réconfortants</span>
+    <span>Options vegan · Options halal</span>
+    <span>Carte Ticket Restaurant acceptée</span>
+    <span>Terrasse · Accès PMR</span>
+    <span>Recommandé par le Petit Futé</span>
+  </section>
 
   <!-- HISTOIRE -->
   <section id="histoire" style="padding:clamp(64px,10vw,132px) clamp(20px,5vw,80px);display:flex;flex-wrap:wrap;gap:64px;align-items:center">
@@ -118,7 +141,7 @@ section{scroll-margin-top:84px}
 
   <!-- CARTE -->
   <section id="carte" style="background:#E8D9B8;padding:clamp(64px,10vw,132px) clamp(20px,5vw,80px)">
-    <div style="max-width:760px;display:flex;flex-direction:column;gap:20px;margin-bottom:56px">
+    <div class="shd" style="max-width:760px;display:flex;flex-direction:column;gap:20px;margin-bottom:56px">
       <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#9E3732">La carte</div>
       <h2 class="rv" style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(36px,4.6vw,66px);line-height:1.06;letter-spacing:-.01em">Cinq plats signature, à partager ou à garder pour soi.</h2>
       <p style="margin:0;font-size:20px;line-height:1.65">Chaque plat est servi avec du riz ou des nouilles, des légumes, une sauce généreuse et deux accras végé.</p>
@@ -164,14 +187,14 @@ section{scroll-margin-top:84px}
   </section>
 
   <!-- AVIS -->
-  <section style="background:#3C683C;color:#F4EAD2;padding:clamp(56px,8vw,104px) clamp(20px,5vw,80px);display:flex;flex-direction:column;gap:36px">
+  <section class="avis" style="background:#3C683C;color:#F4EAD2;padding:clamp(56px,8vw,104px) clamp(20px,5vw,80px);display:flex;flex-direction:column;gap:36px">
     <h2 class="rv" style="margin:0;max-width:760px;font-family:Fraunces,serif;font-weight:400;font-size:clamp(32px,4vw,56px);line-height:1.1">« Des plats réconfortants » : c’est ce que l’on dit le plus souvent de notre cuisine.</h2>
     
   </section>
 
   <!-- GALERIE -->
-  <section style="padding:clamp(64px,10vw,132px) clamp(20px,5vw,80px)">
-    <div style="display:flex;flex-direction:column;gap:20px;margin-bottom:44px;max-width:760px">
+  <section class="gal" style="padding:clamp(64px,10vw,132px) clamp(20px,5vw,80px)">
+    <div class="ghd" style="display:flex;flex-direction:column;gap:20px;margin-bottom:44px;max-width:760px">
       <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#9E3732">L’ambiance</div>
       <h2 class="rv" style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(36px,4.6vw,66px);line-height:1.06;letter-spacing:-.01em">Un bistrot chaleureux, entre soleil et gourmandise.</h2>
     </div>
@@ -185,7 +208,7 @@ section{scroll-margin-top:84px}
 
   <!-- RÉSERVER / COMMANDER -->
   <section id="reserver" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
-    <div style="background:#E8D9B8;padding:clamp(48px,6vw,96px) clamp(20px,5vw,80px);display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+    <div class="rpan" style="background:#E8D9B8;padding:clamp(48px,6vw,96px) clamp(20px,5vw,80px);display:flex;flex-direction:column;gap:20px;align-items:flex-start">
       <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#9E3732">Sur place</div>
       <h2 class="rv" style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.08">Réservez votre table.</h2>
       <p style="margin:0;font-size:20px;line-height:1.6;max-width:480px">Notre salle est petite, avec 15 places : réservez, et gardez votre chaise. Vous recevez une confirmation dès la réservation.</p>
