@@ -390,14 +390,14 @@ const EXTRAS = [
 const CAT_ORDER = ['Plats', 'Menus', 'Boissons', 'Desserts', 'Petite faim', 'Accompagnements'];
 const CAT_LABEL = { 'Accompagnements': 'Petite faim' };
 const CAT_THEME = {
-  'Menus':           { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18', note: 'Disponible avec nos bowls Poulet et Végé.' },
+  'Menus':           { bg: '#D9827A', fg: '#1B1E18', title: '#7E2A26', btn: '#1B1E18', btnfg: '#F6C9C3', note: 'Disponible avec nos bowls Poulet et Végé.' },
   'Petite faim':     { bg: '#262A22', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
   'Accompagnements': { bg: '#262A22', fg: '#EDE0C4', title: '#EBB021', btn: '#EBB021', btnfg: '#1B1E18' },
   'Boissons':        { bg: '#3C683C', fg: '#F4EAD2', title: '#E1CDA7', btn: '#EBB021', btnfg: '#1B1E18' },
   'Desserts':        { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' }
 };
 const TAB_STYLE = {
-  'Plats': ['#EBB021', '#1B1E18'], 'Menus': ['#9E3732', '#F4EAD2'], 'Petite faim': ['#262A22', '#EBB021'],
+  'Plats': ['#EBB021', '#1B1E18'], 'Menus': ['#D9827A', '#1B1E18'], 'Petite faim': ['#262A22', '#EBB021'],
   'Accompagnements': ['#262A22', '#EBB021'], 'Boissons': ['#3C683C', '#F4EAD2'], 'Desserts': ['#E1CDA7', '#7E2A26']
 };
 const CARD_THEMES = [
@@ -405,7 +405,7 @@ const CARD_THEMES = [
   { bg: '#9E3732', fg: '#EDE0C4', title: '#EDE0C4', btn: '#E1CDA7', btnfg: '#1B1E18' },
   { bg: '#E1CDA7', fg: '#1B1E18', title: '#3C683C', btn: '#1B1E18', btnfg: '#E1CDA7' },
   { bg: '#3C683C', fg: '#F4EAD2', title: '#E1CDA7', btn: '#EBB021', btnfg: '#1B1E18' },
-  { bg: '#E1CDA7', fg: '#1B1E18', title: '#9E3732', btn: '#1B1E18', btnfg: '#E1CDA7' }
+  { bg: '#EBB021', fg: '#1B1E18', title: '#2F5230', btn: '#1B1E18', btnfg: '#EBB021' }
 ];
 
 /* ===== État ===== */
@@ -761,6 +761,29 @@ function paintPickup() {
   document.getElementById('cut-avec').classList.toggle('on', cutlery === 'avec');
   document.getElementById('cut-sans').classList.toggle('on', cutlery === 'sans');
 }
+
+/* ===== Message clair quand un créneau n'est plus disponible ===== */
+function slotMsg(el, oldSlot, fresh) {
+  const parts = String(oldSlot).split(' · '), dayTag = parts[0], t = parts[1] || '';
+  const oldDay = fresh.find(d => d.tag === dayTag);
+  const old = oldDay && oldDay.slots.find(s => s.value === oldSlot);
+  const reason = old && old.disabled
+    ? "Ce créneau vient d'être complet."
+    : "Ce créneau n'est plus disponible : on peut commander jusqu'à 5 minutes avant l'heure de retrait.";
+  let next = null, nd = null;
+  if (oldDay) { next = oldDay.slots.find(s => !s.disabled && s.timeStr > t); nd = oldDay; }
+  if (!next) for (const d of fresh) { const f = d.slots.find(s => !s.disabled); if (f) { next = f; nd = d; break; } }
+  if (!next) { el.textContent = reason + " Aucun autre créneau n'est disponible pour le moment."; return; }
+  const when = (nd.tag === "Aujourd'hui" ? "aujourd'hui" : nd.tag.toLowerCase()) + ' à ' + next.timeStr.replace(':', 'h');
+  el.innerHTML = esc(reason) + ' Prochain créneau disponible : <b>' + esc(when) + '</b>. <button type="button" class="pillb on" style="margin-top:8px" onclick="pickSlot(\'' + jq(next.value) + '\')">Choisir ' + esc(next.timeStr.replace(':', 'h')) + '</button>';
+}
+function pickSlot(v) {
+  const i = availableDays.findIndex(d => d.slots.some(s => s.value === v));
+  if (i >= 0) selectedDayIdx = i;
+  selSlot = v;
+  const e = document.getElementById('s2err'); if (e) e.textContent = '';
+  paintPickup();
+}
 function setCut(v) { cutlery = v; paintPickup(); }
 function paintPay() {
   let h = '';
@@ -789,7 +812,7 @@ function goNext() {
     if (!name) { err.textContent = 'Indiquez votre prénom.'; go('c-name'); }
     else if (!/^(\+33|0033|0)[1-9]\d{8}$/.test(ph)) { err.textContent = 'Indiquez un numéro de mobile valide (ex. 06 12 34 56 78).'; go('c-phone'); }
     else if (!selSlot) { err.textContent = 'Choisissez un jour et un créneau de retrait.'; go('slot-title'); }
-    else if (!fresh.some(d => d.slots.some(s => s.value === selSlot && !s.disabled))) { selSlot = ''; availableDays = fresh; paintPickup(); err.textContent = "Ce créneau n'est plus disponible, merci d'en choisir un autre."; go('slot-title'); }
+    else if (!fresh.some(d => d.slots.some(s => s.value === selSlot && !s.disabled))) { const lost = selSlot; selSlot = ''; availableDays = fresh; paintPickup(); slotMsg(err, lost, fresh); go('slot-title'); }
     else { err.textContent = ''; step = 3; showStep(); }
     return;
   }
@@ -806,7 +829,7 @@ async function placeOrder() {
   if (settings.is_paused) { err.textContent = 'Commandes momentanément en pause.'; return; }
   try { localStorage.setItem('kalbas_customer_name', name); localStorage.setItem('kalbas_customer_phone', phone); } catch (e) {}
   const fresh = buildAvailableDays();
-  if (!fresh.some(d => d.slots.some(s => s.value === slot && !s.disabled))) { selSlot = ''; availableDays = fresh; step = 2; showStep(); document.getElementById('s2err').textContent = "Ce créneau n'est plus disponible, merci d'en choisir un autre."; return; }
+  if (!fresh.some(d => d.slots.some(s => s.value === slot && !s.disabled))) { const lost = slot; selSlot = ''; availableDays = fresh; step = 2; showStep(); slotMsg(document.getElementById('s2err'), lost, fresh); return; }
 
   const btn = document.getElementById('bag-next'); btn.disabled = true; btn.textContent = 'Traitement…';
   const { sub, disc, tot } = calcAmounts();
