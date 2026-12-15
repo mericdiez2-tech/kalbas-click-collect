@@ -107,10 +107,15 @@ dialog::backdrop{background:#132A2299}
   </header>
   <nav class="tabs">
     <button data-t="orders" class="on">Commandes <i id="cnt"></i></button>
+    <button data-t="resa">Réservations <i id="rcnt"></i></button>
     <button data-t="hist">Historique</button>
     <button data-t="menu">Carte et réglages</button>
   </nav>
   <section id="orders"></section>
+  <section id="resa" class="hide">
+    <div class="filters"><input type="date" id="rd" aria-label="Jour des réservations"><div id="rsum" style="align-self:center"></div></div>
+    <div id="rlist"></div>
+  </section>
   <section id="hist" class="hide">
     <div class="filters"><input type="date" id="hd" aria-label="Jour"><input id="hq" placeholder="Rechercher un nom, un téléphone, un numéro" aria-label="Recherche"></div>
     <div class="zbox" id="hsum"></div>
@@ -183,6 +188,7 @@ function start(){
   $('login').classList.add('hide');$('app').classList.remove('hide');
   $('hd').value=new Date().toLocaleDateString('sv-SE');
   $('hd').onchange=loadHist;$('hq').oninput=renderHist;
+  $('rd').value=new Date().toLocaleDateString('sv-SE');$('rd').onchange=loadResa;
   keepAwake();
   refresh();
   sb.channel('staff').on('postgres_changes',{event:'*',schema:'public'},refresh).subscribe();
@@ -194,8 +200,9 @@ function start(){
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   st.tab=b.dataset.t;
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  ['orders','hist','menu'].forEach(t=>$(t).classList.toggle('hide',t!==st.tab));
+  ['orders','resa','hist','menu'].forEach(t=>$(t).classList.toggle('hide',t!==st.tab));
   if(st.tab==='hist')loadHist();
+  if(st.tab==='resa')loadResa();
   render(true);
 });
 
@@ -209,6 +216,7 @@ async function refresh(){
   if(o.error){if(/jwt|auth/i.test(o.error.message))return out();return console.error(o.error)}
   st.orders=o.data||[];st.products=p.data||[];st.settings=s.data||{};
   notify();render();
+  resaCount();if(st.tab==='resa')loadResa();
 }
 function render(force){
   const s=st.settings;
@@ -285,6 +293,37 @@ function adv(id,to){
   upd(id,patch);
 }
 function cancel(id){if(confirm('Annuler définitivement cette commande ?'))upd(id,{status:'cancelled'})}
+
+/* Réservations (table) */
+const RLAB={confirmed:'Confirmée',cancelled:'Annulée'};
+const today=()=>new Date().toLocaleDateString('sv-SE');
+async function resaCount(){
+  const {data}=await sb.from('reservations').select('id').eq('service_date',today()).eq('status','confirmed');
+  $('rcnt').textContent=data&&data.length?data.length:'';
+}
+async function loadResa(){
+  const day=$('rd').value||today();
+  const {data,error}=await sb.from('reservations').select('*').eq('service_date',day).order('service_time');
+  if(error){$('rsum').textContent='';$('rlist').innerHTML='<p class="muted">Lecture impossible : '+esc(error.message)+'</p>';return}
+  st.resa=data||[];renderResa();
+}
+function renderResa(){
+  const l=st.resa||[],ok=l.filter(r=>r.status!=='cancelled');
+  const cov=a=>a.reduce((s,r)=>s+Number(r.party_size||0),0);
+  const midi=cov(ok.filter(r=>String(r.service_time)<'16:00')),soir=cov(ok)-midi;
+  $('rsum').innerHTML=`<b>${ok.length} réservation(s) · ${cov(ok)} couvert(s)</b> <span class="muted">· midi ${midi} · soir ${soir} · 10 personnes max en même temps (1h15 par table)</span>`;
+  $('rlist').innerHTML=l.map(r=>{const off=r.status==='cancelled';
+    return `<div class="hrow" style="${off?'opacity:.55':''}"><div><b style="font-size:20px">${esc(String(r.service_time).slice(0,5).replace(':','h'))}</b> · <b>${esc(r.name)}</b> · ${esc(r.party_size)} pers.
+    <div class="muted"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a> · ${esc(r.email)}</div>${r.note?`<div><b>Note :</b> ${esc(r.note)}</div>`:''}
+    <div class="muted">${r.confirmation_sent_at?'Confirmation envoyée au client':'Confirmation pas encore envoyée'}</div></div>
+    <div class="r"><span class="b ${off?'wait':'ok'}">${RLAB[r.status]||esc(r.status)}</span>${off?`<button class="btn sec" onclick="resaSet('${esc(r.id)}','confirmed')">Rétablir</button>`:`<button class="btn sec" onclick="resaSet('${esc(r.id)}','cancelled')">Annuler</button>`}</div></div>`}).join('')||'<p class="muted">Aucune réservation ce jour-là.</p>';
+}
+async function resaSet(id,s){
+  if(s==='cancelled'&&!confirm('Annuler cette réservation ? La place redevient disponible sur le site.'))return;
+  const {error}=await sb.from('reservations').update({status:s}).eq('id',id);
+  if(error)return alert('Modification impossible : '+error.message);
+  loadResa();resaCount();
+}
 
 /* Historique */
 async function loadHist(){
