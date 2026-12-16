@@ -88,6 +88,10 @@ section.cat{scroll-margin-top:calc(var(--bar-h) + 54px)}
 .it b{font-size:20px;display:block}
 .it small{display:block;font-size:16px;opacity:.85;line-height:1.25}
 .it .pr{font-weight:700;font-size:18px}
+.it .th{width:64px;height:64px;border-radius:14px;flex:none;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.it:hover .th{transform:rotate(-4deg) scale(1.06)}
+.it .txt{flex:1;min-width:0}
+@media(min-width:760px){.it .th{width:76px;height:76px}}
 .round{flex:none;width:46px;height:46px;border-radius:50%;font-size:26px;font-weight:700;line-height:1;display:grid;place-items:center}
 .step{display:inline-flex;align-items:center;gap:4px;flex:none}
 .step button{width:40px;height:40px;border-radius:50%;border:2px solid currentColor;font-size:22px;line-height:1}
@@ -391,8 +395,16 @@ const LEAD_MIN = 5;        // on peut commander jusqu'à 5 min avant le retrait
 const CLOSED_DAYS = [0, 1]; // dimanche, lundi
 
 /* ===== Carte de secours (si Supabase ne répond pas) ===== */
+/* Visuels : sandwich Peyi détouré + vignettes des petits produits */
+const IMG_FIX = { 'plat-sandwich-peyi': 'kalbas_sandwich_peyi.webp', 'menu-sandwich-peyi': 'kalbas_sandwich_peyi.webp' };
+const THUMBS = [[/accras/i, 'thumb_accras.webp'], [/frites/i, 'thumb_frites.webp'], [/tiramisu/i, 'thumb_tiramisu.webp'], [/flan/i, 'thumb_flan.webp']];
+function thumbFor(p) {
+  if (!['Petite faim', 'Accompagnements', 'Desserts'].includes(p.category)) return '';
+  const t = THUMBS.find(([re]) => re.test(p.name || ''));
+  return t ? t[1] : '';
+}
 function normalizeProduct(p) {
-  return { ...p, name: String(p.name || '').replace(/Kalbas['’]/g, 'Kalbas'), price: Number(p.price), image_url: p.image_url || p.image,
+  return { ...p, name: String(p.name || '').replace(/Kalbas['’]/g, 'Kalbas'), price: Number(p.price), image_url: IMG_FIX[p.id] || (/sandwich\s+peyi/i.test(p.name || '') ? 'kalbas_sandwich_peyi.webp' : (p.image_url || p.image)),
     is_kalbas_bowl: p.category === 'Plats' || p.category === 'Menus' || !!p.is_kalbas_bowl,
     has_drink: !!p.has_drink, has_dessert: !!p.has_dessert };
 }
@@ -611,7 +623,8 @@ function renderMenu() {
       if (off) ctrl = '<span class="soldout">Épuisé</span>';
       else if (!cfg && q > 0) ctrl = `<div class="step"><button onclick="stepSimple('${jq(p.id)}',-1)" aria-label="Retirer">−</button><span>${q}</span><button onclick="stepSimple('${jq(p.id)}',1)" aria-label="Ajouter">+</button></div>`;
       else ctrl = `<button class="round" style="background:${th.btn};color:${th.btnfg}" aria-label="${cfg ? 'Choisir' : 'Ajouter'} ${esc(p.name)}" onclick="${cfg ? `openOpt('${jq(p.id)}')` : `stepSimple('${jq(p.id)}',1)`}">${totalInCart && cfg ? totalInCart : '+'}</button>`;
-      return `<div class="it ${off ? 'off' : ''}"><div><b>${esc(p.name)}</b><small>${p.description ? esc(p.description) + ' · ' : ''}${eur(p.price)}</small></div>${ctrl}</div>`;
+      const tb = thumbFor(p);
+      return `<div class="it ${off ? 'off' : ''}">${tb ? `<img class="th" src="${tb}" alt="${esc(p.name)}" loading="lazy" width="64" height="64" onerror="this.remove()">` : ''}<div class="txt"><b>${esc(p.name)}</b><small>${p.description ? esc(p.description) + ' · ' : ''}${eur(p.price)}</small></div>${ctrl}</div>`;
     }).join('') + `</div></div></section>`;
   });
   document.getElementById('menu-list').innerHTML = out;
