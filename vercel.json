@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.kalbas.fr" }], "destination": "https://kalbas.fr/:path*", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "kalbas.fr" }], "destination": "/vitrine.html" }
+  ]
+}
