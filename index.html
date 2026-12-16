@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--jaune:#EBB021;--rouge:#9E3732;--sable:#E1CDA7;--noir:#1B1E18;--vert:#3C683C;--rose:#D9827A;--creme:#EDE0C4;--creme2:#F4EAD2;--noir2:#262A22;--ok:#5DBB63;--danger:#E0645C}
@@ -182,6 +183,40 @@ label.f input,.promo input{display:block;width:100%;min-height:52px;margin-top:6
 .legal-block div{font-size:18px;line-height:1.35;margin-bottom:4px}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--creme);color:var(--noir);font-weight:700;padding:12px 20px;border-radius:99px;z-index:90;display:none;max-width:90vw;text-align:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Animations street food (légères : CSS + un seul écouteur de scroll) ===== */
+@keyframes kup{from{opacity:0;transform:translateY(60px) skewY(4deg)}to{opacity:1;transform:none}}
+@keyframes kbump{0%{transform:scale(1)}30%{transform:scale(1.12) rotate(-3deg)}60%{transform:scale(.97) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes kwig{0%,100%{rotate:0deg}25%{rotate:-4deg}75%{rotate:4deg}}
+.hero{--hy:0px;--ho:1}
+.hero .slide{translate:0 var(--hy)}
+.hero-bottom{opacity:var(--ho);translate:0 calc(var(--hy) * -0.35)}
+.js .hero h1{animation:kup .9s cubic-bezier(.2,.8,.2,1) both}
+.js .hero p{animation:kup .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.js .hero .go{animation:kup .9s .3s cubic-bezier(.2,.8,.2,1) both}
+.js .hero .dots{animation:kup .9s .4s both}
+.tab{position:relative;transition:filter .2s,letter-spacing .3s}
+.tab::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:4px;border-radius:4px;background:currentColor;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tab.on::after{transform:scaleX(1)}
+.tab.on{letter-spacing:.07em}
+/* Plats : titre qui glisse, bol qui « tombe » dans la carte puis tourne au scroll */
+.js .card h2,.js .card p,.js .card .row{transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1)}
+.js .card img{transition:opacity .7s,scale .9s cubic-bezier(.3,1.6,.5,1),transform .5s}
+.js .card:not(.in) h2{opacity:0;translate:-70px 0}
+.js .card:nth-child(2n):not(.in) h2{translate:70px 0}
+.js .card:not(.in) img{opacity:0;scale:.55}
+.js .card:not(.in) p,.js .card:not(.in) .row{opacity:0;translate:0 30px}
+.js .card .row{transition-delay:.15s}
+/* Listes : grand titre qui entre de côté, lignes en cascade */
+.js .cat.list h2{transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1)}
+.js .cat.list:not(.in) h2{opacity:0;translate:-90px 0}
+.js .cat.list .it{transition:opacity .6s,translate .6s cubic-bezier(.2,.8,.2,1)}
+.js .cat.list:not(.in) .it{opacity:0;translate:0 26px}
+.js .cat.list .it:nth-child(2){transition-delay:.06s}.js .cat.list .it:nth-child(3){transition-delay:.12s}.js .cat.list .it:nth-child(4){transition-delay:.18s}.js .cat.list .it:nth-child(5){transition-delay:.24s}.js .cat.list .it:nth-child(n+6){transition-delay:.3s}
+.cat.nt *,.card.nt *{transition:none!important}
+.card .btn:hover,.round:hover{animation:kwig .45s ease-in-out}
+.dock button.bump{animation:kbump .5s ease-in-out}
+@media (prefers-reduced-motion:reduce){.hero .slide,.hero-bottom{translate:none!important}.js .cat:not(.in) *,.js .card:not(.in) *{opacity:1!important;translate:none!important;scale:none!important}}
 </style>
 </head>
 <body>
@@ -932,6 +967,69 @@ function startAmbiance() {
   const on = () => bar.classList.toggle('scrolled', window.scrollY > 40);
   window.addEventListener('scroll', on, { passive: true }); on();
 })();
+
+/* ===== Animations au scroll ===== */
+(function () {
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = new Set();
+  const list = document.getElementById('menu-list');
+  function units() {
+    const u = [];
+    list.querySelectorAll('section.cat').forEach(sec => {
+      if (sec.classList.contains('list')) u.push([sec.id, sec]);
+      else sec.querySelectorAll('.card').forEach((c, i) => u.push([sec.id + '#' + i, c]));
+    });
+    return u;
+  }
+  function check(instant) {
+    const vh = innerHeight;
+    units().forEach(([key, el]) => {
+      if (seen.has(key)) { if (!el.classList.contains('in')) el.classList.add('in', 'nt'); return; }
+      if (reduce || el.getBoundingClientRect().top < vh * 0.85) {
+        seen.add(key); if (instant) el.classList.add('nt'); el.classList.add('in');
+      }
+    });
+  }
+  // la carte est redessinée à chaque ajout au panier : on remet tout de suite les sections déjà vues
+  new MutationObserver(() => check(false)).observe(list, { childList: true });
+  let tick = false;
+  const hero = document.querySelector('.hero');
+  const barH = () => (document.querySelector('.bar')?.offsetHeight || 62) + (document.getElementById('tabs')?.offsetHeight || 54);
+  function frame() {
+    tick = false;
+    const y = scrollY, vh = innerHeight;
+    if (!reduce) {
+      if (y < vh * 1.2) { hero.style.setProperty('--hy', (y * 0.45).toFixed(1) + 'px'); hero.style.setProperty('--ho', Math.max(0, 1 - y / 320).toFixed(3)); }
+      list.querySelectorAll('.card img').forEach(img => {
+        const r = img.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+        img.style.rotate = (((r.top + r.height / 2) - vh / 2) / vh * -16).toFixed(2) + 'deg';
+      });
+    }
+    check(false);
+    // onglet actif
+    const lim = barH() + 12; let cur = null;
+    list.querySelectorAll('section.cat').forEach(sec => { if (sec.getBoundingClientRect().top <= lim) cur = sec.id; });
+    document.querySelectorAll('#tabs .tab').forEach(t => {
+      const on = !!cur && (t.getAttribute('onclick') || '').includes("'" + cur + "'");
+      if (on && !t.classList.contains('on')) { const tb = t.parentElement; tb.scrollTo({ left: t.offsetLeft - (tb.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+      t.classList.toggle('on', on);
+    });
+  }
+  const go = () => { if (!tick) { tick = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
+  new MutationObserver(go).observe(document.getElementById('tabs'), { childList: true });
+  check(true); frame();
+  // petit rebond du panier quand on ajoute un article
+  let lastQty = 0;
+  const _refresh = refreshDock;
+  refreshDock = function () {
+    _refresh();
+    const q = cart.reduce((s, i) => s + i.qty, 0), b = document.querySelector('#dock button');
+    if (q > lastQty && b && !reduce) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+    lastQty = q;
+  };
+})();
+
 startAmbiance();
 loadAllData();
 subscribeRealtime();

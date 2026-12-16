@@ -216,8 +216,7 @@ label.f input,.promo input{display:block;width:100%;min-height:52px;margin-top:6
 .cat.nt *,.card.nt *{transition:none!important}
 .card .btn:hover,.round:hover{animation:kwig .45s ease-in-out}
 .dock button.bump{animation:kbump .5s ease-in-out}
-footer h2{translate:0 var(--fy,0px)}
-@media (prefers-reduced-motion:reduce){.hero .slide,.hero-bottom,footer h2{translate:none!important}.js .cat:not(.in) *,.js .card:not(.in) *{opacity:1!important;translate:none!important;scale:none!important}}
+@media (prefers-reduced-motion:reduce){.hero .slide,.hero-bottom{translate:none!important}.js .cat:not(.in) *,.js .card:not(.in) *{opacity:1!important;translate:none!important;scale:none!important}}
 </style>
 </head>
 <body>
@@ -994,7 +993,7 @@ function startAmbiance() {
   // la carte est redessinée à chaque ajout au panier : on remet tout de suite les sections déjà vues
   new MutationObserver(() => check(false)).observe(list, { childList: true });
   let tick = false;
-  const hero = document.querySelector('.hero'), foot = document.querySelector('footer');
+  const hero = document.querySelector('.hero');
   const barH = () => (document.querySelector('.bar')?.offsetHeight || 62) + (document.getElementById('tabs')?.offsetHeight || 54);
   function frame() {
     tick = false;
@@ -1005,7 +1004,6 @@ function startAmbiance() {
         const r = img.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
         img.style.rotate = (((r.top + r.height / 2) - vh / 2) / vh * -16).toFixed(2) + 'deg';
       });
-      const fr = foot.getBoundingClientRect(); if (fr.top < vh) foot.style.setProperty('--fy', ((fr.top - vh) * 0.18).toFixed(1) + 'px');
     }
     check(false);
     // onglet actif
