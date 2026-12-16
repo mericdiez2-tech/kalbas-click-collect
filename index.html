@@ -577,7 +577,7 @@ function renderTabs() {
   }).join('');
 }
 function isConfigurable(p) {
-  return p.has_drink || p.has_dessert || p.category === 'Plats' || p.category === 'Menus' || p.category === 'Petite faim' || p.category === 'Accompagnements' || !!p.is_kalbas_bowl;
+  return p.has_drink || p.has_dessert || p.category === 'Plats' || p.category === 'Menus' || p.category === 'Petite faim' || p.category === 'Accompagnements' || p.category === 'Desserts' || !!p.is_kalbas_bowl;
 }
 function simpleQty(id) {
   return cart.filter(c => String(c.productId) === String(id) && !c.drink && !c.dessert && (!c.extras || !c.extras.length)).reduce((s, c) => s + c.qty, 0);
@@ -785,7 +785,7 @@ function renderBag() {
       <div class="step"><button onclick="stepCart(${idx},-1)" aria-label="Moins">−</button><span>${i.qty}</span><button onclick="stepCart(${idx},1)" aria-label="Plus">+</button></div></div>`;
   }).join('') : '<p>Votre panier est vide.</p>';
   const inCart = new Set(cart.map(c => String(c.productId)));
-  const sugg = products.filter(p => p.available && ['Petite faim', 'Accompagnements', 'Boissons', 'Desserts'].includes(p.category) && !inCart.has(String(p.id)) && !isConfigurable(p)).slice(0, 4);
+  const sugg = products.filter(p => p.available && ['Petite faim', 'Accompagnements', 'Boissons', 'Desserts'].includes(p.category) && !inCart.has(String(p.id)) && (!isConfigurable(p) || p.category === 'Desserts')).slice(0, 4);
   const up = document.getElementById('upsell');
   up.style.display = cart.length && sugg.length ? 'block' : 'none';
   document.getElementById('upsell-chips').innerHTML = sugg.map(p => `<button class="chip" onclick="addUpsell('${jq(p.id)}')">+ ${esc(p.name)} · ${eur(p.price)}</button>`).join('');
