@@ -125,6 +125,8 @@ footer a{color:var(--creme2)}
 .sheet.light h3{color:var(--rouge)}
 .sheet .hd{display:flex;align-items:center;gap:6px;margin-right:30px}
 .sheet .hd img{width:140px;height:140px;object-fit:contain;flex:none;margin-left:-10px}
+.sheet .hd img.th{width:104px;height:104px;object-fit:cover;border-radius:18px;margin:0 6px 0 0;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.opt .oth{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
 .sheet .desc{font-size:18px;line-height:1.3;margin:8px 0 0}
 .grp{margin-top:20px}
 .grp h4{margin:0 0 4px;font-size:20px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -653,7 +655,8 @@ function openOpt(id) {
   document.getElementById('o-title').innerHTML = splitTitle(p.name);
   document.getElementById('o-sub').textContent = p.description || '';
   const im = document.getElementById('o-img');
-  if (p.image_url) { im.src = p.image_url; im.alt = p.name; im.style.display = 'block'; im.onerror = () => im.style.display = 'none'; } else im.style.display = 'none';
+  const pic = thumbFor(p) || p.image_url; im.classList.toggle('th', !!thumbFor(p));
+  if (pic) { im.src = pic; im.alt = p.name; im.style.display = 'block'; im.onerror = () => im.style.display = 'none'; } else im.style.display = 'none';
   paintOpt();
   document.getElementById('opt-modal').classList.add('open');
 }
@@ -673,7 +676,7 @@ function paintOpt() {
     ? `<div class="opt lock"><i></i><span>${esc(d.name)}</span><em>Épuisé</em></div>`
     : `<button class="opt ${pickDrink === d.name ? 'on' : ''}" onclick="pickDrink='${jq(d.name)}';paintOpt()"><i></i><span>${esc(d.name)}</span></button>`).join('');
   if (needDes) document.getElementById('o-desserts').innerHTML = (desserts().length ? desserts() : [{ name: 'Dessert du jour' }]).map(d =>
-    `<button class="opt ${pickDessert === d.name ? 'on' : ''}" onclick="pickDessert='${jq(d.name)}';paintOpt()"><i></i><span>${esc(d.name)}</span></button>`).join('');
+    `<button class="opt ${pickDessert === d.name ? 'on' : ''}" onclick="pickDessert='${jq(d.name)}';paintOpt()"><i></i>${thumbFor({ ...d, category: 'Desserts' }) ? `<img class="oth" src="${thumbFor({ ...d, category: 'Desserts' })}" alt="" width="40" height="40">` : ''}<span>${esc(d.name)}</span></button>`).join('');
   const isPlat = cur.category === 'Plats' || cur.category === 'Menus' || !!cur.is_kalbas_bowl;
   const hasExtras = isPlat || cur.category === 'Petite faim' || cur.category === 'Accompagnements';
   const isSandwich = /sandwich/i.test(cur.name) || /sandwich/i.test(String(cur.id));
