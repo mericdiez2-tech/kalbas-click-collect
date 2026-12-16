@@ -143,6 +143,9 @@ footer a{color:var(--creme2)}
 .btn.main{background:var(--jaune);color:var(--noir)}
 .light .btn.main{background:var(--rouge);color:var(--creme2)}
 .btn.line{flex:0 0 auto;border:2px solid currentColor}
+.bagact{flex-direction:column-reverse;gap:6px}
+.bagact .btn{width:100%}
+.bagact #bag-back{border:0;min-height:40px;font-size:16px;text-decoration:underline;text-underline-offset:4px;opacity:.9}
 /* checkout */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 18px}
 .steps div{padding-top:10px;border-top:6px solid rgba(27,30,24,.2);font-weight:700;font-size:16px;line-height:1.1}
@@ -348,7 +351,7 @@ html{overflow-x:clip}section.cat,.cards,.card{overflow-x:clip}
         <div class="tot" id="t-disc-line" style="display:none"><span>Remise <span id="t-code"></span></span><span id="t-disc"></span></div>
         <div class="tot big"><span>Total</span><span id="t-tot"></span></div>
       </div>
-      <div class="act" style="margin-top:12px">
+      <div class="act bagact" style="margin-top:12px">
         <button class="btn line" id="bag-back" onclick="goBack()">Retour</button>
         <button class="btn main" id="bag-next" onclick="goNext()">Continuer</button>
       </div>
@@ -760,9 +763,9 @@ function showStep() {
   [...document.getElementById('steps').children].forEach((d, i) => d.className = i + 1 === step ? 'on' : i + 1 < step ? 'done' : '');
   [1, 2, 3].forEach(n => document.getElementById('p' + n).style.display = n === step ? 'block' : 'none');
   document.getElementById('bag-title').innerHTML = step === 1 ? 'Votre<br>panier' : 'Commande';
-  document.getElementById('bag-back').textContent = step === 1 ? 'Fermer' : 'Retour';
+  document.getElementById('bag-back').innerHTML = step === 1 ? '<span aria-hidden="true">←</span> Continuer mes achats' : '<span aria-hidden="true">←</span> Retour';
   if (step === 1) renderBag(); else { updateTotals(); if (step === 2) paintPickup(); else paintPay(); }
-  document.getElementById('bag-next').textContent = step === 1 ? 'Continuer' : step === 2 ? 'Continuer' : payLabel();
+  document.getElementById('bag-next').innerHTML = step === 1 ? 'Valider mon panier <span aria-hidden="true">→</span>' : step === 2 ? 'Passer au règlement <span aria-hidden="true">→</span>' : esc(payLabel());
   document.querySelector('#bag-modal .body').scrollTop = 0;
 }
 function goBack() { if (step === 1) closeBag(); else { step--; showStep(); } }
