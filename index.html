@@ -411,9 +411,10 @@ const CLOSED_DAYS = [0, 1]; // dimanche, lundi
 /* ===== Carte de secours (si Supabase ne répond pas) ===== */
 /* Visuels : sandwich Peyi détouré + vignettes des petits produits */
 const IMG_FIX = { 'plat-sandwich-peyi': 'kalbas_sandwich_peyi.webp', 'menu-sandwich-peyi': 'kalbas_sandwich_peyi.webp' };
-const THUMBS = [[/accras/i, 'thumb_accras.webp'], [/frites/i, 'thumb_frites.webp'], [/tiramisu/i, 'thumb_tiramisu.webp'], [/flan/i, 'thumb_flan.webp']];
+const THUMBS = [[/accras/i, 'thumb_accras.webp'], [/frites/i, 'thumb_frites.webp'], [/banane|alloco/i, 'thumb_bananes.webp'], [/tiramisu/i, 'thumb_tiramisu.webp'], [/flan/i, 'thumb_flan.webp'],
+  [/bissap/i, 'thumb_bissap.webp'], [/coca/i, 'thumb_coca.webp'], [/evian/i, 'thumb_evian.webp'], [/pellegrino/i, 'thumb_pellegrino.webp']];
 function thumbFor(p) {
-  if (!['Petite faim', 'Accompagnements', 'Desserts'].includes(p.category)) return '';
+  if (!['Petite faim', 'Accompagnements', 'Desserts', 'Boissons'].includes(p.category)) return '';
   const t = THUMBS.find(([re]) => re.test(p.name || ''));
   return t ? t[1] : '';
 }
@@ -686,7 +687,7 @@ function paintOpt() {
   document.getElementById('o-dessert-sec').style.display = needDes ? 'block' : 'none';
   if (needDrink) document.getElementById('o-drinks').innerHTML = drinksAvail().map(d => d.available === false
     ? `<div class="opt lock"><i></i><span>${esc(d.name)}</span><em>Épuisé</em></div>`
-    : `<button class="opt ${pickDrink === d.name ? 'on' : ''}" onclick="pickDrink='${jq(d.name)}';paintOpt()"><i></i><span>${esc(d.name)}</span></button>`).join('');
+    : `<button class="opt ${pickDrink === d.name ? 'on' : ''}" onclick="pickDrink='${jq(d.name)}';paintOpt()"><i></i>${thumbFor({ ...d, category: 'Boissons' }) ? `<img class="oth" src="${thumbFor({ ...d, category: 'Boissons' })}" alt="" width="40" height="40">` : ''}<span>${esc(d.name)}</span></button>`).join('');
   if (needDes) document.getElementById('o-desserts').innerHTML = (desserts().length ? desserts() : [{ name: 'Dessert du jour' }]).map(d =>
     `<button class="opt ${pickDessert === d.name ? 'on' : ''}" onclick="pickDessert='${jq(d.name)}';paintOpt()"><i></i>${thumbFor({ ...d, category: 'Desserts' }) ? `<img class="oth" src="${thumbFor({ ...d, category: 'Desserts' })}" alt="" width="40" height="40">` : ''}<span>${esc(d.name)}</span></button>`).join('');
   const isPlat = cur.category === 'Plats' || cur.category === 'Menus' || !!cur.is_kalbas_bowl;
