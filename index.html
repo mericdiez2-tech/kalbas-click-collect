@@ -425,14 +425,14 @@ function normalizeProduct(p) {
 }
 const DEFAULT_PRODUCTS = [
   { id: 1, name: "Kalbas Poulet", category: 'Plats', description: 'Poulet mariné, riz basmati et haricots rouges, sauce spicy coco + 2 accras végé', price: 12.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_poulet.webp' },
-  { id: 2, name: "Kalbas Végé", category: 'Plats', description: '4 accras végé, bananes plantains allocos, riz basmati et légumes, sauce royal curry', price: 12.8, available: true, is_kalbas_bowl: true, image_url: 'kalbas_vege.webp' },
+  { id: 2, name: "Kalbas Vegan", category: 'Plats', description: '4 accras végé, bananes plantains allocos, riz basmati et légumes, sauce royal curry', price: 12.8, available: true, is_kalbas_bowl: true, image_url: 'kalbas_vege.webp' },
   { id: 3, name: "Kalbas Boulettes", category: 'Plats', description: "Boulettes de bœuf à l'estragon, oignons rouges, riz basmati, légumes, sauce natural soja + 2 accras végé", price: 16.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_boulettes.webp' },
   { id: 4, name: "Kalbas Brochettes", category: 'Plats', description: 'Brochettes de bœuf laqué, nouilles au curcuma et légumes sautés, sauce soja + 2 accras végé', price: 14.9, available: true, is_kalbas_bowl: true, image_url: 'kalbas_brochettes.webp' },
   { id: 5, name: "Kalbas Crevettes", category: 'Plats', description: 'Crevettes au curcuma et paprika, nouilles au curcuma et légumes, sauce spicy coco + 2 accras végé', price: 15.5, available: true, is_kalbas_bowl: true, image_url: 'kalbas_crevettes.webp' },
   { id: 6, name: "Menu Kalbas Poulet", category: 'Menus', description: 'Plat + boisson', price: 14.2, available: true, has_drink: true },
   { id: 7, name: "Menu Kalbas Poulet", category: 'Menus', description: 'Plat + boisson + dessert', price: 17.8, available: true, has_drink: true, has_dessert: true },
-  { id: 8, name: "Menu Kalbas Végé", category: 'Menus', description: 'Plat + boisson', price: 14.2, available: true, has_drink: true },
-  { id: 9, name: "Menu Kalbas Végé", category: 'Menus', description: 'Plat + boisson + dessert', price: 17.8, available: true, has_drink: true, has_dessert: true },
+  { id: 8, name: "Menu Kalbas Vegan", category: 'Menus', description: 'Plat + boisson', price: 14.2, available: true, has_drink: true },
+  { id: 9, name: "Menu Kalbas Vegan", category: 'Menus', description: 'Plat + boisson + dessert', price: 17.8, available: true, has_drink: true, has_dessert: true },
   { id: 10, name: 'Accras x5', category: 'Petite faim', description: '', price: 4, available: true },
   { id: 11, name: 'Frites', category: 'Petite faim', description: '', price: 5, available: true },
   { id: 12, name: 'Bissap maison', category: 'Boissons', description: '', price: 3, available: true },
@@ -677,7 +677,8 @@ function paintOpt() {
   const cur = curProd(), vars = variantsOf(baseProd);
   const fSec = document.getElementById('o-formula-sec');
   if (vars.length) {
-    const opts = [{ p: baseProd, label: 'Plat seul' }, ...vars.map(v => ({ p: v, label: v.has_dessert ? 'Menu avec boisson + dessert' : 'Menu avec boisson' }))];
+    const sw = /sandwich/i.test(baseProd.name);
+    const opts = [{ p: baseProd, label: sw ? 'Sandwich seul' : 'Plat seul' }, ...vars.map(v => ({ p: v, label: sw ? 'Menu : frites de patates douces + boisson au choix' : v.has_dessert ? 'Menu avec boisson + dessert' : 'Menu avec boisson' }))];
     fSec.style.display = 'block';
     document.getElementById('o-formula').innerHTML = opts.map(o =>
       `<button class="opt ${String(o.p.id) === String(formulaId) ? 'on' : ''}" onclick="formulaId='${jq(o.p.id)}';optQty=optQty;paintOpt()"><i></i><span>${esc(o.label)}</span><em>${eur(o.p.price)}</em></button>`).join('');
