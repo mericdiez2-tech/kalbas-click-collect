@@ -4,14 +4,14 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalbas — Cuisine des Caraïbes à Châtelet-Les Halles</title>
-<meta name="description" content="Kalbas, cuisine des Caraïbes à Châtelet-Les Halles : plats réconfortants, sur place ou à emporter. Passage des Lingères, Paris 1er.">
+<title>Kalbas — Une escale créole au centre de Paris · Châtelet-Les Halles</title>
+<meta name="description" content="Kalbas, une escale créole au centre de Paris : parfums, marinades et épices douces, sur place ou en Click &amp; Collect. Passage des Lingères, Châtelet-Les Halles.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="canonical" href="https://kalbas.fr/">
 <meta property="og:type" content="restaurant">
 <meta property="og:site_name" content="Kalbas">
-<meta property="og:title" content="Kalbas — Cuisine des Caraïbes à Châtelet-Les Halles">
-<meta property="og:description" content="La chaleur des Caraïbes à Paris : plats réconfortants, sur place ou à emporter. Passage des Lingères, Paris 1er.">
+<meta property="og:title" content="Kalbas — Une escale créole au centre de Paris">
+<meta property="og:description" content="Parfums, marinades et épices douces, à deux pas de Châtelet. Sur place ou en Click &amp; Collect.">
 <meta property="og:url" content="https://kalbas.fr/">
 <meta property="og:image" content="https://kalbas.fr/vitrine-ambiance1.jpg">
 <meta property="og:locale" content="fr_FR">
@@ -19,290 +19,218 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Kalbas","url":"https://kalbas.fr/","image":"https://kalbas.fr/vitrine-ambiance1.jpg","telephone":"+33619566074","servesCuisine":["Caribéenne","Créole"],"acceptsReservations":"https://kalbas.fr/#reserver","hasMenu":"https://commander.kalbas.fr/","address":{"@type":"PostalAddress","streetAddress":"2 Passage des Lingères","postalCode":"75001","addressLocality":"Paris","addressCountry":"FR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"22:00"}],"sameAs":["https://www.instagram.com/kalbas_leshalles/","https://www.tiktok.com/@kalbas_leshalles"]}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo+Black&amp;family=Archivo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}img{max-width:100%}html{scroll-behavior:smooth}
-body{margin:0;background:#F4EAD2}
-a{text-decoration:none;color:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;box-sizing:border-box}
-.btn:hover{filter:brightness(1.08)}
-.btn.street{background:#EBB021!important;color:#1B1E18!important;border:0!important;border-radius:999px;font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.04em;transition:transform .2s,filter .2s}
-.btn.street:hover{transform:translateY(-1px)}
-.topnav.scrolled .b-com.street{background:#EBB021!important;color:#1B1E18!important}
-
-
-.topnav{color:#F4EAD2;transition:background .3s ease,color .3s ease,box-shadow .3s ease}
-.topnav.scrolled{background:#F4EAD2;color:#1B1E18;box-shadow:0 1px 0 rgba(27,30,24,.18)}
-.topnav.scrolled .b-res{background:#1B1E18!important;color:#F4EAD2!important}
-.topnav.scrolled .b-com{border-color:#1B1E18!important;color:#1B1E18!important}
-section{scroll-margin-top:84px}
-
-/* ===== Ordinateur : moins de vide ===== */
-@media(min-width:1000px){
-  #histoire,#carte,#infos,section.gal{padding-top:84px!important;padding-bottom:84px!important}
-  #histoire,#infos{gap:56px!important}
-  .shd{max-width:none!important;display:grid!important;grid-template-columns:1.15fr 1fr;grid-template-areas:"lab lab" "tit txt";column-gap:64px;align-items:end;margin-bottom:44px!important}
-  .shd>:nth-child(1){grid-area:lab}.shd>:nth-child(2){grid-area:tit}.shd>:nth-child(3){grid-area:txt;padding-bottom:8px}
-  .ghd{max-width:none!important;flex-direction:row!important;align-items:baseline;justify-content:space-between;gap:40px!important;margin-bottom:32px!important}
-  .ghd h2{max-width:780px}
-  section.avis{padding-top:72px!important;padding-bottom:72px!important;align-items:center;text-align:center}
-  section.avis h2{max-width:1100px!important;font-size:clamp(40px,4.4vw,64px)!important}
-  #reserver .rpan,#reserver>div{padding-top:72px!important;padding-bottom:72px!important}
-  #carte>div:last-child{gap:40px 40px!important}
-}
-@media(min-width:1600px){
-  #histoire,#carte>div,#infos,section.gal>div{max-width:1440px;margin-left:auto;margin-right:auto}
-}
-@media(max-width:720px){#histoire p,#carte p,#reserver p,#infos div{font-size:17px!important;line-height:1.5!important}#histoire,#carte,#infos{gap:36px!important}#carte>div:first-child{margin-bottom:32px!important}}
-/* ===== Animations (vitrine vivante) ===== */
-@keyframes kfloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) * -1))}}
-@keyframes kmarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+body{margin:0;background:#EFE4CF}
+a{color:#1B1E18}a:hover{color:#8E1F2A}
+.photo{filter:contrast(1.08) saturate(1.15) sepia(.12)}
 @keyframes kspin{to{transform:rotate(360deg)}}
-@keyframes kwig{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) scale(1.04)}75%{transform:rotate(3deg) scale(1.04)}}
-.js .rv{opacity:0;transform:translateY(44px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-.js .rv.plx.done{transition:opacity .9s}
-.plat img{animation:kfloat 6s ease-in-out infinite;transition:transform .4s}
-.plat:nth-child(2n) img{--r:-1.5deg;animation-delay:-2s}
-.plat:nth-child(2n+1) img{--r:1.5deg}
-.plat .pbox{overflow:hidden;transition:background .3s}
-.plat:hover .pbox{background:#EBB021}
-.plat:hover img{animation-play-state:paused;transform:scale(1.08) rotate(-4deg)}
-.btn.street:hover{animation:kwig .5s ease-in-out}
-.marq{overflow:hidden;background:#3C683C;color:#F4EAD2;border-block:1px solid #1B1E18;padding:18px 0}
-.marq .tr{display:flex;width:max-content;animation:kmarq 32s linear infinite}
-.marq:hover .tr{animation-play-state:paused}
-.marq span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.marq i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#EBB021}
-.plx{will-change:transform}
 @keyframes kpop{0%,86%,100%{transform:scale(1)}90%{transform:scale(1.14) rotate(-6deg)}94%{transform:scale(.96) rotate(4deg)}}
-.sticker{position:fixed;right:28px;bottom:28px;z-index:60;width:156px;height:156px;animation:kpop 5s ease-in-out infinite;border-radius:50%;background:#EBB021;color:#1B1E18;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .3s,opacity .3s}
-.sticker svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:kspin 14s linear infinite}
-.sticker .bag{width:80px;height:80px;position:relative;translate:0 -5px}
-.sticker:hover{animation:none;transform:scale(1.12) rotate(-8deg)}
-.sticker.off{opacity:0;pointer-events:none;transform:scale(.6)}
-@media(max-width:720px){.sticker{width:108px;height:108px;right:14px;bottom:14px}.sticker .bag{width:50px;height:50px}.marq span{font-size:18px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.plx{transform:none!important}}
-
-@media(max-width:720px){.topnav .nl,.topnav .brand-t{display:none}.topnav{flex-wrap:nowrap!important}.topnav{padding-top:14px!important;padding-bottom:14px!important}.topnav .b-res,.topnav .b-com{padding:0 12px!important;font-size:15px!important;white-space:nowrap;min-height:40px!important}.topnav>div{flex-wrap:nowrap!important;gap:8px!important}}
+.sticker{animation:kpop 5s ease-in-out infinite}.sticker .ring{animation:kspin 14s linear infinite}
+@media (prefers-reduced-motion: reduce){.sticker,.sticker .ring{animation:none}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.sticker.off{opacity:0;pointer-events:none;transform:scale(.6)}
+html.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+.plx{will-change:transform}
+@media (prefers-reduced-motion: reduce){html.js .rv{opacity:1;transform:none;transition:none}}
+@media(max-width:720px){
+.topnav,.hbtns{display:none!important}.hcol{height:440px!important}
+header img{width:80px!important;height:80px!important}
+.cgrid{grid-template-columns:1fr!important}.cgrid>div{grid-column:auto!important}
+.rform{grid-template-columns:1fr!important}.rform>*{grid-column:auto!important}
+h1{font-size:48px!important}h2{font-size:38px!important}
+.big15{font-size:170px!important}
+.sticker{width:108px!important;height:108px!important;right:14px!important;bottom:14px!important}.sticker svg:last-child{width:50px!important;height:50px!important}
+}
+</style>
 </head>
 <body>
+<div style="background:#EFE4CF;color:#1B1E18;font-family:Archivo,sans-serif;overflow:hidden">
 
-<div style="font-family:'Barlow',sans-serif;color:#1B1E18;background:#F4EAD2">
+<header style="max-width:1320px;margin:0 auto;padding:28px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+<a href="#" style="display:flex;align-items:center;gap:14px;text-decoration:none"><img src="logo.svg" alt="Kalbas" width="109" height="109" style="display:block;width:109px;height:109px"><span style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:10px;line-height:1.6">Cuisine créole<br>Châtelet-Les Halles</span></a>
+<nav class="topnav" style="display:flex;flex-wrap:wrap;gap:30px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:12px"><a href="#histoire" style="text-decoration:none">Notre histoire</a><a href="#carte" style="text-decoration:none">La carte</a><a href="#infos" style="text-decoration:none">Infos pratiques</a></nav>
+<div class="hbtns" style="display:flex;gap:12px;flex-wrap:wrap"><a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;border:2px solid #1B1E18;color:#1B1E18">Réserver</a><a href="https://commander.kalbas.fr" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:#EBB021;color:#1B1E18;border-radius:999px;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none">Click &amp; Collect</a></div>
+</header>
 
-  <!-- HERO -->
-  <header style="position:relative;min-height:720px;background:#1B1E18;color:#F4EAD2;display:flex;flex-direction:column;overflow:hidden">
-    <img class="plx" data-speed="0.35" src="vitrine-ambiance1.jpg" alt="Bowls Kalbas sur la terrasse" style="position:absolute;inset:-8% 0 0 0;width:100%;height:116%;object-fit:cover;object-position:50% 40%">
-    <div style="position:absolute;inset:0;background:rgba(27,30,24,.58)"></div>
+<section style="position:relative;isolation:isolate;max-width:1320px;margin:0 auto;padding:40px 40px 110px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:56px;align-items:center">
 
-    <nav id="topnav" class="topnav" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px clamp(20px,5vw,80px)">
-      <a href="#top" style="display:flex;align-items:center;gap:12px">
-        <img src="logo.svg" width="46" height="46" alt="Logo Kalbas" style="display:block">
-        <span class="brand-t" style="font-family:Fraunces,serif;font-weight:500;font-size:28px;line-height:1;letter-spacing:.02em">Kalbas</span>
-      </a>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.16em;text-transform:uppercase">
-        <a href="#histoire" class="nl">Notre histoire</a>
-        <a href="#carte" class="nl">La carte</a>
-        <a href="#infos" class="nl">Infos pratiques</a>
-        <a href="#reserver" class="btn b-res" style="background:#F4EAD2;color:#1B1E18;min-height:42px;padding:0 22px">Réserver</a>
-        <a href="https://commander.kalbas.fr" class="btn street b-com" style="border:1px solid #F4EAD2;color:#F4EAD2;min-height:42px;padding:0 22px">Click &amp; Collect</a>
-      </div>
-    </nav>
+<div style="position:relative;display:flex;flex-direction:column;gap:30px">
+<p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0">Cuisine créole contemporaine · Châtelet-Les Halles</p>
+<h1 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:clamp(56px,7vw,104px)">Une escale créole au centre de Paris.</h1>
+<p style="font-size:20px;line-height:1.55;margin:0;max-width:480px">Des parfums qui voyagent, des marinades qui prennent leur temps, des épices douces qui réchauffent. À deux pas de Châtelet.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap"><a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;background:#1B1E18;color:#EFE4CF">Réserver une table</a><a href="https://commander.kalbas.fr" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:#EBB021;color:#1B1E18;border-radius:999px;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none">Click &amp; Collect</a></div>
+</div>
+<div class="hcol" style="position:relative;height:620px">
+<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="270" height="240" style="position:absolute;top:-20px;right:10px"><defs><filter id="wc31270240" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="31"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc31270240)"><path d="M77.4 39.6 Q80.0 50.0 77.2 60.2 Q74.4 70.4 65.4 78.4 Q56.4 86.4 42.6 86.5 Q28.9 86.6 24.3 73.8 Q19.7 61.0 19.9 50.1 Q20.1 39.1 26.6 29.8 Q33.0 20.6 45.3 13.8 Q57.6 7.1 66.2 18.1 Q74.9 29.1 77.4 39.6Z" fill="#D98A2B" opacity=".55"></path><path d="M77.4 39.6 Q80.0 50.0 77.2 60.2 Q74.4 70.4 65.4 78.4 Q56.4 86.4 42.6 86.5 Q28.9 86.6 24.3 73.8 Q19.7 61.0 19.9 50.1 Q20.1 39.1 26.6 29.8 Q33.0 20.6 45.3 13.8 Q57.6 7.1 66.2 18.1 Q74.9 29.1 77.4 39.6Z" fill="#D98A2B" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M77.4 39.6 Q80.0 50.0 77.2 60.2 Q74.4 70.4 65.4 78.4 Q56.4 86.4 42.6 86.5 Q28.9 86.6 24.3 73.8 Q19.7 61.0 19.9 50.1 Q20.1 39.1 26.6 29.8 Q33.0 20.6 45.3 13.8 Q57.6 7.1 66.2 18.1 Q74.9 29.1 77.4 39.6Z" fill="none" stroke="#D98A2B" stroke-width="2.2" opacity=".9"></path></g></svg>
+<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="150" height="120" style="position:absolute;bottom:110px;left:-10px"><defs><filter id="wc11150120" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc11150120)"><path d="M84.8 36.7 Q88.0 50.0 84.3 62.8 Q80.6 75.7 69.4 85.8 Q58.1 95.9 44.5 89.5 Q30.9 83.1 22.1 73.2 Q13.3 63.3 12.6 49.8 Q12.0 36.2 22.7 28.7 Q33.4 21.3 45.1 16.4 Q56.8 11.5 69.2 17.5 Q81.6 23.5 84.8 36.7Z" fill="#2E4BC6" opacity=".55"></path><path d="M84.8 36.7 Q88.0 50.0 84.3 62.8 Q80.6 75.7 69.4 85.8 Q58.1 95.9 44.5 89.5 Q30.9 83.1 22.1 73.2 Q13.3 63.3 12.6 49.8 Q12.0 36.2 22.7 28.7 Q33.4 21.3 45.1 16.4 Q56.8 11.5 69.2 17.5 Q81.6 23.5 84.8 36.7Z" fill="#2E4BC6" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M84.8 36.7 Q88.0 50.0 84.3 62.8 Q80.6 75.7 69.4 85.8 Q58.1 95.9 44.5 89.5 Q30.9 83.1 22.1 73.2 Q13.3 63.3 12.6 49.8 Q12.0 36.2 22.7 28.7 Q33.4 21.3 45.1 16.4 Q56.8 11.5 69.2 17.5 Q81.6 23.5 84.8 36.7Z" fill="none" stroke="#2E4BC6" stroke-width="2.2" opacity=".9"></path></g></svg><svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="120" height="100" style="position:absolute;top:10px;left:120px"><defs><filter id="wc5120100" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="5"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc5120100)"><path d="M88.6 34.9 Q91.1 50.0 87.1 63.9 Q83.2 77.8 70.4 85.7 Q57.7 93.6 42.1 92.1 Q26.5 90.7 17.9 77.7 Q9.4 64.8 7.8 49.4 Q6.2 34.1 20.5 28.9 Q34.9 23.8 45.7 18.0 Q56.6 12.3 71.3 16.1 Q86.0 19.8 88.6 34.9Z" fill="#C24A2C" opacity=".55"></path><path d="M88.6 34.9 Q91.1 50.0 87.1 63.9 Q83.2 77.8 70.4 85.7 Q57.7 93.6 42.1 92.1 Q26.5 90.7 17.9 77.7 Q9.4 64.8 7.8 49.4 Q6.2 34.1 20.5 28.9 Q34.9 23.8 45.7 18.0 Q56.6 12.3 71.3 16.1 Q86.0 19.8 88.6 34.9Z" fill="#C24A2C" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M88.6 34.9 Q91.1 50.0 87.1 63.9 Q83.2 77.8 70.4 85.7 Q57.7 93.6 42.1 92.1 Q26.5 90.7 17.9 77.7 Q9.4 64.8 7.8 49.4 Q6.2 34.1 20.5 28.9 Q34.9 23.8 45.7 18.0 Q56.6 12.3 71.3 16.1 Q86.0 19.8 88.6 34.9Z" fill="none" stroke="#C24A2C" stroke-width="2.2" opacity=".9"></path></g></svg>
+<div style="position:absolute;top:90px;left:20px;width:150px;height:360px;background:#24402B"></div>
+<div style="position:absolute;bottom:30px;right:0;width:210px;height:120px;background:#8E1F2A"></div>
+<div style="position:absolute;top:60px;left:70px;right:60px;bottom:70px;background:#8E1F2A;padding:14px"><img class="photo" src="vitrine-ambiance1.jpg" alt="Plats Kalbas sur la table" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 
-    <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:60px clamp(20px,5vw,80px) 92px">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:#E1CDA7">Cuisine des Caraïbes · Châtelet-Les Halles</div>
-      <h1 style="margin:0;max-width:900px;font-family:Fraunces,serif;font-weight:400;font-size:clamp(44px,7.4vw,108px);line-height:1.02;letter-spacing:-.01em;color:#F4EAD2">La chaleur des Caraïbes à Paris.</h1>
-      <p style="margin:0;max-width:540px;font-size:21px;line-height:1.55;color:#EDE0C4">Des plats généreux et réconfortants, aux saveurs d’ailleurs, servis à deux pas de Châtelet.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px">
-        <a href="#reserver" class="btn" style="background:#F4EAD2;color:#1B1E18">Réserver une table</a>
-        <a href="https://commander.kalbas.fr" class="btn street" style="border:1px solid #F4EAD2;color:#F4EAD2">Click &amp; Collect</a>
-      </div>
-    </div>
-  </header>
+<div style="position:absolute;top:24px;left:0;z-index:2;transform:rotate(-8deg);background:#1B1E18;color:#EBB021;padding:10px 18px;font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase">Since 2018</div>
+<div style="position:absolute;bottom:0;left:0;background:#EFE4CF;padding:14px 18px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px;border:2px solid #1B1E18">Recommandé par le Petit Futé</div>
 
-  <!-- RÉASSURANCE -->
-  <section style="background:#F4EAD2;border-bottom:1px solid rgba(27,30,24,.18);padding:24px clamp(20px,5vw,80px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:#3C683C">
-    <span>Plats réconfortants</span>
-    <span>Carte Ticket Restaurant acceptée</span>
-    <span>Option vegan · Option halal</span>
-    <span>Terrasse · Accès PMR</span>
-    <span>Recommandé par le Petit Futé</span>
-  </section>
+</div>
+</section>
 
-  <!-- HISTOIRE -->
-  <section id="histoire" style="padding:clamp(64px,10vw,132px) clamp(20px,5vw,80px);display:flex;flex-wrap:wrap;gap:64px;align-items:center">
-    <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#9E3732">Notre histoire</div>
-      <h2 class="rv" style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(36px,4.6vw,66px);line-height:1.06;letter-spacing:-.01em;color:#1B1E18">Les saveurs caribéennes, accessibles et surprenantes.</h2>
-      <p style="margin:0;font-size:20px;line-height:1.7;max-width:540px">En 2018, Claudia, Parisienne née à Cayenne, crée Kalbas : des plats qui mêlent Caraïbes, Afrique et Asie, toujours servis avec deux accras. Le nom vient des calebasses, présentes dans toutes ces régions.</p>
-      <div style="margin-top:12px;max-width:540px;background:#3C683C;color:#F4EAD2;border-radius:2px;padding:28px 30px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px">
-        <div style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-family:Fraunces,serif;font-weight:400;font-size:96px;color:#E1CDA7">15</span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#E1CDA7">places</span></div>
-        <div style="flex:1 1 220px;font-family:Fraunces,serif;font-weight:400;font-size:25px;line-height:1.3"><span style="display:block;font-size:32px;line-height:1.1">Petite salle, grandes assiettes.</span><span style="display:block;margin-top:10px;font-size:21px;line-height:1.4;color:#E1CDA7">Quinze places au cœur de Paris, pour se sentir un peu comme à la maison.</span></div>
-      </div>
-    </div>
-    <div style="flex:1 1 380px;min-width:0;display:flex;gap:16px;align-items:flex-start">
-      <img class="plx" data-speed="-0.08" src="vitrine-ambiance2.jpg" alt="Bowls Kalbas" style="display:block;width:calc(50% - 8px);aspect-ratio:3/4;object-fit:cover;border-radius:2px">
-      <img class="plx" data-speed="0.1" src="vitrine-ambiance3.jpg" alt="Le comptoir Kalbas" style="display:block;width:calc(50% - 8px);aspect-ratio:3/4;object-fit:cover;border-radius:2px">
-    </div>
-  </section>
-
-  <!-- CARTE -->
-  <section id="carte" style="background:#E8D9B8;padding:clamp(64px,10vw,132px) clamp(20px,5vw,80px)">
-    <div class="shd" style="max-width:760px;display:flex;flex-direction:column;gap:20px;margin-bottom:56px">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#9E3732">La carte</div>
-      <h2 class="rv" style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(36px,4.6vw,66px);line-height:1.06;letter-spacing:-.01em">Cinq plats signature, à partager ou à garder pour soi.</h2>
-      <p style="margin:0;font-size:20px;line-height:1.65">Chaque plat est servi avec du riz ou des nouilles, des légumes, une sauce généreuse et deux accras végé.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 40px">
-
-      <div class="plat rv" style="display:flex;flex-direction:column;gap:14px">
-        <div class="pbox" style="background:#F4EAD2;border-radius:2px;padding:28px 20px 16px"><img src="kalbas_poulet.webp" alt="Kalbas Poulet" style="display:block;width:100%;height:auto"></div>
-        <h3 style="margin:0;font-family:Fraunces,serif;font-weight:500;font-size:32px;line-height:1.1">Kalbas Poulet</h3>
-        <p style="margin:0;font-size:18px;line-height:1.55">Poulet mariné, riz basmati et haricots rouges, sauce spicy coco.</p>
-      </div>
-
-      <div class="plat rv" style="display:flex;flex-direction:column;gap:14px">
-        <div class="pbox" style="background:#F4EAD2;border-radius:2px;padding:28px 20px 16px"><img src="kalbas_vege.webp" alt="Kalbas Vegan" style="display:block;width:100%;height:auto"></div>
-        <h3 style="margin:0;font-family:Fraunces,serif;font-weight:500;font-size:32px;line-height:1.1">Kalbas Vegan</h3>
-        <p style="margin:0;font-size:18px;line-height:1.55">Accras végé, bananes plantains allocos, riz basmati et légumes, sauce royal curry.</p>
-      </div>
-
-      <div class="plat rv" style="display:flex;flex-direction:column;gap:14px">
-        <div class="pbox" style="background:#F4EAD2;border-radius:2px;padding:28px 20px 16px"><img src="kalbas_boulettes.webp" alt="Kalbas Boulettes" style="display:block;width:100%;height:auto"></div>
-        <h3 style="margin:0;font-family:Fraunces,serif;font-weight:500;font-size:32px;line-height:1.1">Kalbas Boulettes</h3>
-        <p style="margin:0;font-size:18px;line-height:1.55">Boulettes de bœuf à l’estragon, oignons rouges, riz basmati, légumes, sauce natural soja.</p>
-      </div>
-
-      <div class="plat rv" style="display:flex;flex-direction:column;gap:14px">
-        <div class="pbox" style="background:#F4EAD2;border-radius:2px;padding:28px 20px 16px"><img src="kalbas_crevettes.webp" alt="Kalbas Crevettes" style="display:block;width:100%;height:auto"></div>
-        <h3 style="margin:0;font-family:Fraunces,serif;font-weight:500;font-size:32px;line-height:1.1">Kalbas Crevettes</h3>
-        <p style="margin:0;font-size:18px;line-height:1.55">Crevettes au curcuma et paprika, nouilles au curcuma et légumes, sauce spicy coco.</p>
-      </div>
-
-      <div class="plat rv" style="display:flex;flex-direction:column;gap:14px">
-        <div class="pbox" style="background:#F4EAD2;border-radius:2px;padding:28px 20px 16px"><img src="kalbas_brochettes.webp" alt="Kalbas Brochettes" style="display:block;width:100%;height:auto"></div>
-        <h3 style="margin:0;font-family:Fraunces,serif;font-weight:500;font-size:32px;line-height:1.1">Kalbas Brochettes</h3>
-        <p style="margin:0;font-size:18px;line-height:1.55">Brochettes de bœuf laqué, nouilles au curcuma et légumes sautés, sauce soja.</p>
-      </div>
-
-      <div style="display:flex;flex-direction:column;justify-content:center;gap:16px;padding:8px 0">
-        <h3 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:36px;line-height:1.1;color:#3C683C">Et pour finir en douceur.</h3>
-        <p style="margin:0;font-size:18px;line-height:1.6">Accras, frites de patates douces, tiramisu à la mangue, flan coco, bissap… La carte complète vous attend à table.</p>
-        <div><a href="#reserver" class="btn" style="background:#1B1E18;color:#F4EAD2">Réserver une table</a></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AVIS -->
-  <section class="avis" style="background:#3C683C;color:#F4EAD2;padding:clamp(56px,8vw,104px) clamp(20px,5vw,80px);display:flex;flex-direction:column;gap:36px">
-    <h2 class="rv" style="margin:0;max-width:760px;font-family:Fraunces,serif;font-weight:400;font-size:clamp(32px,4vw,56px);line-height:1.1">« Des plats réconfortants » : c’est ce que l’on dit le plus souvent de notre cuisine.</h2>
-    
-  </section>
-
-  <!-- GALERIE -->
-  <section class="gal" style="padding:clamp(64px,10vw,132px) clamp(20px,5vw,80px)">
-    <div class="ghd" style="display:flex;flex-direction:column;gap:20px;margin-bottom:44px;max-width:760px">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#9E3732">L’ambiance</div>
-      <h2 class="rv" style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(36px,4.6vw,66px);line-height:1.06;letter-spacing:-.01em">Un bistrot chaleureux, entre soleil et gourmandise.</h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
-      <img class="rv plx" data-speed="-0.06" src="vitrine-ambiance1.jpg" alt="Bowls sur la terrasse" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px">
-      <img class="rv plx" data-speed="0.06" src="vitrine-galerie1.jpg" alt="Un accra à la fourchette, bowl Kalbas" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px">
-      <img class="rv plx" data-speed="-0.04" src="vitrine-galerie2.jpg" alt="Bowl de bœuf et haricots rouges" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px">
-      <img class="rv plx" data-speed="0.08" src="vitrine-galerie3.jpg" alt="Frites de patates douces" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px">
-    </div>
-  </section>
-
-  <!-- RÉSERVER / COMMANDER -->
-  <section id="reserver" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
-    <div class="rpan" style="background:#E8D9B8;padding:clamp(48px,6vw,96px) clamp(20px,5vw,80px);display:flex;flex-direction:column;gap:20px;align-items:flex-start">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#9E3732">Sur place</div>
-      <h2 class="rv" style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.08">Réservez votre table.</h2>
-      <p style="margin:0;font-size:20px;line-height:1.6;max-width:480px">Notre salle est petite, avec 15 places : réservez, et gardez votre chaise. Vous recevez une confirmation dès la réservation.</p>
-      <div style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
-          <label for="r-date" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Date<select id="r-date" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"></select></label>
-          <label for="r-heure" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Heure<select id="r-heure" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"><option value="">Choisir une date</option></select></label>
-          <label for="r-nb" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Personnes<select id="r-nb" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option><option value="6">6 personnes</option></select></label>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-          <label for="r-nom" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Prénom et nom<input id="r-nom" type="text" placeholder="Prénom Nom" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"></label>
-          <label for="r-tel" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Téléphone<input id="r-tel" type="tel" placeholder="06 00 00 00 00" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"></label>
-        </div>
-        <label for="r-mail" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">E-mail<input id="r-mail" type="email" placeholder="vous@exemple.fr" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"></label>
-        <label for="r-note" style="display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#1B1E18">Précisions (allergies, occasion…)<input id="r-note" type="text" placeholder="Facultatif" style="font-family:'Barlow',sans-serif;font-size:18px;color:#1B1E18;background:#F4EAD2;border:1px solid rgba(27,30,24,.4);border-radius:2px;padding:0 12px;height:48px;box-sizing:border-box;width:100%"></label>
-        <div><button type="button" class="btn" style="background:#1B1E18;color:#F4EAD2;border:0;cursor:pointer" id="r-btn">Confirmer ma réservation</button></div><div id="r-msg" style="display:none;font-size:18px;line-height:1.5;color:#9E3732" role="status"></div>
-        <div style="font-size:16px;line-height:1.5;color:#1B1E18">Au-delà de 6 personnes, appelez-nous au 06 19 56 60 74.</div>
-      </div>
-    </div>
-    <div style="background:#1B1E18;color:#F4EAD2;padding:clamp(48px,6vw,96px) clamp(20px,5vw,80px);display:flex;flex-direction:column;gap:20px;align-items:flex-start">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#E1CDA7">Click &amp; Collect</div>
-      <h2 class="rv" style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.08">Commandez, on prépare.</h2>
-      <p style="margin:0;font-size:20px;line-height:1.6;max-width:440px;color:#E1CDA7">Choisissez vos plats et votre créneau de retrait, puis venez les récupérer au comptoir.</p>
-      <a href="https://commander.kalbas.fr" class="btn street" style="background:#F4EAD2;color:#1B1E18">Commander en ligne</a>
-    </div>
-  </section>
-
-  <!-- INFOS PRATIQUES -->
-  <section id="infos" style="padding:clamp(64px,10vw,132px) clamp(20px,5vw,80px);display:flex;flex-wrap:wrap;gap:64px">
-    <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:30px">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#9E3732">Infos pratiques</div>
-      <h2 class="rv" style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:clamp(36px,4.6vw,66px);line-height:1.06">Venez nous voir.</h2>
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <div style="font-family:Fraunces,serif;font-weight:500;font-size:24px;color:#3C683C">Adresse</div>
-        <div style="font-size:20px;line-height:1.6">Passage des Lingères<br>75001 Paris · Châtelet-Les Halles<br>Sortie 5 – Porte Berger</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <div style="font-family:Fraunces,serif;font-weight:500;font-size:24px;color:#3C683C">Horaires</div>
-        <div style="font-size:20px;line-height:1.6">Sur place ou à emporter : du mardi au samedi, 12h–22h<br>Click &amp; Collect : 12h–15h et 18h–21h15<br>Fermé le dimanche et le lundi</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <div style="font-family:Fraunces,serif;font-weight:500;font-size:24px;color:#3C683C">Contact</div>
-        <div style="font-size:20px;line-height:1.6">06 19 56 60 74 · 06 51 48 22 51<br>Instagram et TikTok : @kalbas_leshalles</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <div style="font-family:Fraunces,serif;font-weight:500;font-size:24px;color:#3C683C">Paiement et services</div>
-        <div style="font-size:20px;line-height:1.6">Carte bancaire (Visa, Mastercard), espèces, carte Ticket Restaurant (pas de titres papier)<br>Terrasse · Accès PMR · Animaux non acceptés</div>
-      </div>
-    </div>
-    <div style="flex:1 1 420px;min-width:0;min-height:360px;background:#E8D9B8;border-radius:2px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:40px"><div style="font-family:Fraunces,serif;font-weight:400;font-size:34px;line-height:1.15;color:#3C683C">Métro et RER Châtelet-Les Halles,<br>sortie 5 – Porte Berger.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Kalbas+Passage+des+Lingeres+75001+Paris" class="btn" style="background:#1B1E18;color:#F4EAD2" target="_blank" rel="noopener">Voir l’itinéraire</a></div>
-  </section>
-
-  <!-- PIED DE PAGE -->
-  <footer style="background:#1B1E18;color:#F4EAD2;padding:56px clamp(20px,5vw,80px) 36px;display:flex;flex-direction:column;gap:32px">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:center">
-      <div style="display:flex;align-items:center;gap:14px">
-        <img src="logo.svg" width="60" height="60" alt="Logo Kalbas" style="display:block">
-        <div style="font-family:Fraunces,serif;font-weight:500;font-size:38px;line-height:1">Kalbas</div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px 30px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.16em;text-transform:uppercase">
-        <a href="https://www.instagram.com/kalbas_leshalles/">Instagram</a>
-        <a href="https://www.tiktok.com/@kalbas_leshalles">TikTok</a>
-        <a href="https://commander.kalbas.fr">Commander</a>
-        <a href="#reserver">Réserver</a>
-      </div>
-    </div>
-    <div style="border-top:1px solid rgba(244,234,210,.3);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:16px;color:#E1CDA7">
-      <span>© Kalbas 2026 · Cuisine des Caraïbes, Passage des Lingères, 75001 Paris</span>
-      <span>Mentions légales · Protection des données · Cookies</span>
-    </div>
-  </footer>
+<div style="position:relative;z-index:1;background:#24402B;color:#EFE4CF;padding:24px 40px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 34px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:12px">
+<span>Plats réconfortants</span><span style="color:#D98A2B">•</span><span>Carte Ticket Restaurant acceptée</span><span style="color:#D98A2B">•</span><span>Option vegan · Option halal</span><span style="color:#D98A2B">•</span><span>Terrasse · Accès PMR</span><span style="color:#D98A2B">•</span><span>Recommandé par le Petit Futé</span>
 </div>
 
-<a href="https://commander.kalbas.fr" class="sticker" id="sticker" aria-label="Click &amp; Collect : commander en ligne">
-  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="kc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-  <text style="font-family:Anton,Impact,sans-serif;font-size:14px;fill:#1B1E18"><textPath href="#kc" textLength="274" lengthAdjust="spacing">CLICK &amp; COLLECT · CLICK &amp; COLLECT · </textPath></text></svg>
-  <svg class="bag" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 4 5.2 40.6Q4.9 43 7.3 43H14.5L14 13Z" fill="#6E4422"/><path d="M11 4 14 13 14.5 43 11.6 38.5Z" fill="#56331A"/><path d="M5.6 42.2 11.6 38.5 14.5 43H7.3Q6 43 5.6 42.2Z" fill="#835530"/><path d="M14 13H39L41.6 41.2Q41.8 43 40 43H14.5Z" fill="#A8743F"/><path d="M14 13H39.1L39.3 15.6H14.1Z" fill="#8E5B2E"/><path d="M11 4H38Q39.6 4 40.3 5.4L43 10.9Q43.6 12.6 41.8 12.6H16.3Q13.6 12.6 13.1 10.3Z" fill="#B98449"/><path d="M21.5 29.5h12M29.2 25.2l4.3 4.3-4.3 4.3" fill="none" stroke="#EBB021" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<section id="histoire" style="position:relative;isolation:isolate;max-width:1320px;margin:0 auto;padding:120px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:72px;align-items:center">
+
+<div style="position:relative;height:560px">
+<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="190" height="150" style="position:absolute;top:-30px;right:6%"><defs><filter id="wc21190150" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="21"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc21190150)"><path d="M81.3 37.5 Q82.8 50.0 82.6 63.6 Q82.4 77.2 69.8 84.0 Q57.2 90.7 44.0 87.0 Q30.8 83.3 24.5 72.4 Q18.3 61.5 13.4 48.2 Q8.4 34.9 18.1 23.2 Q27.8 11.5 42.3 11.5 Q56.8 11.5 68.3 18.2 Q79.9 24.9 81.3 37.5Z" fill="#8E1F2A" opacity=".55"></path><path d="M81.3 37.5 Q82.8 50.0 82.6 63.6 Q82.4 77.2 69.8 84.0 Q57.2 90.7 44.0 87.0 Q30.8 83.3 24.5 72.4 Q18.3 61.5 13.4 48.2 Q8.4 34.9 18.1 23.2 Q27.8 11.5 42.3 11.5 Q56.8 11.5 68.3 18.2 Q79.9 24.9 81.3 37.5Z" fill="#8E1F2A" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M81.3 37.5 Q82.8 50.0 82.6 63.6 Q82.4 77.2 69.8 84.0 Q57.2 90.7 44.0 87.0 Q30.8 83.3 24.5 72.4 Q18.3 61.5 13.4 48.2 Q8.4 34.9 18.1 23.2 Q27.8 11.5 42.3 11.5 Q56.8 11.5 68.3 18.2 Q79.9 24.9 81.3 37.5Z" fill="none" stroke="#8E1F2A" stroke-width="2.2" opacity=".9"></path></g></svg><svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="110" height="90" style="position:absolute;bottom:-10px;left:44%"><defs><filter id="wc411090" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc411090)"><path d="M83.8 35.9 Q84.1 50.0 79.2 60.2 Q74.2 70.3 65.3 78.4 Q56.4 86.4 45.1 82.3 Q33.7 78.2 27.3 69.4 Q20.9 60.6 18.0 49.0 Q15.2 37.3 20.9 23.5 Q26.7 9.7 42.2 8.0 Q57.7 6.3 70.6 14.1 Q83.5 21.9 83.8 35.9Z" fill="#2E4BC6" opacity=".55"></path><path d="M83.8 35.9 Q84.1 50.0 79.2 60.2 Q74.2 70.3 65.3 78.4 Q56.4 86.4 45.1 82.3 Q33.7 78.2 27.3 69.4 Q20.9 60.6 18.0 49.0 Q15.2 37.3 20.9 23.5 Q26.7 9.7 42.2 8.0 Q57.7 6.3 70.6 14.1 Q83.5 21.9 83.8 35.9Z" fill="#2E4BC6" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M83.8 35.9 Q84.1 50.0 79.2 60.2 Q74.2 70.3 65.3 78.4 Q56.4 86.4 45.1 82.3 Q33.7 78.2 27.3 69.4 Q20.9 60.6 18.0 49.0 Q15.2 37.3 20.9 23.5 Q26.7 9.7 42.2 8.0 Q57.7 6.3 70.6 14.1 Q83.5 21.9 83.8 35.9Z" fill="none" stroke="#2E4BC6" stroke-width="2.2" opacity=".9"></path></g></svg>
+<div style="position:absolute;top:0;left:0;width:62%;height:78%;background:#D98A2B;padding:12px"><img class="photo" src="vitrine-galerie1.jpg" alt="La salle de Kalbas" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="position:absolute;bottom:0;right:0;width:52%;height:62%;background:#24402B;padding:12px"><img class="photo" src="vitrine-galerie2.jpg" alt="L’équipe Kalbas" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="170" height="140" style="position:absolute;bottom:20px;left:10px"><defs><filter id="wc33170140" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="33"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc33170140)"><path d="M86.0 36.6 Q90.2 50.0 85.9 63.3 Q81.6 76.5 69.7 85.3 Q57.8 94.0 45.2 87.1 Q32.6 80.2 21.7 72.2 Q10.9 64.2 8.8 49.3 Q6.8 34.3 16.8 22.1 Q26.8 9.9 41.3 13.6 Q55.8 17.3 68.8 20.3 Q81.9 23.2 86.0 36.6Z" fill="#D98A2B" opacity=".55"></path><path d="M86.0 36.6 Q90.2 50.0 85.9 63.3 Q81.6 76.5 69.7 85.3 Q57.8 94.0 45.2 87.1 Q32.6 80.2 21.7 72.2 Q10.9 64.2 8.8 49.3 Q6.8 34.3 16.8 22.1 Q26.8 9.9 41.3 13.6 Q55.8 17.3 68.8 20.3 Q81.9 23.2 86.0 36.6Z" fill="#D98A2B" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M86.0 36.6 Q90.2 50.0 85.9 63.3 Q81.6 76.5 69.7 85.3 Q57.8 94.0 45.2 87.1 Q32.6 80.2 21.7 72.2 Q10.9 64.2 8.8 49.3 Q6.8 34.3 16.8 22.1 Q26.8 9.9 41.3 13.6 Q55.8 17.3 68.8 20.3 Q81.9 23.2 86.0 36.6Z" fill="none" stroke="#D98A2B" stroke-width="2.2" opacity=".9"></path></g></svg>
+
+</div>
+<div style="display:flex;flex-direction:column;gap:26px">
+<p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#8E1F2A">Notre histoire</p>
+<h2 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:56px">Une calebasse, trois continents, deux accras.</h2>
+<p style="font-size:19px;line-height:1.65;margin:0">En 2018, Claudia, Parisienne née à Cayenne, crée Kalbas. Dans l’assiette, la cuisine créole donne rendez-vous à l’Afrique et à l’Asie, et chaque plat arrive avec ses deux accras, comme une promesse tenue. Le nom ? Il vient des calebasses, qui poussent partout où ces cuisines sont nées.</p>
+
+</div>
+</section>
+
+<section style="position:relative;isolation:isolate;overflow:hidden;background:#8E1F2A;color:#EFE4CF;padding:90px 40px">
+
+<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="260" height="200" style="position:absolute;bottom:-70px;right:18%;opacity:.9"><defs><filter id="wc7260200" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc7260200)"><path d="M79.5 40.2 Q85.7 50.0 80.3 60.4 Q74.9 70.9 66.1 80.9 Q57.2 91.0 45.8 84.0 Q34.5 76.9 23.7 70.2 Q12.8 63.5 14.3 50.5 Q15.8 37.5 25.2 30.4 Q34.6 23.3 45.7 17.4 Q56.8 11.6 65.0 21.0 Q73.3 30.4 79.5 40.2Z" fill="#2E4BC6" opacity=".55"></path><path d="M79.5 40.2 Q85.7 50.0 80.3 60.4 Q74.9 70.9 66.1 80.9 Q57.2 91.0 45.8 84.0 Q34.5 76.9 23.7 70.2 Q12.8 63.5 14.3 50.5 Q15.8 37.5 25.2 30.4 Q34.6 23.3 45.7 17.4 Q56.8 11.6 65.0 21.0 Q73.3 30.4 79.5 40.2Z" fill="#2E4BC6" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M79.5 40.2 Q85.7 50.0 80.3 60.4 Q74.9 70.9 66.1 80.9 Q57.2 91.0 45.8 84.0 Q34.5 76.9 23.7 70.2 Q12.8 63.5 14.3 50.5 Q15.8 37.5 25.2 30.4 Q34.6 23.3 45.7 17.4 Q56.8 11.6 65.0 21.0 Q73.3 30.4 79.5 40.2Z" fill="none" stroke="#2E4BC6" stroke-width="2.2" opacity=".9"></path></g></svg>
+<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="520" height="420" style="position:absolute;top:-120px;right:-120px"><defs><filter id="wc3520420" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc3520420)"><path d="M80.3 38.9 Q84.1 50.0 82.3 62.8 Q80.4 75.5 68.4 80.7 Q56.3 86.0 43.0 85.6 Q29.6 85.3 20.5 74.7 Q11.3 64.1 16.1 51.7 Q20.9 39.4 28.0 31.7 Q35.0 24.0 46.4 14.8 Q57.8 5.6 67.1 16.7 Q76.4 27.8 80.3 38.9Z" fill="#6F1620" opacity=".55"></path><path d="M80.3 38.9 Q84.1 50.0 82.3 62.8 Q80.4 75.5 68.4 80.7 Q56.3 86.0 43.0 85.6 Q29.6 85.3 20.5 74.7 Q11.3 64.1 16.1 51.7 Q20.9 39.4 28.0 31.7 Q35.0 24.0 46.4 14.8 Q57.8 5.6 67.1 16.7 Q76.4 27.8 80.3 38.9Z" fill="#6F1620" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M80.3 38.9 Q84.1 50.0 82.3 62.8 Q80.4 75.5 68.4 80.7 Q56.3 86.0 43.0 85.6 Q29.6 85.3 20.5 74.7 Q11.3 64.1 16.1 51.7 Q20.9 39.4 28.0 31.7 Q35.0 24.0 46.4 14.8 Q57.8 5.6 67.1 16.7 Q76.4 27.8 80.3 38.9Z" fill="none" stroke="#6F1620" stroke-width="2.2" opacity=".9"></path></g></svg>
+<div style="position:relative;max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:40px 80px">
+<div style="position:relative;width:min(100%,500px);height:560px">
+<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="300" height="260" style="position:absolute;bottom:-30px;left:-40px"><defs><filter id="wc41300260" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="41"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc41300260)"><path d="M84.9 36.1 Q86.7 50.0 81.4 60.9 Q76.0 71.8 65.9 77.1 Q55.7 82.3 41.2 86.2 Q26.8 90.2 19.5 77.0 Q12.1 63.8 11.2 49.7 Q10.2 35.5 20.1 25.5 Q30.1 15.5 43.2 14.6 Q56.4 13.8 69.7 18.0 Q83.0 22.3 84.9 36.1Z" fill="#D98A2B" opacity=".55"></path><path d="M84.9 36.1 Q86.7 50.0 81.4 60.9 Q76.0 71.8 65.9 77.1 Q55.7 82.3 41.2 86.2 Q26.8 90.2 19.5 77.0 Q12.1 63.8 11.2 49.7 Q10.2 35.5 20.1 25.5 Q30.1 15.5 43.2 14.6 Q56.4 13.8 69.7 18.0 Q83.0 22.3 84.9 36.1Z" fill="#D98A2B" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M84.9 36.1 Q86.7 50.0 81.4 60.9 Q76.0 71.8 65.9 77.1 Q55.7 82.3 41.2 86.2 Q26.8 90.2 19.5 77.0 Q12.1 63.8 11.2 49.7 Q10.2 35.5 20.1 25.5 Q30.1 15.5 43.2 14.6 Q56.4 13.8 69.7 18.0 Q83.0 22.3 84.9 36.1Z" fill="none" stroke="#D98A2B" stroke-width="2.2" opacity=".9"></path></g></svg>
+<div style="position:absolute;top:0;right:0;width:78%;height:100%;background:#D98A2B;padding:12px"><img class="photo" src="vitrine-table.jpg" alt="Une table dressée chez Kalbas, sous la fresque de Jomad" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block"></div>
+<span class="big15" style="position:absolute;left:0;bottom:30px;font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:260px;line-height:.8;color:#EFE4CF;text-shadow:0 6px 0 #1B1E18">15</span>
+</div>
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:24px">
+<p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#D98A2B">15 places, pas une de plus</p>
+<h2 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:72px">Petite salle, grand réconfort.</h2>
+<p style="font-size:20px;line-height:1.6;margin:0;max-width:560px">On cuisine pour quinze, avec des produits choisis, une part de bio et beaucoup de cœur. Ici, on préfère le bon au beaucoup. Réservez votre chaise : elle part vite.</p>
+<a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;align-self:flex-start;background:#EFE4CF;color:#1B1E18">Réserver une table</a>
+</div>
+</div>
+</section>
+
+<section id="carte" style="position:relative;isolation:isolate;overflow:hidden;background:#1B1E18;color:#EFE4CF;padding:120px 40px">
+<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="420" height="320" style="position:absolute;bottom:-140px;left:-120px;opacity:.55"><defs><filter id="wc9420320" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="9"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc9420320)"><path d="M84.4 37.2 Q88.2 50.0 83.1 61.8 Q78.0 73.5 66.8 77.7 Q55.6 81.8 41.4 85.6 Q27.2 89.5 24.6 74.8 Q21.9 60.2 17.7 48.5 Q13.4 36.7 20.2 23.4 Q26.9 10.0 41.2 14.6 Q55.4 19.2 68.0 21.8 Q80.5 24.4 84.4 37.2Z" fill="#24402B" opacity=".55"></path><path d="M84.4 37.2 Q88.2 50.0 83.1 61.8 Q78.0 73.5 66.8 77.7 Q55.6 81.8 41.4 85.6 Q27.2 89.5 24.6 74.8 Q21.9 60.2 17.7 48.5 Q13.4 36.7 20.2 23.4 Q26.9 10.0 41.2 14.6 Q55.4 19.2 68.0 21.8 Q80.5 24.4 84.4 37.2Z" fill="#24402B" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M84.4 37.2 Q88.2 50.0 83.1 61.8 Q78.0 73.5 66.8 77.7 Q55.6 81.8 41.4 85.6 Q27.2 89.5 24.6 74.8 Q21.9 60.2 17.7 48.5 Q13.4 36.7 20.2 23.4 Q26.9 10.0 41.2 14.6 Q55.4 19.2 68.0 21.8 Q80.5 24.4 84.4 37.2Z" fill="none" stroke="#24402B" stroke-width="2.2" opacity=".9"></path></g></svg><svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="200" height="160" style="position:absolute;top:40px;right:-60px;opacity:.5"><defs><filter id="wc13200160" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="13"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc13200160)"><path d="M83.8 36.1 Q84.5 50.0 83.4 63.6 Q82.4 77.2 69.9 84.4 Q57.3 91.6 42.4 90.4 Q27.4 89.2 23.1 75.3 Q18.9 61.3 18.5 49.9 Q18.1 38.4 25.9 30.1 Q33.8 21.9 44.8 19.3 Q55.9 16.6 69.5 19.5 Q83.1 22.3 83.8 36.1Z" fill="#8E1F2A" opacity=".55"></path><path d="M83.8 36.1 Q84.5 50.0 83.4 63.6 Q82.4 77.2 69.9 84.4 Q57.3 91.6 42.4 90.4 Q27.4 89.2 23.1 75.3 Q18.9 61.3 18.5 49.9 Q18.1 38.4 25.9 30.1 Q33.8 21.9 44.8 19.3 Q55.9 16.6 69.5 19.5 Q83.1 22.3 83.8 36.1Z" fill="#8E1F2A" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M83.8 36.1 Q84.5 50.0 83.4 63.6 Q82.4 77.2 69.9 84.4 Q57.3 91.6 42.4 90.4 Q27.4 89.2 23.1 75.3 Q18.9 61.3 18.5 49.9 Q18.1 38.4 25.9 30.1 Q33.8 21.9 44.8 19.3 Q55.9 16.6 69.5 19.5 Q83.1 22.3 83.8 36.1Z" fill="none" stroke="#8E1F2A" stroke-width="2.2" opacity=".9"></path></g></svg>
+<div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+<div style="display:flex;flex-direction:column;gap:18px;max-width:720px"><p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#D98A2B">La carte</p><h2 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:56px">Cinq Kalbas, à partager ou non !</h2></div>
+<p style="font-size:17px;line-height:1.6;margin:0;max-width:400px;opacity:.9">Des marinades parfumées, des épices douces, du riz ou des nouilles, des légumes, une sauce qui a du caractère et deux accras végé.</p>
+</div>
+<div class="cgrid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px">
+<div style="grid-column:span 2;background:#24402B;color:#EFE4CF;padding:36px 32px 40px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden">
+<div style="position:relative;height:250px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="260" height="230" style="position:absolute"><defs><filter id="wc13260230" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="13"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc13260230)"><path d="M83.8 36.1 Q84.5 50.0 83.4 63.6 Q82.4 77.2 69.9 84.4 Q57.3 91.6 42.4 90.4 Q27.4 89.2 23.1 75.3 Q18.9 61.3 18.5 49.9 Q18.1 38.4 25.9 30.1 Q33.8 21.9 44.8 19.3 Q55.9 16.6 69.5 19.5 Q83.1 22.3 83.8 36.1Z" fill="#D98A2B" opacity=".55"></path><path d="M83.8 36.1 Q84.5 50.0 83.4 63.6 Q82.4 77.2 69.9 84.4 Q57.3 91.6 42.4 90.4 Q27.4 89.2 23.1 75.3 Q18.9 61.3 18.5 49.9 Q18.1 38.4 25.9 30.1 Q33.8 21.9 44.8 19.3 Q55.9 16.6 69.5 19.5 Q83.1 22.3 83.8 36.1Z" fill="#D98A2B" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M83.8 36.1 Q84.5 50.0 83.4 63.6 Q82.4 77.2 69.9 84.4 Q57.3 91.6 42.4 90.4 Q27.4 89.2 23.1 75.3 Q18.9 61.3 18.5 49.9 Q18.1 38.4 25.9 30.1 Q33.8 21.9 44.8 19.3 Q55.9 16.6 69.5 19.5 Q83.1 22.3 83.8 36.1Z" fill="none" stroke="#D98A2B" stroke-width="2.2" opacity=".9"></path></g></svg><img src="kalbas_poulet.webp" alt="Kalbas Poulet" style="position:relative;width:250px;height:250px;object-fit:contain"></div>
+<p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px;margin:0;opacity:.85">Plat signature</p>
+<h3 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:40px">Kalbas Poulet</h3>
+<p style="font-family:Archivo,sans-serif;font-size:17px;line-height:1.55;margin:0">Poulet mariné, riz basmati et haricots rouges, sauce spicy coco.</p></div>
+<div style="grid-column:span 2;background:#EFE4CF;color:#1B1E18;padding:36px 32px 40px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden">
+<div style="position:relative;height:250px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="260" height="230" style="position:absolute"><defs><filter id="wc12260230" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc12260230)"><path d="M85.4 36.4 Q88.4 50.0 85.2 63.4 Q82.0 76.8 69.6 84.1 Q57.3 91.3 45.5 84.7 Q33.8 78.0 27.8 69.1 Q21.8 60.2 18.7 48.9 Q15.6 37.5 24.1 28.7 Q32.6 19.9 45.2 13.0 Q57.7 6.1 70.1 14.5 Q82.4 22.8 85.4 36.4Z" fill="#24402B" opacity=".55"></path><path d="M85.4 36.4 Q88.4 50.0 85.2 63.4 Q82.0 76.8 69.6 84.1 Q57.3 91.3 45.5 84.7 Q33.8 78.0 27.8 69.1 Q21.8 60.2 18.7 48.9 Q15.6 37.5 24.1 28.7 Q32.6 19.9 45.2 13.0 Q57.7 6.1 70.1 14.5 Q82.4 22.8 85.4 36.4Z" fill="#24402B" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M85.4 36.4 Q88.4 50.0 85.2 63.4 Q82.0 76.8 69.6 84.1 Q57.3 91.3 45.5 84.7 Q33.8 78.0 27.8 69.1 Q21.8 60.2 18.7 48.9 Q15.6 37.5 24.1 28.7 Q32.6 19.9 45.2 13.0 Q57.7 6.1 70.1 14.5 Q82.4 22.8 85.4 36.4Z" fill="none" stroke="#24402B" stroke-width="2.2" opacity=".9"></path></g></svg><img src="kalbas_vege.webp" alt="Kalbas Vegan" style="position:relative;width:250px;height:250px;object-fit:contain"></div>
+<p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px;margin:0;opacity:.85">Plat signature</p>
+<h3 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:40px">Kalbas Vegan</h3>
+<p style="font-family:Archivo,sans-serif;font-size:17px;line-height:1.55;margin:0">Accras végé, bananes plantains allocos, riz basmati et légumes, sauce royal curry.</p></div>
+<div style="grid-column:span 2;background:#8E1F2A;color:#EFE4CF;padding:36px 32px 40px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden">
+<div style="position:relative;height:250px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="260" height="230" style="position:absolute"><defs><filter id="wc16260230" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="16"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc16260230)"><path d="M79.6 40.4 Q86.4 50.0 82.9 62.4 Q79.5 74.8 68.0 80.8 Q56.5 86.8 43.8 84.8 Q31.0 82.8 23.0 72.8 Q15.0 62.7 12.9 49.2 Q10.8 35.7 21.8 27.9 Q32.8 20.1 45.0 14.7 Q57.2 9.3 65.1 20.0 Q72.9 30.8 79.6 40.4Z" fill="#D98A2B" opacity=".55"></path><path d="M79.6 40.4 Q86.4 50.0 82.9 62.4 Q79.5 74.8 68.0 80.8 Q56.5 86.8 43.8 84.8 Q31.0 82.8 23.0 72.8 Q15.0 62.7 12.9 49.2 Q10.8 35.7 21.8 27.9 Q32.8 20.1 45.0 14.7 Q57.2 9.3 65.1 20.0 Q72.9 30.8 79.6 40.4Z" fill="#D98A2B" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M79.6 40.4 Q86.4 50.0 82.9 62.4 Q79.5 74.8 68.0 80.8 Q56.5 86.8 43.8 84.8 Q31.0 82.8 23.0 72.8 Q15.0 62.7 12.9 49.2 Q10.8 35.7 21.8 27.9 Q32.8 20.1 45.0 14.7 Q57.2 9.3 65.1 20.0 Q72.9 30.8 79.6 40.4Z" fill="none" stroke="#D98A2B" stroke-width="2.2" opacity=".9"></path></g></svg><img src="kalbas_boulettes.webp" alt="Kalbas Boulettes" style="position:relative;width:250px;height:250px;object-fit:contain"></div>
+<p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px;margin:0;opacity:.85">Plat signature</p>
+<h3 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:40px">Kalbas Boulettes</h3>
+<p style="font-family:Archivo,sans-serif;font-size:17px;line-height:1.55;margin:0">Boulettes de bœuf à l’estragon, oignons rouges, riz basmati, légumes, sauce natural soja.</p></div>
+<div style="grid-column:span 3;background:#D98A2B;color:#1B1E18;padding:36px 32px 40px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden">
+<div style="position:relative;height:250px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="260" height="230" style="position:absolute"><defs><filter id="wc16260230" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="16"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc16260230)"><path d="M79.6 40.4 Q86.4 50.0 82.9 62.4 Q79.5 74.8 68.0 80.8 Q56.5 86.8 43.8 84.8 Q31.0 82.8 23.0 72.8 Q15.0 62.7 12.9 49.2 Q10.8 35.7 21.8 27.9 Q32.8 20.1 45.0 14.7 Q57.2 9.3 65.1 20.0 Q72.9 30.8 79.6 40.4Z" fill="#8E1F2A" opacity=".55"></path><path d="M79.6 40.4 Q86.4 50.0 82.9 62.4 Q79.5 74.8 68.0 80.8 Q56.5 86.8 43.8 84.8 Q31.0 82.8 23.0 72.8 Q15.0 62.7 12.9 49.2 Q10.8 35.7 21.8 27.9 Q32.8 20.1 45.0 14.7 Q57.2 9.3 65.1 20.0 Q72.9 30.8 79.6 40.4Z" fill="#8E1F2A" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M79.6 40.4 Q86.4 50.0 82.9 62.4 Q79.5 74.8 68.0 80.8 Q56.5 86.8 43.8 84.8 Q31.0 82.8 23.0 72.8 Q15.0 62.7 12.9 49.2 Q10.8 35.7 21.8 27.9 Q32.8 20.1 45.0 14.7 Q57.2 9.3 65.1 20.0 Q72.9 30.8 79.6 40.4Z" fill="none" stroke="#8E1F2A" stroke-width="2.2" opacity=".9"></path></g></svg><img src="kalbas_crevettes.webp" alt="Kalbas Crevettes" style="position:relative;width:250px;height:250px;object-fit:contain"></div>
+<p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px;margin:0;opacity:.85">Plat signature</p>
+<h3 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:40px">Kalbas Crevettes</h3>
+<p style="font-family:Archivo,sans-serif;font-size:17px;line-height:1.55;margin:0">Crevettes au curcuma et paprika, nouilles au curcuma et légumes, sauce spicy coco.</p></div>
+<div style="grid-column:span 3;background:#24402B;color:#EFE4CF;padding:36px 32px 40px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden">
+<div style="position:relative;height:250px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="260" height="230" style="position:absolute"><defs><filter id="wc17260230" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="17"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc17260230)"><path d="M81.2 40.3 Q89.3 50.0 86.7 64.3 Q84.1 78.6 71.1 87.6 Q58.2 96.6 45.3 88.5 Q32.5 80.3 20.7 72.7 Q8.9 65.0 9.4 50.2 Q10.0 35.4 19.5 24.6 Q29.1 13.8 42.3 16.2 Q55.5 18.7 64.3 24.6 Q73.2 30.6 81.2 40.3Z" fill="#D98A2B" opacity=".55"></path><path d="M81.2 40.3 Q89.3 50.0 86.7 64.3 Q84.1 78.6 71.1 87.6 Q58.2 96.6 45.3 88.5 Q32.5 80.3 20.7 72.7 Q8.9 65.0 9.4 50.2 Q10.0 35.4 19.5 24.6 Q29.1 13.8 42.3 16.2 Q55.5 18.7 64.3 24.6 Q73.2 30.6 81.2 40.3Z" fill="#D98A2B" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M81.2 40.3 Q89.3 50.0 86.7 64.3 Q84.1 78.6 71.1 87.6 Q58.2 96.6 45.3 88.5 Q32.5 80.3 20.7 72.7 Q8.9 65.0 9.4 50.2 Q10.0 35.4 19.5 24.6 Q29.1 13.8 42.3 16.2 Q55.5 18.7 64.3 24.6 Q73.2 30.6 81.2 40.3Z" fill="none" stroke="#D98A2B" stroke-width="2.2" opacity=".9"></path></g></svg><img src="kalbas_brochettes.webp" alt="Kalbas Brochettes" style="position:relative;width:250px;height:250px;object-fit:contain"></div>
+<p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px;margin:0;opacity:.85">Plat signature</p>
+<h3 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:40px">Kalbas Brochettes</h3>
+<p style="font-family:Archivo,sans-serif;font-size:17px;line-height:1.55;margin:0">Brochettes de bœuf laqué, nouilles au curcuma et légumes sautés, sauce soja.</p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid rgba(239,228,207,.35);padding-top:28px">
+<p style="font-size:17px;line-height:1.6;margin:0">Et pour la note sucrée : tiramisu à la mangue, flan coco, bissap… La suite se découvre à table.</p>
+<a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;border:2px solid #EFE4CF;color:#EFE4CF">Réserver une table</a>
+</div>
+</div>
+</section>
+
+<section style="max-width:1320px;margin:0 auto;padding:120px 40px 100px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center"><p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#24402B">L’ambiance</p><h2 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:52px;max-width:820px">Des couleurs au mur, du bon son dans l’air.</h2><p style="margin:0;font-size:17px;line-height:1.6;opacity:.85;max-width:560px">Zouk, kompa, amapiano, bossa… la playlist voyage autant que l’assiette.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px">
+<div style="background:#24402B;padding:12px;aspect-ratio:4/5"><img class="photo" src="vitrine-galerie3.jpg" alt="La terrasse" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="background:#D98A2B;padding:12px;aspect-ratio:4/5;margin-top:48px"><img class="photo" src="vitrine-galerie1.jpg" alt="La salle" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="background:#8E1F2A;padding:12px;aspect-ratio:4/5"><img class="photo" src="vitrine-galerie2.jpg" alt="Au comptoir" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+<p style="text-align:center;font-family:'Archivo Black',sans-serif;font-size:28px;line-height:1.3;margin:24px auto 0;max-width:820px">« Des plats réconfortants. » C’est ce qu’on nous dit le plus souvent. On prend.</p>
+</section>
+
+<section id="reserver" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))">
+<div style="position:relative;isolation:isolate;overflow:hidden;background:#8E1F2A;color:#EFE4CF;padding:96px clamp(28px,6vw,90px);display:flex;flex-direction:column;gap:24px">
+
+<p style="position:relative;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#D98A2B">Sur place</p>
+<h2 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:52px">On vous garde une place.</h2>
+<p style="font-size:18px;line-height:1.6;margin:0;max-width:460px">Quinze places, une confirmation tout de suite, et l’accueil comme à la maison. Il ne manque plus que vous.</p>
+<div class="rform" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:560px">
+<label for="r-date" style="display:flex;flex-direction:column;gap:6px;font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase">Date<select id="r-date" style="min-height:50px;border:0;padding:0 14px;font-family:Archivo,sans-serif;font-size:16px;letter-spacing:0;text-transform:none;background:#EFE4CF;color:#1B1E18;width:100%;box-sizing:border-box"></select></label>
+<label for="r-heure" style="display:flex;flex-direction:column;gap:6px;font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase">Heure<select id="r-heure" style="min-height:50px;border:0;padding:0 14px;font-family:Archivo,sans-serif;font-size:16px;letter-spacing:0;text-transform:none;background:#EFE4CF;color:#1B1E18;width:100%;box-sizing:border-box"><option value="">Choisir une date</option></select></label>
+<label for="r-nb" style="display:flex;flex-direction:column;gap:6px;font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase">Personnes<select id="r-nb" style="min-height:50px;border:0;padding:0 14px;font-family:Archivo,sans-serif;font-size:16px;letter-spacing:0;text-transform:none;background:#EFE4CF;color:#1B1E18;width:100%;box-sizing:border-box"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option><option value="6">6 personnes</option></select></label>
+<label for="r-nom" class="s3" style="display:flex;flex-direction:column;gap:6px;font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase;grid-column:span 3">Prénom et nom<input id="r-nom" type="text" autocomplete="name" style="min-height:50px;border:0;padding:0 14px;font-family:Archivo,sans-serif;font-size:16px;letter-spacing:0;text-transform:none;background:#EFE4CF;color:#1B1E18;width:100%;box-sizing:border-box"></label>
+<label for="r-tel" class="s3" style="display:flex;flex-direction:column;gap:6px;font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase;grid-column:span 3">Téléphone<input id="r-tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" style="min-height:50px;border:0;padding:0 14px;font-family:Archivo,sans-serif;font-size:16px;letter-spacing:0;text-transform:none;background:#EFE4CF;color:#1B1E18;width:100%;box-sizing:border-box"></label>
+<label for="r-mail" class="s3" style="display:flex;flex-direction:column;gap:6px;font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase;grid-column:span 3">E-mail<input id="r-mail" type="email" autocomplete="email" style="min-height:50px;border:0;padding:0 14px;font-family:Archivo,sans-serif;font-size:16px;letter-spacing:0;text-transform:none;background:#EFE4CF;color:#1B1E18;width:100%;box-sizing:border-box"></label>
+<label for="r-note" class="s3" style="display:flex;flex-direction:column;gap:6px;font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase;grid-column:span 3">Précisions (allergies, occasion…)<input id="r-note" type="text" style="min-height:50px;border:0;padding:0 14px;font-family:Archivo,sans-serif;font-size:16px;letter-spacing:0;text-transform:none;background:#EFE4CF;color:#1B1E18;width:100%;box-sizing:border-box"></label>
+<button type="button" id="r-btn" class="s3" style="grid-column:span 3;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;border:0;background:#D98A2B;color:#1B1E18;cursor:pointer">Confirmer ma réservation</button>
+<div id="r-msg" class="s3" role="status" style="grid-column:span 3;display:none;font-size:17px;line-height:1.5"></div>
+<p class="s3" style="grid-column:span 3;margin:0;font-size:15px;opacity:.85">Au-delà de 6 personnes, appelez-nous au 06 19 56 60 74.</p>
+</div>
+
+</div>
+<div style="position:relative;isolation:isolate;overflow:hidden;background:#24402B;color:#EFE4CF;padding:96px clamp(28px,6vw,90px);display:flex;flex-direction:column;gap:24px;justify-content:center">
+<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="320" height="280" style="position:absolute;top:-90px;right:-80px"><defs><filter id="wc35320280" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="35"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc35320280)"><path d="M86.6 36.0 Q89.8 50.0 86.5 64.0 Q83.3 77.9 70.4 85.3 Q57.5 92.7 42.4 91.1 Q27.2 89.4 22.2 75.7 Q17.1 62.0 11.3 47.9 Q5.5 33.8 17.7 24.5 Q30.0 15.3 43.7 11.3 Q57.5 7.3 70.4 14.6 Q83.3 22.0 86.6 36.0Z" fill="#D98A2B" opacity=".55"></path><path d="M86.6 36.0 Q89.8 50.0 86.5 64.0 Q83.3 77.9 70.4 85.3 Q57.5 92.7 42.4 91.1 Q27.2 89.4 22.2 75.7 Q17.1 62.0 11.3 47.9 Q5.5 33.8 17.7 24.5 Q30.0 15.3 43.7 11.3 Q57.5 7.3 70.4 14.6 Q83.3 22.0 86.6 36.0Z" fill="#D98A2B" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M86.6 36.0 Q89.8 50.0 86.5 64.0 Q83.3 77.9 70.4 85.3 Q57.5 92.7 42.4 91.1 Q27.2 89.4 22.2 75.7 Q17.1 62.0 11.3 47.9 Q5.5 33.8 17.7 24.5 Q30.0 15.3 43.7 11.3 Q57.5 7.3 70.4 14.6 Q83.3 22.0 86.6 36.0Z" fill="none" stroke="#D98A2B" stroke-width="2.2" opacity=".9"></path></g></svg>
+<p style="position:relative;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#D98A2B">Click &amp; Collect</p>
+<h2 style="position:relative;font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:52px">Vous commandez, on cuisine, c’est prêt.</h2>
+<p style="position:relative;font-size:18px;line-height:1.6;margin:0;max-width:440px">Choisissez vos plats et votre créneau. Au comptoir, donnez votre numéro : zéro file, tout est chaud.</p>
+<a href="https://commander.kalbas.fr" style="position:relative;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:#EBB021;color:#1B1E18;border-radius:999px;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none">Click &amp; Collect</a>
+</div>
+</section>
+
+<section id="infos" style="max-width:1320px;margin:0 auto;padding:110px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:14px"><p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#8E1F2A">Infos pratiques</p><h2 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:48px">On vous attend.</h2></div>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:2px solid #1B1E18;padding-top:18px"><b style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:12px">Adresse</b><p style="margin:0;font-size:17px;line-height:1.6">Passage des Lingères<br>75001 Paris · Châtelet-Les Halles<br>Sortie 5 – Porte Berger</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Kalbas+Passage+des+Lingeres+75001+Paris" style="font-weight:700">Voir l’itinéraire</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:2px solid #1B1E18;padding-top:18px"><b style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:12px">Horaires</b><p style="margin:0;font-size:17px;line-height:1.6">Du mardi au samedi, 12h–22h<br>Click &amp; Collect : 12h–15h et 18h–21h15<br>Fermé dimanche et lundi</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:2px solid #1B1E18;padding-top:18px"><b style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:12px">Contact</b><p style="margin:0;font-size:17px;line-height:1.6">06 19 56 60 74 · 06 51 48 22 51<br>@kalbas_leshalles<br>CB, espèces, carte Ticket Restaurant</p></div>
+</section>
+
+<footer style="position:relative;isolation:isolate;overflow:hidden;background:#EFE4CF;border-top:2px solid #1B1E18;padding:56px 40px 40px">
+
+<div style="position:relative;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><img src="logo.svg" alt="Kalbas" width="150" height="150" style="display:block;width:150px;height:150px"><span style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase">Créole contemporaine · Paris 1er</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px">
+<span>Créole · Guyane · Paris</span>
+<span style="flex:1;min-width:120px;height:1px;background:#1B1E18"></span>
+<span>La chaleur au comptoir</span>
+<span style="flex:1;min-width:120px;height:1px;background:#1B1E18"></span>
+<span style="display:flex;gap:6px;align-items:center"><i style="display:block;width:26px;height:26px;background:#24402B"></i><i style="display:block;width:26px;height:26px;background:#D98A2B"></i><i style="display:block;width:26px;height:26px;background:#8E1F2A"></i><i style="display:block;width:26px;height:26px;background:#EFE4CF;border:1px solid #1B1E18"></i></span>
+</div>
+<p style="margin:0;font-size:13px;text-align:center;opacity:.8">© Kalbas 2026 · Cuisine créole, Passage des Lingères, 75001 Paris · Mentions légales · Instagram · TikTok</p>
+</div>
+</footer>
+
+<a href="https://commander.kalbas.fr" class="sticker" id="sticker" aria-label="Click &amp; Collect : commander en ligne" style="position:fixed;right:28px;bottom:28px;z-index:60;width:156px;height:156px;border-radius:50%;background:#EBB021;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.28);text-decoration:none">
+<svg class="ring" viewBox="0 0 120 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><defs><path id="kc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path></defs><text style="font-family:Anton,Impact,sans-serif;font-size:14px;fill:#1B1E18"><textPath href="#kc" textLength="274" lengthAdjust="spacing">CLICK &amp; COLLECT · CLICK &amp; COLLECT · </textPath></text></svg>
+<svg viewBox="0 0 48 48" aria-hidden="true" style="width:80px;height:80px;position:relative;top:-5px"><path d="M11 4 5.2 40.6Q4.9 43 7.3 43H14.5L14 13Z" fill="#6E4422"></path><path d="M11 4 14 13 14.5 43 11.6 38.5Z" fill="#56331A"></path><path d="M5.6 42.2 11.6 38.5 14.5 43H7.3Q6 43 5.6 42.2Z" fill="#835530"></path><path d="M14 13H39L41.6 41.2Q41.8 43 40 43H14.5Z" fill="#A8743F"></path><path d="M14 13H39.1L39.3 15.6H14.1Z" fill="#8E5B2E"></path><path d="M11 4H38Q39.6 4 40.3 5.4L43 10.9Q43.6 12.6 41.8 12.6H16.3Q13.6 12.6 13.1 10.3Z" fill="#B98449"></path><path d="M21.5 29.5h12M29.2 25.2l4.3 4.3-4.3 4.3" fill="none" stroke="#EBB021" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   var db=null;
   try{db=window.supabase.createClient('https://zzmjuvggqgxohhuctyie.supabase.co','sb_publishable_N-6G7b-oYGbx6ly-ofa4AQ_3qDAAacs');}catch(e){}
   var $=function(id){return document.getElementById(id)};
   var PHONE='06 19 56 60 74';
-  function msg(t,ok){var m=$('r-msg');m.style.display='block';m.style.color=ok?'#3C683C':'#9E3732';m.textContent=t;}
+  function msg(t,ok){var m=$('r-msg');m.style.display='block';m.style.color=ok?'#EFE4CF':'#EBB021';m.textContent=t;}
   function parisISO(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());}
   function fillDates(){
     var sel=$('r-date'),iso=parisISO(),d=new Date(iso+'T12:00:00Z'),n=0;
@@ -361,26 +289,24 @@ section{scroll-margin-top:84px}
   $('r-date').addEventListener('change',loadSlots);$('r-nb').addEventListener('change',loadSlots);
   $('r-btn').addEventListener('click',submit);
   loadSlots();
-  var nav=$('topnav');function sc(){nav.classList.toggle('scrolled',window.scrollY>40)}
-  window.addEventListener('scroll',sc,{passive:true});sc();
 
-  /* Animations */
+
+  /* Parallaxe et apparitions */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var rvs=document.querySelectorAll('.rv');
+  var q=function(sel){return [].slice.call(document.querySelectorAll(sel))};
+  q('h2, .cgrid>div, #histoire p, section [aria-label]').forEach(function(el){if(!el.closest('#reserver form'))el.classList.add('rv')});
+  q('section img').forEach(function(img){var f=img.parentElement;if(f&&f.tagName==='DIV'&&!f.closest('.cgrid')){f.classList.add('plx');f.dataset.speed=f.closest('.hcol')?'.06':'.09';}});
+  q('section svg[aria-hidden]').forEach(function(sv,i){sv.classList.add('plx');sv.dataset.speed=String([.16,-.1,.22,-.14,.12][i%5]);});
+  var b15=document.querySelector('.big15');if(b15){b15.classList.add('plx');b15.dataset.speed='-.12';}
   if('IntersectionObserver' in window&&!reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');setTimeout(function(){t.classList.add('done')},1300);io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-    rvs.forEach(function(el,i){var p=el.parentElement,idx=Array.prototype.indexOf.call(p.children,el);el.style.transitionDelay=(Math.min(idx,4)*90)+'ms';io.observe(el);});
-  }else{rvs.forEach(function(el){el.classList.add('in')});}
-  var plx=[].slice.call(document.querySelectorAll('.plx')),tick=false,st=$('sticker'),res=$('reserver');
-  function frame(){
-    tick=false;var vh=window.innerHeight;
-    if(!reduce)plx.forEach(function(el){var r=el.getBoundingClientRect(),c=r.top+r.height/2-vh/2,sp=+el.dataset.speed||0;
-      if(r.bottom<-200||r.top>vh+200)return;
-      el.style.transform='translate3d(0,'+(el.closest('header')?window.scrollY*sp:c*-sp).toFixed(1)+'px,0)'+(el.classList.contains('rv')&&!el.classList.contains('in')?' translateY(44px)':'');});
-    var rr=res.getBoundingClientRect();st.classList.toggle('off',window.innerWidth<1000&&rr.top<vh*0.6&&rr.bottom>vh*0.4);
-  }
-  function onScroll(){if(!tick){tick=true;requestAnimationFrame(frame);}}
-  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);frame();
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    q('.rv').forEach(function(el){var p=el.parentElement,idx=Array.prototype.indexOf.call(p.children,el);el.style.transitionDelay=(Math.min(idx,4)*90)+'ms';io.observe(el);});
+  }else{q('.rv').forEach(function(el){el.classList.add('in')});}
+  var plx=q('.plx');
+  function para(){if(reduce)return;var vh=window.innerHeight;plx.forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<-300||r.top>vh+300)return;var c=r.top+r.height/2-vh/2;el.style.translate='0 '+(c*-(+el.dataset.speed||0)).toFixed(1)+'px';});}
+  var st=$('sticker'),res=$('reserver'),tick=false;
+  function frame(){tick=false;para();var vh=window.innerHeight,rr=res.getBoundingClientRect();st.classList.toggle('off',window.innerWidth<1000&&rr.top<vh*0.6&&rr.bottom>vh*0.4);}
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame);}},{passive:true});frame();
 })();
 </script>
 </body>
