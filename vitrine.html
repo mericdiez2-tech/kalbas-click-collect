@@ -28,6 +28,15 @@ a{color:#1B1E18}a:hover{color:#8E1F2A}
 @keyframes kpop{0%,86%,100%{transform:scale(1)}90%{transform:scale(1.14) rotate(-6deg)}94%{transform:scale(.96) rotate(4deg)}}
 .sticker{animation:kpop 5s ease-in-out infinite}.sticker .ring{animation:kspin 14s linear infinite}
 @media (prefers-reduced-motion: reduce){.sticker,.sticker .ring{animation:none}}
+.hs{opacity:0;animation:kfade 18s linear infinite both}
+.hs:nth-of-type(1){animation-delay:-1s}.hs:nth-of-type(2){animation-delay:5s}.hs:nth-of-type(3){animation-delay:11s}
+@keyframes kfade{0%{opacity:0;transform:scale(1.08)}6%{opacity:1}33%{opacity:1}39%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.hdots span{width:34px;height:4px;background:rgba(239,228,207,.4);position:relative;overflow:hidden}
+.hdots span::after{content:"";position:absolute;inset:0;background:#EFE4CF;transform:scaleX(0);transform-origin:left;animation:kdot 18s linear infinite both}
+.hdots span:nth-child(1)::after{animation-delay:-1s}.hdots span:nth-child(2)::after{animation-delay:5s}.hdots span:nth-child(3)::after{animation-delay:11s}
+@keyframes kdot{0%{transform:scaleX(0)}33%{transform:scaleX(1)}34%,100%{transform:scaleX(0)}}
+@media (prefers-reduced-motion: reduce){.hs{animation:none}.hs:first-of-type{opacity:1}.hdots{display:none!important}}
+
 </style>
 <style>
 .sticker.off{opacity:0;pointer-events:none;transform:scale(.6)}
@@ -36,7 +45,7 @@ html.js .rv.in{opacity:1;transform:none}
 .plx{will-change:transform}
 @media (prefers-reduced-motion: reduce){html.js .rv{opacity:1;transform:none;transition:none}}
 @media(max-width:720px){
-.topnav,.hbtns{display:none!important}.hcol{height:440px!important}
+.topnav,.hbtns{display:none!important}.hslides{height:62vh!important;min-height:380px!important}.hcard{margin-top:-90px!important;margin-left:-20px!important;margin-right:-20px!important;padding:30px 24px 34px!important}.hdots{bottom:110px!important;right:20px!important}
 header img{width:80px!important;height:80px!important}
 .cgrid{grid-template-columns:1fr!important}.cgrid>div{grid-column:auto!important}
 .cgrid>div>div:first-child{height:auto!important}.cgrid>div>div:first-child img{height:auto!important;max-height:300px}
@@ -56,24 +65,22 @@ h1{font-size:48px!important}h2{font-size:38px!important}
 <div class="hbtns" style="display:flex;gap:12px;flex-wrap:wrap"><a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;border:2px solid #1B1E18;color:#1B1E18">Réserver</a><a href="https://commander.kalbas.fr" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:#EBB021;color:#1B1E18;border-radius:999px;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none">Click &amp; Collect</a></div>
 </header>
 
-<section style="position:relative;isolation:isolate;max-width:1320px;margin:0 auto;padding:40px 40px 110px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:56px;align-items:center">
-
-<div style="position:relative;display:flex;flex-direction:column;gap:30px">
-<p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0">Cuisine créole contemporaine · Châtelet-Les Halles</p>
-<h1 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:clamp(56px,7vw,104px)">Une escale créole au centre de Paris.</h1>
-<p style="font-size:20px;line-height:1.55;margin:0;max-width:480px">Des parfums qui voyagent, des marinades qui prennent leur temps, des épices douces qui réchauffent. À deux pas de Châtelet.</p>
-<div style="display:flex;gap:14px;flex-wrap:wrap"><a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;background:#1B1E18;color:#EFE4CF">Réserver une table</a><a href="https://commander.kalbas.fr" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:#EBB021;color:#1B1E18;border-radius:999px;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none">Click &amp; Collect</a></div>
+<section class="hero2" style="position:relative;isolation:isolate;padding:0 0 100px">
+<div class="hslides" style="position:relative;height:min(80vh,780px);min-height:540px;overflow:hidden;background:#1B1E18">
+<img class="hs" src="vitrine-ambiance1.jpg" alt="Plats Kalbas sur la table" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block">
+<img class="hs" src="vitrine-table.jpg" alt="Une table dressée chez Kalbas, sous la fresque de Jomad" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block">
+<img class="hs" src="vitrine-galerie1.jpg" alt="La salle de Kalbas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,30,24,.0) 55%,rgba(27,30,24,.35))"></div>
+<div style="position:absolute;top:36px;left:40px;z-index:2;transform:rotate(-8deg);background:#1B1E18;color:#EBB021;padding:10px 18px;font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase">Since 2018</div>
+<div class="hdots" style="position:absolute;right:40px;bottom:32px;z-index:2;display:flex;gap:8px"><span></span><span></span><span></span></div>
 </div>
-<div class="hcol" style="position:relative;height:620px">
-<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="270" height="240" style="position:absolute;top:-20px;right:10px"><defs><filter id="wc31270240" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="31"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc31270240)"><path d="M77.4 39.6 Q80.0 50.0 77.2 60.2 Q74.4 70.4 65.4 78.4 Q56.4 86.4 42.6 86.5 Q28.9 86.6 24.3 73.8 Q19.7 61.0 19.9 50.1 Q20.1 39.1 26.6 29.8 Q33.0 20.6 45.3 13.8 Q57.6 7.1 66.2 18.1 Q74.9 29.1 77.4 39.6Z" fill="#D98A2B" opacity=".55"></path><path d="M77.4 39.6 Q80.0 50.0 77.2 60.2 Q74.4 70.4 65.4 78.4 Q56.4 86.4 42.6 86.5 Q28.9 86.6 24.3 73.8 Q19.7 61.0 19.9 50.1 Q20.1 39.1 26.6 29.8 Q33.0 20.6 45.3 13.8 Q57.6 7.1 66.2 18.1 Q74.9 29.1 77.4 39.6Z" fill="#D98A2B" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M77.4 39.6 Q80.0 50.0 77.2 60.2 Q74.4 70.4 65.4 78.4 Q56.4 86.4 42.6 86.5 Q28.9 86.6 24.3 73.8 Q19.7 61.0 19.9 50.1 Q20.1 39.1 26.6 29.8 Q33.0 20.6 45.3 13.8 Q57.6 7.1 66.2 18.1 Q74.9 29.1 77.4 39.6Z" fill="none" stroke="#D98A2B" stroke-width="2.2" opacity=".9"></path></g></svg>
-<svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="150" height="120" style="position:absolute;bottom:110px;left:-10px"><defs><filter id="wc11150120" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc11150120)"><path d="M84.8 36.7 Q88.0 50.0 84.3 62.8 Q80.6 75.7 69.4 85.8 Q58.1 95.9 44.5 89.5 Q30.9 83.1 22.1 73.2 Q13.3 63.3 12.6 49.8 Q12.0 36.2 22.7 28.7 Q33.4 21.3 45.1 16.4 Q56.8 11.5 69.2 17.5 Q81.6 23.5 84.8 36.7Z" fill="#2E4BC6" opacity=".55"></path><path d="M84.8 36.7 Q88.0 50.0 84.3 62.8 Q80.6 75.7 69.4 85.8 Q58.1 95.9 44.5 89.5 Q30.9 83.1 22.1 73.2 Q13.3 63.3 12.6 49.8 Q12.0 36.2 22.7 28.7 Q33.4 21.3 45.1 16.4 Q56.8 11.5 69.2 17.5 Q81.6 23.5 84.8 36.7Z" fill="#2E4BC6" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M84.8 36.7 Q88.0 50.0 84.3 62.8 Q80.6 75.7 69.4 85.8 Q58.1 95.9 44.5 89.5 Q30.9 83.1 22.1 73.2 Q13.3 63.3 12.6 49.8 Q12.0 36.2 22.7 28.7 Q33.4 21.3 45.1 16.4 Q56.8 11.5 69.2 17.5 Q81.6 23.5 84.8 36.7Z" fill="none" stroke="#2E4BC6" stroke-width="2.2" opacity=".9"></path></g></svg><svg aria-hidden="true" viewBox="-10 -10 120 120" preserveAspectRatio="none" width="120" height="100" style="position:absolute;top:10px;left:120px"><defs><filter id="wc5120100" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="5"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter></defs><g filter="url(#wc5120100)"><path d="M88.6 34.9 Q91.1 50.0 87.1 63.9 Q83.2 77.8 70.4 85.7 Q57.7 93.6 42.1 92.1 Q26.5 90.7 17.9 77.7 Q9.4 64.8 7.8 49.4 Q6.2 34.1 20.5 28.9 Q34.9 23.8 45.7 18.0 Q56.6 12.3 71.3 16.1 Q86.0 19.8 88.6 34.9Z" fill="#C24A2C" opacity=".55"></path><path d="M88.6 34.9 Q91.1 50.0 87.1 63.9 Q83.2 77.8 70.4 85.7 Q57.7 93.6 42.1 92.1 Q26.5 90.7 17.9 77.7 Q9.4 64.8 7.8 49.4 Q6.2 34.1 20.5 28.9 Q34.9 23.8 45.7 18.0 Q56.6 12.3 71.3 16.1 Q86.0 19.8 88.6 34.9Z" fill="#C24A2C" opacity=".7" transform="translate(6 5) scale(.86)"></path><path d="M88.6 34.9 Q91.1 50.0 87.1 63.9 Q83.2 77.8 70.4 85.7 Q57.7 93.6 42.1 92.1 Q26.5 90.7 17.9 77.7 Q9.4 64.8 7.8 49.4 Q6.2 34.1 20.5 28.9 Q34.9 23.8 45.7 18.0 Q56.6 12.3 71.3 16.1 Q86.0 19.8 88.6 34.9Z" fill="none" stroke="#C24A2C" stroke-width="2.2" opacity=".9"></path></g></svg>
-<div style="position:absolute;top:90px;left:20px;width:150px;height:360px;background:#24402B"></div>
-<div style="position:absolute;bottom:30px;right:0;width:210px;height:120px;background:#8E1F2A"></div>
-<div style="position:absolute;top:60px;left:70px;right:60px;bottom:70px;background:#8E1F2A;padding:14px"><img class="photo" src="vitrine-ambiance1.jpg" alt="Plats Kalbas sur la table" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-
-<div style="position:absolute;top:24px;left:0;z-index:2;transform:rotate(-8deg);background:#1B1E18;color:#EBB021;padding:10px 18px;font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase">Since 2018</div>
-<div style="position:absolute;bottom:0;left:0;background:#EFE4CF;padding:14px 18px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px;border:2px solid #1B1E18">Recommandé par le Petit Futé</div>
-
+<div style="max-width:1320px;margin:0 auto;padding:0 40px;position:relative">
+<div class="hcard" style="position:relative;z-index:2;margin-top:-230px;max-width:780px;background:#EFE4CF;padding:44px 48px 48px;display:flex;flex-direction:column;gap:26px">
+<p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0">Cuisine créole contemporaine · Châtelet-Les Halles</p>
+<h1 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:clamp(52px,6.4vw,96px)">Une escale créole au centre de Paris.</h1>
+<p style="font-size:20px;line-height:1.55;margin:0;max-width:520px">Des parfums qui voyagent, des marinades qui prennent leur temps, des épices douces qui réchauffent. À deux pas de Châtelet.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;background:#1B1E18;color:#EFE4CF">Réserver une table</a><a href="https://commander.kalbas.fr" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:#EBB021;color:#1B1E18;border-radius:999px;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none">Click &amp; Collect</a><span style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px;border:2px solid #1B1E18;padding:12px 14px">Recommandé par le Petit Futé</span></div>
+</div>
 </div>
 </section>
 
@@ -301,7 +308,7 @@ h1{font-size:48px!important}h2{font-size:38px!important}
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q=function(sel){return [].slice.call(document.querySelectorAll(sel))};
   q('h2, .cgrid>div, #histoire p, section [aria-label]').forEach(function(el){if(!el.closest('#reserver form'))el.classList.add('rv')});
-  q('section img').forEach(function(img){var f=img.parentElement;if(f&&f.tagName==='DIV'&&!f.closest('.cgrid')){f.classList.add('plx');f.dataset.speed=f.closest('.hcol')?'.06':'.09';}});
+  q('section img').forEach(function(img){var f=img.parentElement;if(f&&f.tagName==='DIV'&&!f.closest('.cgrid')&&!f.closest('.hslides')){f.classList.add('plx');f.dataset.speed=f.closest('.hcol')?'.06':'.09';}});
   q('section svg[aria-hidden]').forEach(function(sv,i){sv.classList.add('plx');sv.dataset.speed=String([.16,-.1,.22,-.14,.12][i%5]);});
   var b15=document.querySelector('.big15');if(b15){b15.classList.add('plx');b15.dataset.speed='-.12';}
   if('IntersectionObserver' in window&&!reduce){
