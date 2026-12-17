@@ -1,8 +1,63 @@
 {
-  "routes": [
-    { "src": "/fr/menu(/.*)?", "has": [{ "type": "host", "value": "kalbas.fr" }], "status": 301, "headers": { "Location": "https://kalbas.fr/#carte" } },
-    { "src": "/fr/commandes(/.*)?", "has": [{ "type": "host", "value": "kalbas.fr" }], "status": 301, "headers": { "Location": "https://commander.kalbas.fr/" } },
-    { "src": "/fr(/.*)?", "has": [{ "type": "host", "value": "kalbas.fr" }], "status": 301, "headers": { "Location": "https://kalbas.fr/" } },
-    { "src": "/", "has": [{ "type": "host", "value": "kalbas.fr" }], "dest": "/vitrine.html" }
-  ]
+ "routes": [
+  {
+   "src": "/fr/menu(/.*)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "status": 301,
+   "headers": {
+    "Location": "https://kalbas.fr/#carte"
+   }
+  },
+  {
+   "src": "/fr/commandes(/.*)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "status": 301,
+   "headers": {
+    "Location": "https://commander.kalbas.fr/"
+   }
+  },
+  {
+   "src": "/fr(/.*)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "status": 301,
+   "headers": {
+    "Location": "https://kalbas.fr/"
+   }
+  },
+  {
+   "src": "/en/?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "dest": "/vitrine-en.html"
+  },
+  {
+   "src": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "dest": "/vitrine.html"
+  }
+ ]
 }
