@@ -351,7 +351,7 @@ html{overflow-x:clip}section.cat,.cards,.card{overflow-x:clip}
       <div class="pane" id="p3" style="display:none">
         <h5 style="margin-top:0">Mode de règlement</h5>
         <div id="pay-choices"></div>
-        <div class="payinfo" id="payinfo" style="display:none">Paiement sécurisé par Yavin, vous serez redirigé vers leur page.</div>
+        <div class="payinfo" id="payinfo" style="display:none">Paiement sécurisé par Yavin, vous serez redirigé vers leur page. Titres-restaurant en ligne : bientôt disponibles.</div>
         <div class="recap" id="recap"></div>
         <div class="err" id="s3err" role="alert"></div>
       </div>
@@ -857,7 +857,7 @@ function pickSlot(v) {
 function setCut(v) { cutlery = v; paintPickup(); }
 function paintPay() {
   let h = '';
-  if (settings.yavin_online_enabled) h += `<button class="opt ${payMode === 'online' ? 'on' : ''}" onclick="payMode='online';paintPay();showStepLabel()"><i></i><span><b style="display:block">Payer en ligne</b><small style="font-size:16px">CB ou carte titre-restaurant</small></span></button>`;
+  if (settings.yavin_online_enabled) h += `<button class="opt ${payMode === 'online' ? 'on' : ''}" onclick="payMode='online';paintPay();showStepLabel()"><i></i><span><b style="display:block">Payer en ligne</b><small style="font-size:16px">Carte bancaire · titre-restaurant bientôt</small></span></button>`;
   h += `<button class="opt ${payMode === 'counter' ? 'on' : ''}" onclick="payMode='counter';paintPay();showStepLabel()"><i></i><span><b style="display:block">Payer au retrait</b><small style="font-size:16px">CB, espèces ou titre-restaurant au comptoir</small></span></button>`;
   if (!settings.yavin_online_enabled) h += `<div class="opt soon" aria-disabled="true"><i></i><span><b style="display:block">Payer en ligne <em class="soon-tag">Bientôt</em></b><small style="font-size:16px">Le paiement par carte en ligne arrive très bientôt.</small></span></div>`;
   document.getElementById('pay-choices').innerHTML = h;
@@ -972,7 +972,7 @@ const LEGAL_CONTENT = {
     <div class="legal-block"><h4>Conservation et droits</h4><div>Vos données ne sont jamais revendues à des tiers. Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos informations en contactant l'établissement au 2 Passage des Lingères, 75001 Paris ou au +33 6 19 56 60 74.</div></div>` },
   cgv: { title: 'Conditions de service — Click & Collect', html: `
     <div class="legal-block"><h4>Commandes et retrait</h4><div>Les commandes sont préparées à la minute pour le jour et le créneau horaire sélectionnés (du mardi au samedi, midi et soir) au comptoir Kalbas · Click &amp; Collect - Paris les Halles, 2 Passage des Lingères, 75001 Paris.</div></div>
-    <div class="legal-block"><h4>Tarifs et règlement</h4><div>Les prix sont indiqués en euros TTC. Le règlement s'effectue sur place lors du retrait (Carte Bancaire, Titres-Restaurant, Espèces) ou en ligne par CB / carte Titre-Restaurant selon l'option choisie.</div></div>` }
+    <div class="legal-block"><h4>Tarifs et règlement</h4><div>Les prix sont indiqués en euros TTC. Le règlement s'effectue sur place lors du retrait (Carte Bancaire, Titres-Restaurant, Espèces) ou en ligne par Carte Bancaire (le paiement en ligne par carte Titre-Restaurant arrive prochainement).</div></div>` }
 };
 function openLegal(section) {
   const it = LEGAL_CONTENT[section] || LEGAL_CONTENT.mentions;
