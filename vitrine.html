@@ -40,12 +40,19 @@ a{color:#1B1E18}a:hover{color:#8E1F2A}
 </style>
 <style>
 .sticker.off{opacity:0;pointer-events:none;transform:scale(.6)}
+html{scroll-padding-top:110px}
+header.top{position:fixed!important;transition:background-color .35s,color .35s,box-shadow .35s}
+header.top .topin{transition:padding .35s}header.top img{transition:width .35s,height .35s}
+header.top.scrolled{background:#EFE4CF;color:#1B1E18!important;box-shadow:0 1px 0 rgba(27,30,24,.18)}
+header.top.scrolled .topin{padding-top:10px!important;padding-bottom:10px!important}
+header.top.scrolled img{width:70px!important;height:70px!important}
+
 html.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 html.js .rv.in{opacity:1;transform:none}
 .plx{will-change:transform}
 @media (prefers-reduced-motion: reduce){html.js .rv{opacity:1;transform:none;transition:none}}
 @media(max-width:720px){
-.topnav,.hbtns{display:none!important}.hslides{height:62vh!important;min-height:380px!important}.htitle>div{padding:0 20px 44px!important}.hdots{bottom:18px!important;right:20px!important}.hbar{padding:30px 20px 0!important}.since{font-size:14px!important;padding:6px 10px!important}
+.topnav,.hbtns{display:none!important}.hslides{height:86vh!important;min-height:560px!important}header.top img{width:84px!important;height:84px!important}header.top.scrolled img{width:56px!important;height:56px!important}.topin{padding:14px 20px!important}.htitle>div{padding:0 20px 44px!important}.hdots{bottom:18px!important;right:20px!important}.hbar{padding:30px 20px 0!important}.since{font-size:14px!important;padding:6px 10px!important}
 header img{width:80px!important;height:80px!important}
 .cgrid{grid-template-columns:1fr!important}.cgrid>div{grid-column:auto!important}
 .cgrid>div>div:first-child{height:auto!important}.cgrid>div>div:first-child img{height:auto!important;max-height:300px}
@@ -59,28 +66,26 @@ h1{font-size:48px!important}h2{font-size:38px!important}
 <body>
 <div style="background:#EFE4CF;color:#1B1E18;font-family:Archivo,sans-serif;overflow:hidden">
 
-<header style="max-width:1320px;margin:0 auto;padding:28px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
-<a href="#" style="display:flex;align-items:center;gap:14px;text-decoration:none"><img src="logo.svg" alt="Kalbas" width="109" height="109" style="display:block;width:109px;height:109px"><span style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:10px;line-height:1.6">Cuisine créole<br>Châtelet-Les Halles</span></a>
-<span class="since" style="display:inline-block;transform:rotate(-8deg);background:#1B1E18;color:#EBB021;padding:8px 14px;font-family:Anton,Impact,sans-serif;font-size:18px;letter-spacing:.08em;text-transform:uppercase">Since 2018</span>
-<nav class="topnav" style="display:flex;flex-wrap:wrap;gap:30px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:12px"><a href="#histoire" style="text-decoration:none">Notre histoire</a><a href="#carte" style="text-decoration:none">La carte</a><a href="#infos" style="text-decoration:none">Infos pratiques</a></nav>
-<div class="hbtns" style="display:flex;gap:12px;flex-wrap:wrap"><a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;border:2px solid #1B1E18;color:#1B1E18">Réserver</a><a href="https://commander.kalbas.fr" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:#EBB021;color:#1B1E18;border-radius:999px;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none">Click &amp; Collect</a></div>
+<header class="top" style="position:absolute;top:0;left:0;right:0;z-index:20;color:#EFE4CF">
+<div class="topin" style="max-width:1320px;margin:0 auto;padding:22px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+<a href="#" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit"><img src="logo.svg" alt="Kalbas" width="109" height="109" style="display:block;width:109px;height:109px"><span style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:10px;line-height:1.6">Cuisine créole<br>Châtelet-Les Halles</span></a>
+<nav class="topnav" style="display:flex;flex-wrap:wrap;gap:30px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:12px"><a href="#histoire" style="text-decoration:none;color:inherit">Notre histoire</a><a href="#carte" style="text-decoration:none;color:inherit">La carte</a><a href="#infos" style="text-decoration:none;color:inherit">Infos pratiques</a></nav>
+<div class="hbtns" style="display:flex;gap:12px;flex-wrap:wrap"><a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;border:2px solid currentColor;color:inherit">Réserver</a><a href="https://commander.kalbas.fr" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:#EBB021;color:#1B1E18;border-radius:999px;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none">Click &amp; Collect</a></div>
+</div>
 </header>
 
-<section class="hero2" style="position:relative;isolation:isolate;padding:0 0 90px">
-<div class="hslides" style="position:relative;height:min(80vh,780px);min-height:540px;overflow:hidden;background:#1B1E18">
+<section class="hero2" style="position:relative;isolation:isolate;padding:0">
+<div class="hslides" style="position:relative;height:min(94vh,920px);min-height:640px;overflow:hidden;background:#1B1E18">
 <img class="hs" src="vitrine-ambiance1.jpg" alt="Plats Kalbas sur la table" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block">
 <img class="hs" src="vitrine-table.jpg" alt="Une table dressée chez Kalbas, sous la fresque de Jomad" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block">
 <img class="hs" src="vitrine-galerie1.jpg" alt="La salle de Kalbas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
-<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,30,24,.62) 0%,rgba(27,30,24,.25) 55%,rgba(27,30,24,0) 80%),linear-gradient(180deg,rgba(27,30,24,0) 30%,rgba(27,30,24,.72))"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,30,24,.5) 0%,rgba(27,30,24,0) 24%),linear-gradient(90deg,rgba(27,30,24,.62) 0%,rgba(27,30,24,.25) 55%,rgba(27,30,24,0) 80%),linear-gradient(180deg,rgba(27,30,24,0) 30%,rgba(27,30,24,.72))"></div>
 <div class="htitle" style="position:absolute;left:0;right:0;bottom:0;z-index:2"><div style="max-width:1320px;margin:0 auto;padding:0 40px 64px;display:flex;flex-direction:column;gap:22px;color:#EFE4CF">
 <p style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#EBB021">Cuisine créole contemporaine · Châtelet-Les Halles</p>
 <h1 style="font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;font-size:clamp(48px,6.6vw,104px);max-width:960px;text-shadow:0 2px 30px rgba(0,0,0,.25)">Une escale caribéenne au centre de Paris.</h1>
+<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px"><a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;background:#EFE4CF;color:#1B1E18">Réserver une table</a><a href="https://commander.kalbas.fr" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:#EBB021;color:#1B1E18;border-radius:999px;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none">Click &amp; Collect</a><a href="https://www.petitfute.com/v17231-17295-paris-75001/c1165-restaurants/c1031-cuisines-du-monde/c1034-cuisine-ameriques-caraibes/c1397-restaurant-caribeen/2141977-kalbas.html" target="_blank" rel="noopener" style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px;border:2px solid #EFE4CF;padding:12px 14px;text-decoration:none;color:#EFE4CF">Recommandé par le Petit Futé ↗</a></div>
 </div></div>
 <div class="hdots" style="position:absolute;right:40px;bottom:32px;z-index:2;display:flex;gap:8px"><span></span><span></span><span></span></div>
-</div>
-<div class="hbar" style="max-width:1320px;margin:0 auto;padding:44px 40px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px">
-<p style="font-size:20px;line-height:1.55;margin:0;max-width:560px">Des parfums qui voyagent, des marinades qui prennent leur temps, des épices douces qui réchauffent. À deux pas de Châtelet.</p>
-<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a href="#reserver" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:0;background:#1B1E18;color:#EFE4CF">Réserver une table</a><a href="https://commander.kalbas.fr" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:#EBB021;color:#1B1E18;border-radius:999px;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none">Click &amp; Collect</a><a href="https://www.petitfute.com/v17231-17295-paris-75001/c1165-restaurants/c1031-cuisines-du-monde/c1034-cuisine-ameriques-caraibes/c1397-restaurant-caribeen/2141977-kalbas.html" target="_blank" rel="noopener" style="font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-size:11px;border:2px solid #1B1E18;padding:12px 14px;text-decoration:none;color:inherit">Recommandé par le Petit Futé ↗</a></div>
 </div>
 </section>
 
@@ -316,7 +321,8 @@ h1{font-size:48px!important}h2{font-size:38px!important}
   var plx=q('.plx');
   function para(){if(reduce)return;var vh=window.innerHeight;plx.forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<-300||r.top>vh+300)return;var c=r.top+r.height/2-vh/2;el.style.translate='0 '+(c*-(+el.dataset.speed||0)).toFixed(1)+'px';});}
   var st=$('sticker'),res=$('reserver'),tick=false;
-  function frame(){tick=false;para();var vh=window.innerHeight,rr=res.getBoundingClientRect();st.classList.toggle('off',window.innerWidth<1000&&rr.top<vh*0.6&&rr.bottom>vh*0.4);}
+  var hd=document.querySelector('header.top');
+  function frame(){tick=false;para();if(hd)hd.classList.toggle('scrolled',window.scrollY>40);var vh=window.innerHeight,rr=res.getBoundingClientRect();st.classList.toggle('off',window.innerWidth<1000&&rr.top<vh*0.6&&rr.bottom>vh*0.4);}
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame);}},{passive:true});frame();
 })();
 </script>
