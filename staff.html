@@ -217,6 +217,17 @@ dialog::backdrop{background:#1B1E18aa}
 
 <div id="toast" class="hide" role="status"></div>
 
+<dialog id="lockdlg">
+  <form id="lockf">
+    <h2 style="margin-top:0" class="anton">Caisse du jour</h2>
+    <div class="muted">Entrez le mot de passe staff pour voir la caisse.</div>
+    <label for="lockpw">Mot de passe</label>
+    <input id="lockpw" type="password" autocomplete="current-password" required>
+    <p id="lockerr" role="alert" style="color:var(--rouge);min-height:20px;margin:10px 0 0;font-size:15px"></p>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sec" onclick="$('lockdlg').close()">Annuler</button><button class="btn y" id="lockgo">Ouvrir la caisse</button></div>
+  </form>
+</dialog>
+
 <dialog id="dlg">
   <form id="f">
     <h2 style="margin-top:0" class="anton" id="ft">Produit</h2>
@@ -291,14 +302,29 @@ function start(){
 }
 
 /* Onglets */
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+/* Verrou de la caisse : même mot de passe que la connexion staff, se referme après 10 min */
+st.cashUntil=0;
+function openTab(t){const b=document.querySelector('.tabs button[data-t="'+t+'"]');if(b)showTab(b)}
+$('lockf').onsubmit=async e=>{
+  e.preventDefault();$('lockgo').disabled=true;$('lockerr').textContent='';
+  const {data:u}=await sb.auth.getUser();
+  const {error}=await sb.auth.signInWithPassword({email:u&&u.user?u.user.email:'',password:$('lockpw').value});
+  $('lockgo').disabled=false;$('lockpw').value='';
+  if(error)return $('lockerr').textContent='Mot de passe incorrect.';
+  st.cashUntil=Date.now()+10*6e4;$('lockdlg').close();openTab('hist');
+};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b));
+function showTab(b){
+  if(b.dataset.t==='hist'&&Date.now()>st.cashUntil){$('lockerr').textContent='';$('lockdlg').showModal();setTimeout(()=>$('lockpw').focus(),50);return}
+  if(b.dataset.t!=='hist')st.cashUntil=Math.min(st.cashUntil,Date.now()+60e3);
   st.tab=b.dataset.t;
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   ['orders','resa','hist','menu','settings'].forEach(t=>$(t).classList.toggle('hide',t!==st.tab));
   if(st.tab==='hist')loadHist();
   if(st.tab==='resa')loadResa();
   render(true);
-});
+}
+setInterval(()=>{if(st.tab==='hist'&&Date.now()>st.cashUntil){$('hlist').innerHTML='';$('hsum').innerHTML='';openTab('orders');toast('Caisse refermée.')}},15000);
 
 /* Données */
 async function refresh(){
