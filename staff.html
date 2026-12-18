@@ -4,112 +4,178 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Staff · Kalbas'</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1B1E18">
+<title>Staff · Kalbas</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#F7F5F0;--card:#fff;--ink:#14221B;--mut:#5A655F;--line:#E2DBD0;--forest:#132A20;--acc:#E16E41;--accd:#C6572B;--ok:#197A43;--bad:#C32F25;--warn:#9A6700}
+:root{--noir:#1B1E18;--noir2:#262A22;--creme:#F4EAD2;--creme2:#EDE0C4;--sable:#E1CDA7;--jaune:#EBB021;--rouge:#B23A30;--vert:#2F6B3A;--rose:#D9827A;--mut:#6B6658;--line:#D9CCB0}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.4 'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.4 'Barlow',system-ui,sans-serif;background:var(--creme);color:var(--noir)}
 button{font:inherit;cursor:pointer}
-h2,h3{margin:18px 0 8px}
-a{color:var(--accd)}
+a{color:inherit}
 .hide{display:none!important}
-.muted{color:var(--mut);font-size:13px}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}
-input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;transition:.15s}
-.btn:hover{background:var(--accd)}
-.btn.sec{background:#fff;color:var(--forest);border:1px solid var(--line)}
-.btn.danger{background:#fff;color:var(--bad);border:1px solid #F2C6C3}
-.btn.danger:hover{background:#FDF2F2}
+.muted{color:var(--mut);font-size:15px}
+.cond{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+label{display:block;font:700 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:13px;border:2px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--noir)}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.btn{background:var(--noir);color:var(--creme);border:0;border-radius:12px;padding:14px 18px;font:700 17px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;min-height:52px}
+.btn.y{background:var(--jaune);color:var(--noir)}
+.btn.g{background:var(--vert);color:#fff}
+.btn.sec{background:transparent;color:var(--noir);border:2px solid var(--noir)}
+.btn.ghost{background:transparent;color:var(--mut);border:0;min-height:44px;padding:10px 12px;font-size:15px}
+.btn.danger{background:#fff;color:var(--rouge);border:2px solid var(--rouge)}
+.btn.big{width:100%;font-size:22px;min-height:64px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-#login{min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--forest)}
-.box{background:var(--bg);border-radius:16px;padding:28px 24px;width:100%;max-width:380px}
-.box h1{margin:0 0 4px;font-size:24px}
-.box .btn{width:100%;margin-top:18px;padding:14px}
+/* Connexion + démarrage */
+#login,#startgate{min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--noir)}
+#startgate{position:fixed;inset:0;z-index:50;text-align:center;color:var(--creme)}
+#startgate h1{font-size:64px;margin:0 0 6px;color:var(--jaune)}
+#startgate p{max-width:440px;margin:0 auto 26px;font-size:19px;color:var(--creme2)}
+#startgate .btn{font-size:24px;min-height:76px;padding:0 40px}
+.box{background:var(--creme);border-radius:18px;padding:30px 26px;width:100%;max-width:400px}
+.box h1{margin:0 0 4px;font-size:40px}
+.box .btn{width:100%;margin-top:20px}
 .pw{position:relative}
 .pw button{position:absolute;right:6px;top:6px;bottom:6px;border:0;background:none;color:var(--mut);font-weight:700;padding:0 10px}
-#err{color:var(--bad);font-size:13px;min-height:18px;margin:10px 0 0}
-header{position:sticky;top:0;z-index:5;background:var(--forest);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-header b{font-size:18px}
-.bar{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid #ffffff55;background:none;color:#fff;border-radius:99px;padding:7px 13px;font-weight:700;font-size:13px}
-.chip.on{background:var(--ok);border-color:var(--ok)}
-.chip.bad{background:var(--bad);border-color:var(--bad)}
-.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{border:0;background:none;padding:14px 18px;font-weight:700;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
-.tabs button.on{color:var(--forest);border-color:var(--acc)}
-.tabs i{font-style:normal;background:var(--acc);color:#fff;border-radius:99px;padding:1px 8px;margin-left:4px;font-size:12px}
+#err{color:var(--rouge);font-size:15px;min-height:20px;margin:10px 0 0}
+/* Barre du haut */
+header{position:sticky;top:0;z-index:10;background:var(--noir);color:var(--creme);padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .logo{font-size:30px;color:var(--jaune);line-height:1}
+header .clock{font-size:30px;margin-left:4px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--creme2)}
+.live i{width:10px;height:10px;border-radius:50%;background:#5BBE6A;box-shadow:0 0 0 0 #5BBE6A88;animation:pulse 2s infinite}
+.live.off i{background:var(--rouge);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #5BBE6A00}100%{box-shadow:0 0 0 0 #5BBE6A00}}
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:2px solid #ffffff44;background:none;color:var(--creme);border-radius:99px;padding:9px 16px;font:700 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.pill.ok{background:var(--vert);border-color:var(--vert);color:#fff}
+.pill.bad{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.pill.warn{background:var(--jaune);border-color:var(--jaune);color:var(--noir)}
+/* Onglets */
+.tabs{display:flex;background:var(--noir2);overflow-x:auto;position:sticky;top:64px;z-index:9}
+.tabs button{border:0;background:none;padding:15px 20px;font:700 17px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#CFC6B0;border-bottom:4px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--jaune);border-color:var(--jaune)}
+.tabs i{font-style:normal;background:var(--jaune);color:var(--noir);border-radius:99px;padding:1px 9px;margin-left:6px;font-size:14px}
 .tabs i:empty{display:none}
-section{max-width:1200px;margin:0 auto;padding:6px 14px 40px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;align-items:start}
-.col h3 i{font-style:normal;color:var(--mut);font-weight:500}
-.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:12px;padding:14px;margin-bottom:12px;display:grid;gap:8px}
-.card.preparing{border-left-color:var(--warn)}
-.card.ready{border-left-color:var(--ok)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.slot{font-size:22px;letter-spacing:-.02em}
-.card ul{margin:0;padding:0;list-style:none}
-.card li{font-size:16px;padding:4px 0;border-bottom:1px dashed #F0ECE3}
+section{max-width:1400px;margin:0 auto;padding:16px 16px 60px}
+/* Résumé */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:14px;padding:14px 16px;border:2px solid var(--line)}
+.kpi b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:36px;line-height:1.05}
+.kpi span{font:700 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.kpi.hot{background:var(--jaune);border-color:var(--jaune)}
+.kpi.hot span{color:var(--noir)}
+/* Colonnes de commandes */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:980px){.cols{grid-template-columns:1fr}}
+.col{background:var(--creme2);border-radius:16px;padding:12px}
+.colh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 6px 10px}
+.colh h2{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.01em}
+.colh .n{font-family:Anton,Impact,sans-serif;font-size:30px}
+.colh p{margin:2px 0 0;font-size:15px;color:var(--mut)}
+.col.c-new{border-top:8px solid var(--jaune)}
+.col.c-preparing{border-top:8px solid var(--rose)}
+.col.c-ready{border-top:8px solid var(--vert)}
+.empty{padding:22px 10px;text-align:center;color:var(--mut);font-size:16px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;display:grid;gap:10px;box-shadow:0 1px 0 #0000000d}
+.card.fresh{animation:flash 1.2s ease 3}
+@keyframes flash{50%{box-shadow:0 0 0 6px var(--jaune)}}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.slot b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;line-height:.95}
+.slot span{font:700 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.eta{font:700 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;border-radius:8px;padding:5px 9px;background:var(--creme2);white-space:nowrap}
+.eta.late{background:var(--rouge);color:#fff}
+.eta.soon{background:var(--jaune)}
+.who{font-size:18px}
+.who b{font-family:'Barlow Condensed',sans-serif;font-size:20px;letter-spacing:.04em}
+.card ul{margin:0;padding:0;list-style:none;border-top:2px solid var(--creme2);border-bottom:2px solid var(--creme2)}
+.card li{font-size:20px;font-weight:600;padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
 .card li:last-child{border-bottom:0}
-.card li small{display:block;color:var(--mut);font-size:13px;margin-left:28px}
-.qty-hi{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:0 6px;margin-right:4px;font-size:14px}
-.note-box{background:#FFF8E6;border:1px solid #F2D58A;color:#5C3D00;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:700}
-.b{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
-.b.ok{background:#E3F4EA;color:var(--ok)}
-.b.due{background:#FFF1D6;color:var(--warn)}
-.b.wait{background:#EEE;color:var(--mut)}
-.row .btn{margin-left:6px}
-.hrow,.prod{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card li .q{flex-shrink:0;min-width:40px;height:34px;border-radius:8px;background:var(--noir);color:var(--creme);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px}
+.card li .q.multi{background:var(--rouge)}
+.card li small{display:block;color:var(--mut);font-size:16px;font-weight:500}
+.note{background:#FFF3C8;border:2px solid var(--jaune);border-radius:10px;padding:10px 12px;font-size:17px;font-weight:700}
+.payb{display:inline-block;font:700 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;border-radius:8px;padding:6px 10px}
+.payb.ok{background:#DDEFE0;color:var(--vert)}
+.payb.due{background:#FCE2DD;color:var(--rouge)}
+.payb.wait{background:#EEE;color:var(--mut)}
+.cfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cfoot .tot{font-family:Anton,Impact,sans-serif;font-size:28px;white-space:nowrap}
+.payb{white-space:nowrap}
+.eta:empty{display:none}
+.waitbox{margin-top:18px;background:#fff;border:2px dashed var(--line);border-radius:16px;padding:14px}
+.waitbox h3{margin:0 0 4px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px}
+.waitbox .cols{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+/* Listes */
+.filters{display:grid;grid-template-columns:220px 1fr;gap:10px;margin:0 0 14px}
+@media (max-width:700px){.filters{grid-template-columns:1fr}}
+.hrow,.prod{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:14px;border:2px solid transparent}
 .hrow .r,.prod .act{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.filters{display:grid;grid-template-columns:200px 1fr;gap:10px;margin:14px 0 4px}
-.zbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 14px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
-.zbox b{color:var(--forest)}
-.sw{position:relative;display:inline-block;width:52px;height:30px;margin:0}
+.ptitle{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;margin:22px 0 10px}
+.sw{position:relative;display:inline-block;width:60px;height:34px;margin:0}
 .sw input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:1}
 .sw span{position:absolute;inset:0;background:#C9C3B8;border-radius:99px;transition:.15s}
-.sw span:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.15s}
-.sw input:checked+span{background:var(--ok)}
-.sw input:checked+span:after{transform:translateX(22px)}
-.set{max-width:420px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 16px 16px}
-.set .ck,#dlg .ck{display:flex;align-items:center;gap:8px;font-weight:500}
-.ck input{width:auto}
-dialog{border:0;border-radius:16px;padding:20px;width:min(480px,94vw);background:var(--bg)}
-dialog::backdrop{background:#132A2299}
+.sw span:after{content:"";position:absolute;left:3px;top:3px;width:28px;height:28px;background:#fff;border-radius:50%;transition:.15s}
+.sw input:checked+span{background:var(--vert)}
+.sw input:checked+span:after{transform:translateX(26px)}
+.prod.off{opacity:.6}
+.set{max-width:520px;background:#fff;border-radius:14px;padding:8px 20px 20px}
+.ck{display:flex!important;align-items:center;gap:10px;font:500 17px 'Barlow',sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+.ck input{width:24px;height:24px}
+.help{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px;border-left:8px solid var(--jaune)}
+.help b{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em}
+dialog{border:0;border-radius:18px;padding:22px;width:min(520px,94vw);background:var(--creme)}
+dialog::backdrop{background:#1B1E18aa}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--noir);color:var(--creme);padding:14px 20px;border-radius:12px;font-weight:700;z-index:60}
+@media (max-width:700px){.tabs{position:static}header{position:static}}
+@media (prefers-reduced-motion: reduce){.card.fresh,.live i{animation:none}}
 </style>
 </head>
 <body>
 
 <main id="login" class="hide">
   <form class="box" id="lf">
-    <h1>Kalbas' · Staff</h1>
+    <h1 class="anton">Kalbas · Staff</h1>
     <div class="muted">Connectez-vous pour gérer les commandes.</div>
     <label for="em">E-mail</label>
     <input id="em" type="email" autocomplete="username" required>
     <label for="pw">Mot de passe</label>
     <div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="eye">Afficher</button></div>
     <p id="err" role="alert"></p>
-    <button class="btn" id="go">Se connecter</button>
+    <button class="btn y" id="go">Se connecter</button>
   </form>
 </main>
 
+<div id="startgate" class="hide">
+  <div>
+    <h1 class="anton">Prêt pour le service ?</h1>
+    <p>Touchez le bouton pour activer la sonnerie des nouvelles commandes et garder l'écran allumé. Laissez cette page ouverte au premier plan.</p>
+    <button class="btn y" id="gobtn">Démarrer le service</button>
+  </div>
+</div>
+
 <div id="app" class="hide">
   <header>
-    <b>Kalbas' · Staff</b>
-    <div class="bar">
-      <button id="bp" class="chip" onclick="tog('is_paused')"></button>
-      <button id="bo" class="chip" onclick="tog('yavin_online_enabled')"></button>
-      <button id="bs" class="chip" onclick="sound()"></button>
-      <button class="chip" onclick="out()">Se déconnecter</button>
+    <span class="logo anton">KALBAS</span>
+    <span class="clock anton" id="clock"></span>
+    <span class="live" id="live"><i></i><span>En direct</span></span>
+    <div class="hbtns">
+      <button id="bp" class="pill" onclick="tog('is_paused')"></button>
+      <button id="bs" class="pill" onclick="sound()"></button>
+      <button class="pill" onclick="out()">Quitter</button>
     </div>
   </header>
   <nav class="tabs">
     <button data-t="orders" class="on">Commandes <i id="cnt"></i></button>
     <button data-t="resa">Réservations <i id="rcnt"></i></button>
-    <button data-t="hist">Historique</button>
-    <button data-t="menu">Carte et réglages</button>
+    <button data-t="hist">Caisse du jour</button>
+    <button data-t="menu">Carte</button>
+    <button data-t="settings">Réglages</button>
   </nav>
   <section id="orders"></section>
   <section id="resa" class="hide">
@@ -118,15 +184,18 @@ dialog::backdrop{background:#132A2299}
   </section>
   <section id="hist" class="hide">
     <div class="filters"><input type="date" id="hd" aria-label="Jour"><input id="hq" placeholder="Rechercher un nom, un téléphone, un numéro" aria-label="Recherche"></div>
-    <div class="zbox" id="hsum"></div>
+    <div class="kpis" id="hsum"></div>
     <div id="hlist"></div>
   </section>
   <section id="menu" class="hide"></section>
+  <section id="settings" class="hide"></section>
 </div>
+
+<div id="toast" class="hide" role="status"></div>
 
 <dialog id="dlg">
   <form id="f">
-    <h2 style="margin-top:0" id="ft">Produit</h2>
+    <h2 style="margin-top:0" class="anton" id="ft">Produit</h2>
     <label for="f_name">Nom</label><input id="f_name" required>
     <label for="f_description">Description</label><textarea id="f_description" rows="3"></textarea>
     <div class="row" style="align-items:flex-start">
@@ -134,14 +203,14 @@ dialog::backdrop{background:#132A2299}
       <div style="flex:1"><label for="f_sort_order">Ordre d'affichage</label><input id="f_sort_order" type="number"></div>
     </div>
     <label for="f_category">Catégorie</label><input id="f_category" list="cats" required><datalist id="cats"></datalist>
-    <label for="f_image">Photo (nom du fichier ou adresse)</label><input id="f_image" placeholder="kalbas_poulet.jpg">
+    <label for="f_image">Photo (nom du fichier ou adresse)</label><input id="f_image" placeholder="kalbas_poulet.webp">
     <label class="ck"><input type="checkbox" id="f_has_drink"> Boisson incluse (menu)</label>
     <label class="ck"><input type="checkbox" id="f_is_kalbas_bowl"> Propose les suppléments (plat ou menu)</label>
-    <div class="row" style="margin-top:18px">
+    <div class="row" style="margin-top:20px">
       <button type="button" class="btn danger hide" id="f_del" onclick="delProd()">Supprimer</button>
       <div style="margin-left:auto;display:flex;gap:8px">
         <button type="button" class="btn sec" onclick="$('dlg').close()">Annuler</button>
-        <button class="btn">Enregistrer</button>
+        <button class="btn y">Enregistrer</button>
       </div>
     </div>
   </form>
@@ -155,10 +224,10 @@ const eur=n=>Number(n||0).toFixed(2).replace('.',',')+' €';
 const hm=d=>new Date(d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const NEXT={new:['preparing','Lancer la préparation'],preparing:['ready','Commande prête'],ready:['done','Remise au client']};
 const LAB={new:'Nouvelle',preparing:'En préparation',ready:'Prête',done:'Remise',cancelled:'Annulée'};
-const st={orders:[],hist:[],products:[],settings:{},known:null,audio:null,sound:true,tab:'orders',on:false,wake:null,alarm:null};
+const st={orders:[],hist:[],products:[],settings:{},known:null,audio:null,el:null,ready:false,sound:true,tab:'orders',on:false,wake:null,alarm:null,fresh:new Set()};
 const awaiting=o=>o.payment_method==='online_cb_tr'&&o.payment_status!=='paid';
 const isNew=o=>o.status==='new'&&!awaiting(o);
-const pay=o=>o.payment_status==='paid'?['ok',o.payment_method==='on_site'?'Encaissé':'Payé en ligne']:awaiting(o)?['wait','Paiement en attente']:['due','À encaisser sur place'];
+const pay=o=>o.payment_status==='paid'?['ok',o.payment_method==='on_site'?'Encaissé':'Payé en ligne']:awaiting(o)?['wait','Paiement en cours…']:['due','À encaisser'];
 
 /* Écran toujours allumé (Wake Lock) */
 async function keepAwake(){
@@ -180,7 +249,7 @@ $('lf').onsubmit=async e=>{
 };
 async function out(){if(st.alarm)clearInterval(st.alarm);await sb.auth.signOut();location.reload()}
 (async()=>{const {data}=await sb.auth.getSession();data.session?start():$('login').classList.remove('hide')})();
-document.addEventListener('click',unlock,{once:true});
+$('gobtn').onclick=()=>{unlock();st.ready=true;$('startgate').classList.add('hide');keepAwake();setTimeout(()=>{beep();toast('Son activé : vous entendrez chaque nouvelle commande.')},150)};
 window.addEventListener('focus',()=>document.title="Staff · Kalbas'");
 
 function start(){
@@ -189,9 +258,11 @@ function start(){
   $('hd').value=new Date().toLocaleDateString('sv-SE');
   $('hd').onchange=loadHist;$('hq').oninput=renderHist;
   $('rd').value=new Date().toLocaleDateString('sv-SE');$('rd').onchange=loadResa;
+  if(!st.ready)$('startgate').classList.remove('hide');
   keepAwake();
   refresh();
-  sb.channel('staff').on('postgres_changes',{event:'*',schema:'public'},refresh).subscribe();
+  tick();setInterval(tick,15000);
+  sb.channel('staff').on('postgres_changes',{event:'*',schema:'public'},refresh).subscribe(s=>{$('live').classList.toggle('off',s!=='SUBSCRIBED');$('live').lastChild.textContent=s==='SUBSCRIBED'?'En direct':'Reconnexion…'});
   setInterval(refresh,20000);
   st.alarm=setInterval(()=>{if(st.orders.some(isNew))beep()},12000);
 }
@@ -200,7 +271,7 @@ function start(){
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   st.tab=b.dataset.t;
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  ['orders','resa','hist','menu'].forEach(t=>$(t).classList.toggle('hide',t!==st.tab));
+  ['orders','resa','hist','menu','settings'].forEach(t=>$(t).classList.toggle('hide',t!==st.tab));
   if(st.tab==='hist')loadHist();
   if(st.tab==='resa')loadResa();
   render(true);
@@ -220,12 +291,12 @@ async function refresh(){
 }
 function render(force){
   const s=st.settings;
-  $('bp').className='chip '+(s.is_paused?'bad':'on');$('bp').textContent=s.is_paused?'Commandes en pause':'Commandes ouvertes';
-  $('bo').className='chip '+(s.yavin_online_enabled?'on':'');$('bo').textContent='Paiement en ligne : '+(s.yavin_online_enabled?'oui':'non');
-  $('bs').textContent=st.sound?'Son activé':'Son coupé';
+  $('bp').className='pill '+(s.is_paused?'bad':'ok');$('bp').textContent=s.is_paused?'⏸ Site en pause':'● Site ouvert';
+  $('bs').className='pill '+(st.sound?'':'warn');$('bs').textContent=st.sound?'🔔 Son activé':'🔕 Son coupé';
   const n=st.orders.filter(isNew).length;$('cnt').textContent=n||'';
   if(st.tab==='orders')renderOrders();
   if(st.tab==='menu'&&(force||!$('menu').contains(document.activeElement)))renderMenu();
+  if(st.tab==='settings'&&(force||!$('settings').contains(document.activeElement)))renderSettings();
 }
 async function tog(k){
   const nextVal=!st.settings[k];
@@ -237,17 +308,38 @@ async function tog(k){
   refresh();
 }
 function sound(){st.sound=!st.sound;if(st.sound){unlock();beep()}render()}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.add('hide'),3500)}
+function tick(){$('clock').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});if(st.tab==='orders'&&st.on)document.querySelectorAll('[data-eta]').forEach(e=>{const [t,c]=eta(e.dataset.eta);e.textContent=t;e.className='eta '+c})}
 
 /* Alertes */
-function unlock(){try{st.audio=st.audio||new(window.AudioContext||window.webkitAudioContext)();st.audio.resume()}catch(e){}}
+/* Son : fichier audio généré (sonne même en mode silencieux sur iPad), Web Audio en secours */
+function chime(){
+  const sr=22050,notes=[[880,0],[1175,.22],[1568,.44]],len=Math.floor(sr*1.1),d=new DataView(new ArrayBuffer(44+len*2));
+  const w=(o,t)=>[...t].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');d.setUint32(4,36+len*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);
+  d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,len*2,true);
+  for(let i=0;i<len;i++){const t=i/sr;let v=0;for(const [f,s0] of notes){const x=t-s0;if(x>=0&&x<.5)v+=Math.sin(2*Math.PI*f*x)*Math.exp(-x*6)}
+    d.setInt16(44+i*2,Math.max(-1,Math.min(1,v*.55))*32767,true)}
+  return URL.createObjectURL(new Blob([d],{type:'audio/wav'}));
+}
+function unlock(){
+  try{if(!st.el){st.el=new Audio(chime());st.el.preload='auto'}st.el.muted=true;const p=st.el.play();if(p)p.then(()=>{st.el.pause();st.el.currentTime=0;st.el.muted=false}).catch(()=>{st.el.muted=false})}catch(e){}
+  try{st.audio=st.audio||new(window.AudioContext||window.webkitAudioContext)();st.audio.resume()}catch(e){}
+}
 function beep(){
-  if(!st.sound||!st.audio)return;
+  if(!st.sound)return;
+  if(st.el){try{st.el.muted=false;st.el.currentTime=0;const p=st.el.play();if(p)p.catch(webBeep);return}catch(e){}}
+  webBeep();
+}
+function webBeep(){
+  if(!st.audio)return;
   [0,.28,.56].forEach(t=>{const o=st.audio.createOscillator(),g=st.audio.createGain(),c=st.audio.currentTime+t;
     o.frequency.value=880;g.gain.value=.3;o.connect(g);g.connect(st.audio.destination);o.start(c);o.stop(c+.18)});
 }
 function notify(){
   const ids=new Set(st.orders.filter(isNew).map(o=>o.id));
-  if(st.known&&[...ids].some(i=>!st.known.has(i))){beep();document.title='🔔 Nouvelle commande'}
+  const nw=st.known?[...ids].filter(i=>!st.known.has(i)):[];
+  if(nw.length){beep();document.title='🔔 Nouvelle commande';nw.forEach(i=>st.fresh.add(i));setTimeout(()=>{nw.forEach(i=>st.fresh.delete(i))},8000);if(navigator.vibrate)navigator.vibrate([300,150,300])}
   st.known=ids;
 }
 
@@ -257,30 +349,48 @@ function sortSlot(a,b){
   if(sa!==sb)return sa.localeCompare(sb,'fr');
   return new Date(a.created_at)-new Date(b.created_at);
 }
+function slotParts(v){const m=String(v||'').match(/^(.*?)\s*·\s*(\d{1,2}[:h]\d{2})$/);return m?[m[1],m[2].replace('h',':')]:['',String(v||'')]}
+function eta(v){
+  const [day,t]=slotParts(v),mm=String(t).match(/(\d{1,2}):(\d{2})/);
+  if(!mm||(day&&!/aujourd/i.test(day)))return ['',''];
+  const d=new Date();d.setHours(+mm[1],+mm[2],0,0);const m=Math.round((d-Date.now())/6e4);
+  if(m<-1)return ['En retard de '+(-m)+' min','late'];
+  if(m<=1)return ['Maintenant','late'];
+  if(m<=20)return ['Dans '+m+' min','soon'];
+  return ['Dans '+(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min'),''];
+}
 function card(o){
-  const [c,l]=pay(o),nx=NEXT[o.status];
+  const [c,l]=pay(o),nx=NEXT[o.status],[day,t]=slotParts(o.pickup_slot),[et,ec]=eta(o.pickup_slot);
   const note=o.notes||o.comment||o.note||'';
   const it=(o.items||[]).map(i=>{
     const q=Number(i.qty||1);
-    const qtyHtml=q>1?`<b class="qty-hi">${q}×</b>`:`<b>${q}×</b> `;
-    return `<li>${qtyHtml}${esc(i.name)}${[i.drink,...(i.extras||[]).map(e=>e.name)].filter(Boolean).map(x=>`<small>+ ${esc(x)}</small>`).join('')}</li>`;
+    return `<li><span class="q ${q>1?'multi':''}">${q}</span><span>${esc(i.name)}${[i.drink,...(i.extras||[]).map(e=>e.name)].filter(Boolean).map(x=>`<small>+ ${esc(x)}</small>`).join('')}</span></li>`;
   }).join('');
-  return `<article class="card ${o.status}"><div class="top"><b class="slot">${esc(o.pickup_slot)}</b><span class="b ${c}">${l}</span></div>
-  <div><b>${esc(o.order_number)}</b> · ${esc(o.customer_name)} · <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a></div>
+  const NEXTBTN={new:['y','▶ Je lance la préparation'],preparing:['g','✓ C’est prêt'],ready:['','✓ Récupérée par le client']};
+  const nb=NEXTBTN[o.status];
+  return `<article class="card ${st.fresh.has(o.id)?'fresh':''}">
+  <div class="ctop"><div class="slot"><span>Retrait${day&&!/aujourd/i.test(day)?' · '+esc(day):''}</span><b>${esc(t)}</b></div><span class="eta ${ec}" data-eta="${esc(o.pickup_slot)}">${et}</span></div>
+  <div class="who"><b>${esc(o.order_number)}</b> · ${esc(o.customer_name)} · <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a></div>
   <ul>${it}</ul>
-  ${note?`<div class="note-box">Note : ${esc(note)}</div>`:''}
-  <div class="muted">Reçue à ${hm(o.created_at)}${o.promo_code?' · code '+esc(o.promo_code):''}</div>
-  <div class="row"><b>${eur(o.total)}</b><span>${nx&&!awaiting(o)?`<button class="btn" onclick="adv('${o.id}','${nx[0]}')">${nx[1]}</button>`:''}<button class="btn sec" onclick="cancel('${o.id}')">Annuler</button></span></div></article>`;
+  ${note?`<div class="note">⚠ ${esc(note)}</div>`:''}
+  <div class="cfoot"><span class="payb ${c}">${l}</span><span class="tot">${eur(o.total)}</span></div>
+  ${nx&&!awaiting(o)?`<button class="btn big ${nb[0]}" onclick="adv('${o.id}','${nx[0]}')">${nb[1]}</button>`:''}
+  <div class="row"><span class="muted">Reçue à ${hm(o.created_at)}${o.promo_code?' · code '+esc(o.promo_code):''}</span><button class="btn ghost" onclick="cancel('${o.id}')">Annuler la commande</button></div></article>`;
 }
 function renderOrders(){
   const live=st.orders.filter(o=>!awaiting(o));
   const wait=st.orders.filter(o=>awaiting(o)&&Date.now()-new Date(o.created_at)<72e5);
-  const col=(t,s)=>{
-    const l=live.filter(o=>o.status===s).sort(sortSlot);
-    return `<div class="col"><h3>${t} <i>${l.length}</i></h3>${l.map(card).join('')||'<p class="muted">Aucune commande.</p>'}</div>`;
-  };
-  $('orders').innerHTML=`<div class="cols">${col('Nouvelles','new')}${col('En préparation','preparing')}${col('Prêtes','ready')}</div>`
-    +(wait.length?`<h3>Paiement en ligne en attente</h3><p class="muted">Ne préparez pas ces commandes avant qu'elles passent en « Payé en ligne ».</p><div class="cols">${wait.map(card).join('')}</div>`:'');
+  const by=s=>live.filter(o=>o.status===s).sort(sortSlot);
+  const todo=by('new'),prep=by('preparing'),ready=by('ready');
+  const dueSum=ready.filter(o=>o.payment_status!=='paid').reduce((a,o)=>a+Number(o.total||0),0);
+  const col=(t,s,l,help)=>`<div class="col c-${s}"><div class="colh"><div><h2>${t}</h2><p>${help}</p></div><span class="n">${l.length}</span></div>${l.map(card).join('')||'<div class="empty">Rien pour l’instant.</div>'}</div>`;
+  $('orders').innerHTML=`<div class="kpis">
+    <div class="kpi ${todo.length?'hot':''}"><span>À lancer</span><b>${todo.length}</b></div>
+    <div class="kpi"><span>En cuisine</span><b>${prep.length}</b></div>
+    <div class="kpi"><span>Prêtes, à remettre</span><b>${ready.length}</b></div>
+    <div class="kpi"><span>À encaisser au comptoir</span><b>${eur(dueSum)}</b></div></div>
+  <div class="cols">${col('1 · Nouvelles','new',todo,'Lisez, puis lancez la préparation.')}${col('2 · En cuisine','preparing',prep,'Quand c’est emballé : « C’est prêt ».')}${col('3 · Prêtes','ready',ready,'Le client donne son numéro, vous remettez.')}</div>`
+    +(wait.length?`<div class="waitbox"><h3>Paiement en ligne en cours</h3><p class="muted">Ne préparez pas : ces commandes passeront toutes seules dans « Nouvelles » dès que le paiement est validé.</p><div class="cols">${wait.map(card).join('')}</div></div>`:'');
 }
 async function upd(id,patch){
   const {error}=await sb.from('orders').update(patch).eq('id',id);
@@ -311,7 +421,7 @@ function renderResa(){
   const l=st.resa||[],ok=l.filter(r=>r.status!=='cancelled');
   const cov=a=>a.reduce((s,r)=>s+Number(r.party_size||0),0);
   const midi=cov(ok.filter(r=>String(r.service_time)<'16:00')),soir=cov(ok)-midi;
-  $('rsum').innerHTML=`<b>${ok.length} réservation(s) · ${cov(ok)} couvert(s)</b> <span class="muted">· midi ${midi} · soir ${soir} · 10 personnes max en même temps (1h15 par table)</span>`;
+  $('rsum').innerHTML=`<b style="font-size:20px">${ok.length} réservation(s) · ${cov(ok)} couvert(s)</b> <span class="muted">· midi ${midi} · soir ${soir} · 10 personnes max en même temps (1h15 par table)</span>`;
   $('rlist').innerHTML=l.map(r=>{const off=r.status==='cancelled';
     return `<div class="hrow" style="${off?'opacity:.55':''}"><div><b style="font-size:20px">${esc(String(r.service_time).slice(0,5).replace(':','h'))}</b> · <b>${esc(r.name)}</b> · ${esc(r.party_size)} pers.
     <div class="muted"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a> · ${esc(r.email)}</div>${r.note?`<div><b>Note :</b> ${esc(r.note)}</div>`:''}
@@ -343,7 +453,7 @@ function renderHist(){
   const totAll=valid.reduce((s,o)=>s+Number(o.total||0),0);
   const totOnline=valid.filter(o=>o.payment_method!=='on_site').reduce((s,o)=>s+Number(o.total||0),0);
   const totSite=valid.filter(o=>o.payment_method==='on_site').reduce((s,o)=>s+Number(o.total||0),0);
-  $('hsum').innerHTML=`<span>Total : <b>${valid.length} cmd · ${eur(totAll)}</b></span><span>En ligne (Yavin) : <b>${eur(totOnline)}</b></span><span>Sur place : <b>${eur(totSite)}</b></span>`;
+  $('hsum').innerHTML=`<div class="kpi hot"><span>Total du jour</span><b>${eur(totAll)}</b></div><div class="kpi"><span>Commandes</span><b>${valid.length}</b></div><div class="kpi"><span>Payé en ligne</span><b>${eur(totOnline)}</b></div><div class="kpi"><span>Encaissé au comptoir</span><b>${eur(totSite)}</b></div>`;
   $('hlist').innerHTML=list.map(o=>{const [c,l]=pay(o);
     return `<div class="hrow"><div><b>${hm(o.created_at)} · ${esc(o.order_number)}</b> ${esc(o.customer_name)} · ${esc(o.customer_phone)}<div class="muted">${(o.items||[]).map(i=>esc(i.qty)+'× '+esc(i.name)).join(', ')}</div></div>
     <div class="r"><b>${eur(o.total)}</b><span class="b ${c}">${l}</span><span class="muted">${LAB[o.status]||esc(o.status)}</span></div></div>`}).join('')||'<p class="muted">Aucune commande ce jour-là.</p>';
@@ -351,16 +461,24 @@ function renderHist(){
 
 /* Carte et réglages */
 function renderMenu(){
-  const s=st.settings,cats=[...new Set(st.products.map(p=>p.category))];
-  $('menu').innerHTML=`<div class="row"><h2>Carte</h2><button class="btn" onclick="edit()">Ajouter un produit</button></div>`
-  +cats.map(c=>`<h3>${esc(c)}</h3>`+st.products.filter(p=>p.category===c).map(p=>
-    `<div class="prod"><div><b>${esc(p.name)}</b> · ${eur(p.price)}<div class="muted">${esc(p.description)}</div></div>
-    <div class="act"><span class="muted">${p.available?'Disponible':'Épuisé'}</span><label class="sw"><input type="checkbox" ${p.available?'checked':''} aria-label="Disponible" onchange="avail('${esc(p.id)}',this.checked)"><span></span></label><button class="btn sec" onclick="edit('${esc(p.id)}')">Modifier</button></div></div>`).join('')).join('')
-  +`<h2>Réglages</h2><div class="set"><label for="s1">Code promo</label><input id="s1" value="${esc(s.promo_code)}">
+  const cats=[...new Set(st.products.map(p=>p.category))];
+  $('menu').innerHTML=`<div class="help"><b>Un plat en rupture ?</b> Basculez l’interrupteur sur « Épuisé » : il disparaît tout de suite du site de commande.</div>
+  <div class="row"><span></span><button class="btn y" onclick="edit()">+ Ajouter un produit</button></div>`
+  +cats.map(c=>`<h2 class="ptitle">${esc(c)}</h2>`+st.products.filter(p=>p.category===c).map(p=>
+    `<div class="prod ${p.available?'':'off'}"><div><b style="font-size:19px">${esc(p.name)}</b> · ${eur(p.price)}<div class="muted">${esc(p.description)}</div></div>
+    <div class="act"><span class="cond" style="font-size:14px;color:${p.available?'var(--vert)':'var(--rouge)'}">${p.available?'Disponible':'Épuisé'}</span><label class="sw"><input type="checkbox" ${p.available?'checked':''} aria-label="Disponible : ${esc(p.name)}" onchange="avail('${esc(p.id)}',this.checked)"><span></span></label><button class="btn sec" onclick="edit('${esc(p.id)}')">Modifier</button></div></div>`).join('')).join('');
+}
+function renderSettings(){
+  const s=st.settings;
+  $('settings').innerHTML=`<h2 class="ptitle" style="margin-top:4px">Le site de commande</h2>
+  <div class="prod"><div><b style="font-size:19px">Prendre des commandes</b><div class="muted">En pause, le site affiche « commandes en pause » et n’accepte plus rien.</div></div><div class="act"><span class="cond" style="font-size:14px;color:${s.is_paused?'var(--rouge)':'var(--vert)'}">${s.is_paused?'En pause':'Ouvert'}</span><label class="sw"><input type="checkbox" ${s.is_paused?'':'checked'} aria-label="Prendre des commandes" onchange="this.checked=!this.checked;tog('is_paused')"><span></span></label></div></div>
+  <div class="prod"><div><b style="font-size:19px">Paiement en ligne (Yavin)</b><div class="muted">Désactivé, les clients paient tous au comptoir.</div></div><div class="act"><span class="cond" style="font-size:14px;color:${s.yavin_online_enabled?'var(--vert)':'var(--mut)'}">${s.yavin_online_enabled?'Activé':'Désactivé'}</span><label class="sw"><input type="checkbox" ${s.yavin_online_enabled?'checked':''} aria-label="Paiement en ligne" onchange="this.checked=!this.checked;tog('yavin_online_enabled')"><span></span></label></div></div>
+  <h2 class="ptitle">Code promo et créneaux</h2>
+  <div class="set"><label for="s1">Code promo</label><input id="s1" value="${esc(s.promo_code)}">
   <label for="s2">Remise (€)</label><input id="s2" inputmode="decimal" value="${esc(s.promo_amount)}">
   <label for="s3">Commandes maximum par créneau</label><input id="s3" type="number" value="${esc(s.max_orders_per_slot)}">
   <label class="ck"><input type="checkbox" id="s4" ${s.promo_active?'checked':''}> Code promo actif</label>
-  <button class="btn" id="btn_set" style="margin-top:14px" onclick="saveSet()">Enregistrer les réglages</button></div>`;
+  <button class="btn y" id="btn_set" style="margin-top:16px;width:100%" onclick="saveSet()">Enregistrer</button></div>`;
 }
 async function avail(id,v){await sb.from('products').update({available:v}).eq('id',id);refresh()}
 async function saveSet(){
@@ -369,7 +487,7 @@ async function saveSet(){
   b.disabled=false;
   if(error)return alert('Enregistrement impossible : '+error.message);
   b.textContent='Enregistré ✓';
-  setTimeout(()=>{if($('btn_set'))$('btn_set').textContent='Enregistrer les réglages'},1500);
+  setTimeout(()=>{if($('btn_set'))$('btn_set').textContent='Enregistrer'},1500);
   refresh();
 }
 function edit(id){
