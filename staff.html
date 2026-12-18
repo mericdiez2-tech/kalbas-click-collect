@@ -133,6 +133,29 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(520px,94vw);background
 dialog::backdrop{background:#1B1E18aa}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--noir);color:var(--creme);padding:14px 20px;border-radius:12px;font-weight:700;z-index:60}
 @media (max-width:700px){.tabs{position:static}header{position:static}}
+.wknav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.wknav h2{margin:0;font-size:32px}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:1100px){.week{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+.day{background:var(--creme2);border-radius:16px;padding:12px}
+.day.today{outline:4px solid var(--jaune)}
+.day.past{opacity:.6}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 10px}
+.dayh b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px}
+.svc{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px}
+.svc.closed{background:#FCE2DD}
+.svch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.svch span{font:700 16px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.svch em{font-style:normal;font-family:Anton,Impact,sans-serif;font-size:22px}
+.svc .btn{min-height:44px;padding:8px 12px;font-size:15px;width:100%;margin-top:8px}
+.full{font:700 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--rouge)}
+.rz{border-top:1px dashed var(--line);padding:8px 0}
+.rz summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;font-size:17px}
+.rz summary::-webkit-details-marker{display:none}
+.rz summary b{font-family:'Barlow Condensed',sans-serif;font-size:19px}
+.rz .det{padding:6px 0 2px;font-size:15px;display:grid;gap:6px}
+.rz.off summary{text-decoration:line-through;opacity:.55}
+.nores{color:var(--mut);font-size:15px;padding:4px 0}
 @media (prefers-reduced-motion: reduce){.card.fresh,.live i{animation:none}}
 </style>
 </head>
@@ -179,8 +202,9 @@ dialog::backdrop{background:#1B1E18aa}
   </nav>
   <section id="orders"></section>
   <section id="resa" class="hide">
-    <div class="filters"><input type="date" id="rd" aria-label="Jour des réservations"><div id="rsum" style="align-self:center"></div></div>
-    <div id="rlist"></div>
+    <div class="wknav"><button class="btn sec" id="wprev" aria-label="Semaine précédente">◀</button><div><h2 class="anton" id="wtitle"></h2><div class="muted" id="rsum"></div></div><button class="btn sec" id="wnext" aria-label="Semaine suivante">▶</button><button class="btn ghost" id="wtoday">Cette semaine</button></div>
+    <div class="help"><b>Service plein ailleurs (TheFork…) ?</b> Touchez « Fermer » sur le midi ou le soir : le site ne propose plus aucun créneau sur ce service. Touchez « Rouvrir » pour l’annuler.</div>
+    <div id="rlist" class="week"></div>
   </section>
   <section id="hist" class="hide">
     <div class="filters"><input type="date" id="hd" aria-label="Jour"><input id="hq" placeholder="Rechercher un nom, un téléphone, un numéro" aria-label="Recherche"></div>
@@ -257,7 +281,6 @@ function start(){
   $('login').classList.add('hide');$('app').classList.remove('hide');
   $('hd').value=new Date().toLocaleDateString('sv-SE');
   $('hd').onchange=loadHist;$('hq').oninput=renderHist;
-  $('rd').value=new Date().toLocaleDateString('sv-SE');$('rd').onchange=loadResa;
   if(!st.ready)$('startgate').classList.remove('hide');
   keepAwake();
   refresh();
@@ -404,29 +427,56 @@ function adv(id,to){
 }
 function cancel(id){if(confirm('Annuler définitivement cette commande ?'))upd(id,{status:'cancelled'})}
 
-/* Réservations (table) */
+/* Réservations : vue semaine + services fermés */
 const RLAB={confirmed:'Confirmée',cancelled:'Annulée'};
 const today=()=>new Date().toLocaleDateString('sv-SE');
+const iso=d=>d.toLocaleDateString('sv-SE');
+st.week=null;
+function monday(d){const x=new Date(d);x.setHours(12,0,0,0);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x}
 async function resaCount(){
   const {data}=await sb.from('reservations').select('id').eq('service_date',today()).eq('status','confirmed');
   $('rcnt').textContent=data&&data.length?data.length:'';
 }
 async function loadResa(){
-  const day=$('rd').value||today();
-  const {data,error}=await sb.from('reservations').select('*').eq('service_date',day).order('service_time');
-  if(error){$('rsum').textContent='';$('rlist').innerHTML='<p class="muted">Lecture impossible : '+esc(error.message)+'</p>';return}
-  st.resa=data||[];renderResa();
+  if(!st.week)st.week=monday(new Date());
+  const days=[1,2,3,4,5].map(i=>{const d=new Date(st.week);d.setDate(d.getDate()+i);return d});
+  const from=iso(days[0]),to=iso(days[4]);
+  const [r,c]=await Promise.all([
+    sb.from('reservations').select('*').gte('service_date',from).lte('service_date',to).order('service_time'),
+    sb.from('resa_closures').select('*').gte('service_date',from).lte('service_date',to)]);
+  if(r.error){$('rsum').textContent='';$('rlist').innerHTML='<p class="muted">Lecture impossible : '+esc(r.error.message)+'</p>';return}
+  st.resa=r.data||[];st.closed=new Set((c.data||[]).map(x=>x.service_date+'|'+x.service));st.days=days;renderResa();
 }
 function renderResa(){
-  const l=st.resa||[],ok=l.filter(r=>r.status!=='cancelled');
+  const days=st.days||[],all=st.resa||[],ok=all.filter(r=>r.status!=='cancelled');
   const cov=a=>a.reduce((s,r)=>s+Number(r.party_size||0),0);
-  const midi=cov(ok.filter(r=>String(r.service_time)<'16:00')),soir=cov(ok)-midi;
-  $('rsum').innerHTML=`<b style="font-size:20px">${ok.length} réservation(s) · ${cov(ok)} couvert(s)</b> <span class="muted">· midi ${midi} · soir ${soir} · 10 personnes max en même temps (1h15 par table)</span>`;
-  $('rlist').innerHTML=l.map(r=>{const off=r.status==='cancelled';
-    return `<div class="hrow" style="${off?'opacity:.55':''}"><div><b style="font-size:20px">${esc(String(r.service_time).slice(0,5).replace(':','h'))}</b> · <b>${esc(r.name)}</b> · ${esc(r.party_size)} pers.
-    <div class="muted"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a> · ${esc(r.email)}</div>${r.note?`<div><b>Note :</b> ${esc(r.note)}</div>`:''}
-    <div class="muted">${r.confirmation_sent_at?'Confirmation envoyée au client':'Confirmation pas encore envoyée'}</div></div>
-    <div class="r"><span class="b ${off?'wait':'ok'}">${RLAB[r.status]||esc(r.status)}</span>${off?`<button class="btn sec" onclick="resaSet('${esc(r.id)}','confirmed')">Rétablir</button>`:`<button class="btn sec" onclick="resaSet('${esc(r.id)}','cancelled')">Annuler</button>`}</div></div>`}).join('')||'<p class="muted">Aucune réservation ce jour-là.</p>';
+  const f=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  $('wtitle').textContent='Semaine du '+f(days[0])+' au '+f(days[4]);
+  $('rsum').textContent=ok.length+' réservation(s) · '+cov(ok)+' couvert(s) cette semaine · 10 personnes max en même temps';
+  const t=today();
+  $('rlist').innerHTML=days.map(d=>{
+    const k=iso(d),past=k<t;
+    const svc=(key,lab)=>{
+      const list=all.filter(r=>r.service_date===k&&((String(r.service_time)<'16:00')===(key==='midi')));
+      const live=list.filter(r=>r.status!=='cancelled'),closed=st.closed.has(k+'|'+key);
+      return `<div class="svc ${closed?'closed':''}"><div class="svch"><span>${lab}</span><em>${cov(live)} couv.</em></div>
+      ${closed?'<div class="full">Complet · plus de résa en ligne</div>':''}
+      ${list.map(r=>{const off=r.status==='cancelled';return `<details class="rz ${off?'off':''}"><summary><b>${esc(String(r.service_time).slice(0,5).replace(':','h'))}</b> ${esc(r.name)} · ${esc(r.party_size)} p.${r.note?' ⚠':''}</summary>
+        <div class="det"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a><span class="muted">${esc(r.email)}</span>${r.note?`<span><b>Note :</b> ${esc(r.note)}</span>`:''}<span class="muted">${off?'Annulée':r.confirmation_sent_at?'Confirmation envoyée':'Confirmation pas encore envoyée'}</span>
+        ${off?`<button class="btn sec" onclick="resaSet('${esc(r.id)}','confirmed')">Rétablir</button>`:`<button class="btn ghost" onclick="resaSet('${esc(r.id)}','cancelled')">Annuler cette réservation</button>`}</div></details>`}).join('')||'<div class="nores">Aucune réservation</div>'}
+      ${past?'':`<button class="btn ${closed?'g':'sec'}" onclick="svcToggle('${k}','${key}',${closed})">${closed?'Rouvrir le '+lab.toLowerCase():'Fermer le '+lab.toLowerCase()}</button>`}</div>`;
+    };
+    return `<div class="day ${k===t?'today':''} ${past?'past':''}"><div class="dayh"><b>${d.toLocaleDateString('fr-FR',{weekday:'long'}).replace(/^./,c=>c.toUpperCase())}</b><span class="muted">${f(d)}</span></div>${svc('midi','Midi')}${svc('soir','Soir')}</div>`;
+  }).join('');
+}
+async function svcToggle(day,key,closed){
+  const lab=(key==='midi'?'le midi':'le soir')+' du '+new Date(day+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  if(!confirm(closed?'Rouvrir les réservations en ligne pour '+lab+' ?':'Fermer les réservations en ligne pour '+lab+' ? Les réservations déjà prises restent valables.'))return;
+  const q=closed?sb.from('resa_closures').delete().eq('service_date',day).eq('service',key):sb.from('resa_closures').insert({service_date:day,service:key});
+  const {error}=await q;
+  if(error)return alert('Modification impossible : '+error.message);
+  toast(closed?'Service rouvert à la réservation.':'Service fermé : plus de réservation en ligne.');
+  loadResa();
 }
 async function resaSet(id,s){
   if(s==='cancelled'&&!confirm('Annuler cette réservation ? La place redevient disponible sur le site.'))return;
@@ -434,6 +484,9 @@ async function resaSet(id,s){
   if(error)return alert('Modification impossible : '+error.message);
   loadResa();resaCount();
 }
+$('wprev').onclick=()=>{st.week.setDate(st.week.getDate()-7);loadResa()};
+$('wnext').onclick=()=>{st.week.setDate(st.week.getDate()+7);loadResa()};
+$('wtoday').onclick=()=>{st.week=monday(new Date());loadResa()};
 
 /* Historique */
 async function loadHist(){
