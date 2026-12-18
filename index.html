@@ -115,6 +115,8 @@ footer a{color:var(--creme2)}
 /* modals */
 .veil{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:none;align-items:flex-end;justify-content:center}
 .veil.open{display:flex}
+.veil{overscroll-behavior:contain}.sheet .body{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.locked,html.locked body{overflow:hidden}
 .sheet{position:relative;width:100%;max-width:560px;max-height:94vh;display:flex;flex-direction:column;background:var(--noir);color:var(--creme);overflow:hidden;border-radius:18px 18px 0 0}
 @media(min-width:700px){.veil{align-items:center}.sheet{border-radius:18px}}
 .sheet .body{overflow:auto;padding:22px 20px 10px;flex:1}
@@ -1077,6 +1079,20 @@ setInterval(() => { renderTopStatus(); }, 60000);
 })();
 
 
+
+/* Bloque le défilement de la page derrière une fenêtre ouverte (iPhone compris) */
+(function(){
+  let y=0,locked=false;
+  function sync(){
+    const open=!!document.querySelector('.veil.open');
+    if(open===locked)return;locked=open;
+    const b=document.body,h=document.documentElement;
+    if(open){y=window.scrollY;h.classList.add('locked');b.style.position='fixed';b.style.top=(-y)+'px';b.style.left='0';b.style.right='0';b.style.width='100%';}
+    else{h.classList.remove('locked');b.style.position='';b.style.top='';b.style.left='';b.style.right='';b.style.width='';window.scrollTo({top:y,left:0,behavior:'instant'});}
+  }
+  const mo=new MutationObserver(sync);
+  document.querySelectorAll('.veil').forEach(v=>mo.observe(v,{attributes:true,attributeFilter:['class']}));
+})();
 </script>
 </body>
 </html>
