@@ -921,6 +921,7 @@ async function placeOrder() {
   const { data: ins, error } = await db.from('orders').insert([row]).select('id').single();
   if (error) { console.error(error); btn.disabled = false; showStepLabel(); err.textContent = 'Commande non enregistrée, merci de réessayer.'; return; }
   if (ins && ins.id) db.functions.invoke('order-confirm', { body: { id: ins.id } }).catch(() => {});
+  try { window.kbTrack && kbTrack('order'); } catch (e) {}
   cart = []; appliedPromo = null; document.getElementById('promo-inp').value = ''; document.getElementById('promo-info').textContent = '';
   refreshDock(); renderMenu(); closeBag();
   showConfirm({ title: 'Commande<br>confirmée', badge: 'À régler au comptoir', num, slot,
@@ -948,6 +949,7 @@ async function fetchOrderStatus(oid) {
 }
 async function showReturn(ok, oid) {
   if (!ok) { showConfirm({ title: 'Paiement<br>annulé', badge: '', num: '', slot: '', msg: "Votre commande n'a pas été payée. Vous pouvez la refaire depuis la carte. Un souci ? 06 19 56 60 74" }); return; }
+  setTimeout(() => { try { const k = 'kb_ord_' + location.search; if (window.kbTrack && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); kbTrack('order'); } } catch (e) {} }, 0);
   showConfirm({ title: 'Merci !', badge: 'Vérification du paiement…', num: '', slot: '', msg: 'Votre commande est transmise au restaurant. Un souci ? 06 19 56 60 74' });
   if (!db || !oid) return;
   for (let k = 0; k < 12; k++) {
@@ -1092,6 +1094,42 @@ setInterval(() => { renderTopStatus(); }, 60000);
   }
   const mo=new MutationObserver(sync);
   document.querySelectorAll('.veil').forEach(v=>mo.observe(v,{attributes:true,attributeFilter:['class']}));
+})();
+</script>
+<script>
+/* Compteur de visites Kalbas : anonyme, sans cookie, sans adresse IP */
+(function(){
+  try{
+    var h=location.hostname;
+    if(!/kalbas\.fr$/.test(h)||navigator.webdriver)return;
+    var SITE='commande';
+    var URL_='https://zzmjuvggqgxohhuctyie.supabase.co/rest/v1/page_views',KEY='sb_publishable_N-6G7b-oYGbx6ly-ofa4AQ_3qDAAacs';
+    var sid='';try{sid=sessionStorage.getItem('kb_sid')||'';if(!sid){sid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);sessionStorage.setItem('kb_sid',sid);}}catch(e){}
+    var ua=navigator.userAgent,dev=/iPad|Tablet/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'tablette':(/Mobi|Android|iPhone/i.test(ua)?'mobile':'ordinateur');
+    var q=new URLSearchParams(location.search),src=(q.get('utm_source')||q.get('src')||'').toLowerCase().slice(0,40),rh='';
+    try{if(document.referrer)rh=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(e){}
+    if(!src){
+      if(!rh)src='direct';
+      else if(/kalbas\.fr$/.test(rh))src='kalbas';
+      else if(/google\./.test(rh))src='google';
+      else if(/instagram\./.test(rh))src='instagram';
+      else if(/facebook\.|fb\.|messenger\./.test(rh))src='facebook';
+      else if(/tiktok\./.test(rh))src='tiktok';
+      else if(/thefork|lafourchette/.test(rh))src='thefork';
+      else if(/petitfute/.test(rh))src='petitfute';
+      else if(/tripadvisor/.test(rh))src='tripadvisor';
+      else if(/bing\.|duckduckgo|qwant|ecosia|yahoo/.test(rh))src='autre moteur';
+      else if(/yavin/.test(rh))src='paiement';
+      else src='autre site';
+    }
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    function send(ev){
+      try{fetch(URL_,{method:'POST',keepalive:true,headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({site:SITE,event:ev,path:(location.pathname+location.hash).slice(0,200),source:src,ref_host:rh.slice(0,120)||null,device:dev,lang:(navigator.language||'').slice(0,12),tz:tz.slice(0,60),sid:sid})}).catch(function(){});}catch(e){}
+    }
+    window.kbTrack=send;
+    send('view');
+  }catch(e){}
 })();
 </script>
 </body>

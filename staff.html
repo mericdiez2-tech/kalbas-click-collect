@@ -70,6 +70,37 @@ section{max-width:1400px;margin:0 auto;padding:16px 16px 60px}
 .kpi span{font:700 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .kpi.hot{background:var(--jaune);border-color:var(--jaune)}
 .kpi.hot span{color:var(--noir)}
+/* Statistiques */
+.segs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.seg{display:inline-flex;max-width:100%;overflow-x:auto;background:var(--creme2);border-radius:99px;padding:4px}
+.seg button{border:0;background:none;border-radius:99px;padding:9px 16px;font:700 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--noir);min-height:40px}
+.seg button.on{background:var(--noir);color:var(--creme)}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.sgrid{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:14px;padding:16px 18px;border:2px solid var(--line)}
+.panel.wide{grid-column:1/-1}
+.panel{min-width:0}.scr{overflow-x:auto}
+.seg button{white-space:nowrap}
+@media (max-width:600px){.seg button{padding:8px 11px;font-size:14px}.vbars span{font-size:10px}.hbar{grid-template-columns:minmax(80px,120px) 1fr 44px;font-size:15px}.vlist td:nth-child(5){display:none}.vbars.hours div:nth-child(even) span{visibility:hidden}.vbars.hours i b{font-size:11px}}
+.panel h3{margin:0 0 4px;font:700 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.panel .muted{margin:0 0 12px}
+.vbars{display:flex;align-items:flex-end;gap:4px;height:170px;padding-top:18px}
+.vbars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.vbars i{display:block;width:100%;max-width:46px;background:var(--jaune);border-radius:6px 6px 0 0;min-height:2px;position:relative}
+.vbars i b{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font:700 13px 'Barlow Condensed',sans-serif}
+.vbars span{font:600 12px 'Barlow Condensed',sans-serif;color:var(--mut);margin-top:5px;white-space:nowrap}
+.vbars.hours i{background:var(--rose)}
+.hbars{display:grid;gap:9px}
+.hbar{display:grid;grid-template-columns:minmax(90px,190px) 1fr 52px;gap:10px;align-items:center;font-size:16px}
+.hbar .t{height:14px;background:var(--creme2);border-radius:99px;overflow:hidden}
+.hbar .t i{display:block;height:100%;background:var(--noir);border-radius:99px}
+.hbar b{text-align:right;font-family:'Barlow Condensed',sans-serif;font-size:18px}
+.hbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vlist{width:100%;border-collapse:collapse;font-size:15px}
+.vlist td{padding:8px 6px;border-bottom:1px solid var(--creme2);white-space:nowrap}
+.vlist td:nth-child(3){white-space:normal}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font:700 13px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em;background:var(--creme2)}
+.tag.ord{background:var(--vert);color:#fff}.tag.res{background:var(--jaune)}
 /* Colonnes de commandes */
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 @media (max-width:980px){.cols{grid-template-columns:1fr}}
@@ -197,6 +228,7 @@ dialog::backdrop{background:#1B1E18aa}
     <button data-t="orders" class="on">Commandes <i id="cnt"></i></button>
     <button data-t="resa">Réservations <i id="rcnt"></i></button>
     <button data-t="hist">Caisse du jour</button>
+    <button data-t="stats">Stats</button>
     <button data-t="menu">Carte</button>
     <button data-t="settings">Réglages</button>
   </nav>
@@ -211,6 +243,12 @@ dialog::backdrop{background:#1B1E18aa}
     <div class="kpis" id="hsum"></div>
     <div id="hlist"></div>
   </section>
+  <section id="stats" class="hide">
+    <div class="segs"><div class="seg" id="sper"><button data-v="1">Aujourd’hui</button><button data-v="7" class="on">7 jours</button><button data-v="30">30 jours</button></div>
+    <div class="seg" id="ssite"><button data-v="all" class="on">Les deux</button><button data-v="vitrine">kalbas.fr</button><button data-v="commande">Commander</button></div></div>
+    <div class="kpis" id="skpi"></div>
+    <div class="sgrid" id="sbody"></div>
+  </section>
   <section id="menu" class="hide"></section>
   <section id="settings" class="hide"></section>
 </div>
@@ -219,12 +257,12 @@ dialog::backdrop{background:#1B1E18aa}
 
 <dialog id="lockdlg">
   <form id="lockf">
-    <h2 style="margin-top:0" class="anton">Caisse du jour</h2>
-    <div class="muted">Entrez le mot de passe staff pour voir la caisse.</div>
+    <h2 style="margin-top:0" class="anton">Accès gérant</h2>
+    <div class="muted">Entrez le mot de passe staff pour voir la caisse et les stats.</div>
     <label for="lockpw">Mot de passe</label>
     <input id="lockpw" type="password" autocomplete="current-password" required>
     <p id="lockerr" role="alert" style="color:var(--rouge);min-height:20px;margin:10px 0 0;font-size:15px"></p>
-    <div class="row" style="margin-top:10px"><button type="button" class="btn sec" onclick="$('lockdlg').close()">Annuler</button><button class="btn y" id="lockgo">Ouvrir la caisse</button></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sec" onclick="$('lockdlg').close()">Annuler</button><button class="btn y" id="lockgo">Ouvrir</button></div>
   </form>
 </dialog>
 
@@ -311,20 +349,85 @@ $('lockf').onsubmit=async e=>{
   const {error}=await sb.auth.signInWithPassword({email:u&&u.user?u.user.email:'',password:$('lockpw').value});
   $('lockgo').disabled=false;$('lockpw').value='';
   if(error)return $('lockerr').textContent='Mot de passe incorrect.';
-  st.cashUntil=Date.now()+10*6e4;$('lockdlg').close();openTab('hist');
+  st.cashUntil=Date.now()+10*6e4;$('lockdlg').close();openTab(st.want||'hist');
 };
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b));
 function showTab(b){
-  if(b.dataset.t==='hist'&&Date.now()>st.cashUntil){$('lockerr').textContent='';$('lockdlg').showModal();setTimeout(()=>$('lockpw').focus(),50);return}
-  if(b.dataset.t!=='hist')st.cashUntil=Math.min(st.cashUntil,Date.now()+60e3);
+  const priv=t=>t==='hist'||t==='stats';
+  if(priv(b.dataset.t)&&Date.now()>st.cashUntil){st.want=b.dataset.t;$('lockerr').textContent='';$('lockdlg').showModal();setTimeout(()=>$('lockpw').focus(),50);return}
+  if(!priv(b.dataset.t))st.cashUntil=Math.min(st.cashUntil,Date.now()+60e3);
   st.tab=b.dataset.t;
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  ['orders','resa','hist','menu','settings'].forEach(t=>$(t).classList.toggle('hide',t!==st.tab));
+  ['orders','resa','hist','stats','menu','settings'].forEach(t=>$(t).classList.toggle('hide',t!==st.tab));
   if(st.tab==='hist')loadHist();
+  if(st.tab==='stats')loadStats();
   if(st.tab==='resa')loadResa();
   render(true);
 }
-setInterval(()=>{if(st.tab==='hist'&&Date.now()>st.cashUntil){$('hlist').innerHTML='';$('hsum').innerHTML='';openTab('orders');toast('Caisse refermée.')}},15000);
+setInterval(()=>{if((st.tab==='hist'||st.tab==='stats')&&Date.now()>st.cashUntil){$('hlist').innerHTML='';$('hsum').innerHTML='';$('skpi').innerHTML='';$('sbody').innerHTML='';openTab('orders');toast('Accès refermé.')}},15000);
+
+
+/* Statistiques des sites (compteur anonyme, sans cookie) */
+st.sper=7;st.ssite='all';
+document.querySelectorAll('#sper button').forEach(b=>b.onclick=()=>{st.sper=+b.dataset.v;document.querySelectorAll('#sper button').forEach(x=>x.classList.toggle('on',x===b));loadStats()});
+document.querySelectorAll('#ssite button').forEach(b=>b.onclick=()=>{st.ssite=b.dataset.v;document.querySelectorAll('#ssite button').forEach(x=>x.classList.toggle('on',x===b));renderStats()});
+async function loadStats(){
+  const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(st.sper-1));
+  $('skpi').innerHTML='<div class="empty">Chargement…</div>';$('sbody').innerHTML='';
+  let rows=[];
+  for(let i=0;i<30;i++){
+    const {data,error}=await sb.from('page_views').select('created_at,site,event,path,source,device,lang,tz,sid').gte('created_at',d.toISOString()).order('created_at',{ascending:false}).range(i*1000,i*1000+999);
+    if(error){$('skpi').innerHTML='<div class="empty">Stats indisponibles pour le moment.</div>';return console.error(error)}
+    rows=rows.concat(data||[]);if(!data||data.length<1000)break;
+  }
+  st.views=rows;st.sfrom=d;renderStats();
+}
+function renderStats(){
+  const all=st.views||[];
+  const R=all.filter(r=>st.ssite==='all'||(st.ssite==='vitrine'?r.site!=='commande':r.site==='commande'));
+  const V=R.filter(r=>r.event==='view');
+  const uniq=a=>new Set(a.map(r=>r.sid||Math.random())).size;
+  const vis=uniq(V),ord=all.filter(r=>r.event==='order').length,res=all.filter(r=>r.event==='resa').length;
+  const conv=vis?Math.round((st.ssite==='vitrine'?res:st.ssite==='commande'?ord:ord+res)/vis*100):0;
+  $('skpi').innerHTML=`<div class="kpi hot"><span>Visiteurs</span><b>${vis}</b></div><div class="kpi"><span>Pages vues</span><b>${V.length}</b></div>`+
+    (st.ssite!=='vitrine'?`<div class="kpi"><span>Commandes en ligne</span><b>${ord}</b></div>`:'')+
+    (st.ssite!=='commande'?`<div class="kpi"><span>Réservations</span><b>${res}</b></div>`:'')+
+    `<div class="kpi"><span>Visiteurs → client</span><b>${conv} %</b></div>`;
+  if(!V.length){$('sbody').innerHTML='<div class="panel wide"><div class="empty">Pas encore de visite sur cette période. Le compteur tourne depuis le 18 décembre 2026 : les chiffres arrivent au fil des visites.</div></div>';return}
+  // par jour ou par heure
+  let tl='',tlT='';
+  if(st.sper===1){
+    const c=Array(24).fill(0);V.forEach(r=>c[new Date(r.created_at).getHours()]++);
+    const hs=[];for(let h=8;h<24;h++)hs.push([h+'h',c[h]]);tl=vb(hs);tlT='Pages vues heure par heure, aujourd’hui';
+  }else{
+    const days=[];for(let i=0;i<st.sper;i++){const x=new Date(st.sfrom);x.setDate(x.getDate()+i);days.push(x)}
+    const k=x=>x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();const m={};
+    V.forEach(r=>{const kk=k(new Date(r.created_at));(m[kk]=m[kk]||new Set()).add(r.sid)});
+    tl=vb(days.map(x=>[st.sper<=7?x.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'}):String(x.getDate()),m[k(x)]?m[k(x)].size:0]));tlT='Visiteurs par jour';
+  }
+  const hc=Array(24).fill(0);V.forEach(r=>hc[new Date(r.created_at).getHours()]++);
+  const hrs=[];for(let h=8;h<24;h++)hrs.push([h+'h',hc[h]]);
+  const SRC={direct:'Direct',google:'Google',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',thefork:'TheFork',petitfute:'Petit Futé',tripadvisor:'Tripadvisor','autre moteur':'Autre moteur de recherche','autre site':'Autre site',kalbas:'Depuis l’autre site Kalbas',qr:'QR code',paiement:'Retour de paiement'};
+  const firstBySid={};V.slice().reverse().forEach(r=>{if(!(r.sid in firstBySid))firstBySid[r.sid]=r});
+  const F=Object.values(firstBySid);
+  const DEV={mobile:'Téléphone',ordinateur:'Ordinateur',tablette:'Tablette'};
+  const PAGE=r=>r.site==='commande'?'Commander':(r.site==='vitrine-en'?'kalbas.fr EN':'kalbas.fr')+(r.path&&r.path.includes('#')?' · '+({carte:'la carte',reserver:'réserver',histoire:'histoire',ambiance:'ambiance'}[r.path.split('#')[1]]||r.path.split('#')[1]):'');
+  const PLACE=r=>{const z=r.tz||'';if(z==='Europe/Paris')return 'France';if(!z)return 'Inconnu';return z.split('/').pop().replace(/_/g,' ')};
+  const LANG=r=>{const l=(r.lang||'').slice(0,2).toLowerCase();return({fr:'Français',en:'Anglais',es:'Espagnol',de:'Allemand',it:'Italien',pt:'Portugais',nl:'Néerlandais',zh:'Chinois',ja:'Japonais',ar:'Arabe'})[l]||(l?l.toUpperCase():'Inconnue')};
+  $('sbody').innerHTML=
+    panel(tlT,'',`<div class="vbars">${tl}</div>`,'wide')+
+    panel('D’où viennent les visiteurs','Comment ils sont arrivés sur le site',hb(F,r=>SRC[r.source]||r.source||'Inconnu'))+
+    panel('Appareils','',hb(F,r=>DEV[r.device]||'Inconnu'))+
+    panel('Pages les plus vues','',hb(V,PAGE))+
+    panel('Heures d’affluence','Sur toute la période',`<div class="vbars hours">${vb(hrs)}</div>`)+
+    panel('Pays (d’après le fuseau horaire)','Approximatif',hb(F,PLACE))+
+    panel('Langue du téléphone ou de l’ordinateur','',hb(F,LANG))+
+    panel('Dernières visites','',`<div class="scr"><table class="vlist">${R.slice(0,15).map(r=>`<tr><td>${new Date(r.created_at).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${r.event==='order'?'<span class="tag ord">Commande</span>':r.event==='resa'?'<span class="tag res">Réservation</span>':'<span class="tag">Visite</span>'}</td><td>${esc(PAGE(r))}</td><td>${esc(SRC[r.source]||r.source||'')}</td><td>${esc(DEV[r.device]||'')}</td></tr>`).join('')}</table></div>`,'wide');
+}
+function panel(t,s,h,c){return `<div class="panel ${c||''}"><h3>${t}</h3>${s?`<p class="muted">${s}</p>`:''}${h}</div>`}
+function vb(a){const mx=Math.max(1,...a.map(x=>x[1]));return a.map(([l,v])=>`<div><i style="height:${Math.round(v/mx*100)}%">${v?`<b>${v}</b>`:''}</i><span>${esc(l)}</span></div>`).join('')}
+function hb(rows,f){const m={};rows.forEach(r=>{const k=f(r);m[k]=(m[k]||0)+1});const a=Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,8);const tot=rows.length||1;const mx=Math.max(1,...a.map(x=>x[1]));
+  return `<div class="hbars">${a.map(([k,v])=>`<div class="hbar"><span title="${esc(k)}">${esc(k)}</span><div class="t"><i style="width:${Math.round(v/mx*100)}%"></i></div><b>${Math.round(v/tot*100)} %</b></div>`).join('')}</div>`}
 
 /* Données */
 async function refresh(){

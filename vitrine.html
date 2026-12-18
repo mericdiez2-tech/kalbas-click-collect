@@ -266,7 +266,7 @@ h1{font-size:38px!important}h2{font-size:38px!important}
     if(!db||!date)return;
     $('r-msg').style.display='none';
     db.rpc('reservation_availability',{p_date:date}).then(function(r){
-      if(r.error)throw r.error;
+      if(r.error)throw r.error;try{window.kbTrack&&kbTrack('resa');}catch(e){}
       sel.innerHTML='';var any=false;
       (r.data||[]).forEach(function(s){
         var o=document.createElement('option');o.value=s.slot;
@@ -325,6 +325,42 @@ h1{font-size:38px!important}h2{font-size:38px!important}
   var hd=document.querySelector('header.top');
   function frame(){tick=false;para();if(hd)hd.classList.toggle('scrolled',window.scrollY>40);var vh=window.innerHeight,rr=res.getBoundingClientRect();st.classList.toggle('off',window.innerWidth<1000&&rr.top<vh*0.6&&rr.bottom>vh*0.4);}
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame);}},{passive:true});frame();
+})();
+</script>
+<script>
+/* Compteur de visites Kalbas : anonyme, sans cookie, sans adresse IP */
+(function(){
+  try{
+    var h=location.hostname;
+    if(!/kalbas\.fr$/.test(h)||navigator.webdriver)return;
+    var SITE='vitrine';
+    var URL_='https://zzmjuvggqgxohhuctyie.supabase.co/rest/v1/page_views',KEY='sb_publishable_N-6G7b-oYGbx6ly-ofa4AQ_3qDAAacs';
+    var sid='';try{sid=sessionStorage.getItem('kb_sid')||'';if(!sid){sid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);sessionStorage.setItem('kb_sid',sid);}}catch(e){}
+    var ua=navigator.userAgent,dev=/iPad|Tablet/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'tablette':(/Mobi|Android|iPhone/i.test(ua)?'mobile':'ordinateur');
+    var q=new URLSearchParams(location.search),src=(q.get('utm_source')||q.get('src')||'').toLowerCase().slice(0,40),rh='';
+    try{if(document.referrer)rh=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(e){}
+    if(!src){
+      if(!rh)src='direct';
+      else if(/kalbas\.fr$/.test(rh))src='kalbas';
+      else if(/google\./.test(rh))src='google';
+      else if(/instagram\./.test(rh))src='instagram';
+      else if(/facebook\.|fb\.|messenger\./.test(rh))src='facebook';
+      else if(/tiktok\./.test(rh))src='tiktok';
+      else if(/thefork|lafourchette/.test(rh))src='thefork';
+      else if(/petitfute/.test(rh))src='petitfute';
+      else if(/tripadvisor/.test(rh))src='tripadvisor';
+      else if(/bing\.|duckduckgo|qwant|ecosia|yahoo/.test(rh))src='autre moteur';
+      else if(/yavin/.test(rh))src='paiement';
+      else src='autre site';
+    }
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    function send(ev){
+      try{fetch(URL_,{method:'POST',keepalive:true,headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({site:SITE,event:ev,path:(location.pathname+location.hash).slice(0,200),source:src,ref_host:rh.slice(0,120)||null,device:dev,lang:(navigator.language||'').slice(0,12),tz:tz.slice(0,60),sid:sid})}).catch(function(){});}catch(e){}
+    }
+    window.kbTrack=send;
+    send('view');
+  }catch(e){}
 })();
 </script>
 </body>
