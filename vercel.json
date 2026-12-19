@@ -44,6 +44,45 @@
    }
   },
   {
+   "src": "/(en/)?food-order(/.*)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "status": 301,
+   "headers": {
+    "Location": "https://commander.kalbas.fr/"
+   }
+  },
+  {
+   "src": "/menu(/.*)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "status": 301,
+   "headers": {
+    "Location": "https://kalbas.fr/#carte"
+   }
+  },
+  {
+   "src": "/about(/.*)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "status": 301,
+   "headers": {
+    "Location": "https://kalbas.fr/#histoire"
+   }
+  },
+  {
    "src": "/en/(menu|our-menu|carte)(/.*)?",
    "has": [
     {
