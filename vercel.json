@@ -1,6 +1,10 @@
 {
  "routes": [
   {
+   "src": "/mentions-legales/?",
+   "dest": "/legal.html"
+  },
+  {
    "src": "/fr/menu(/.*)?",
    "has": [
     {
