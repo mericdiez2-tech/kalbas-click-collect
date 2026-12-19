@@ -440,7 +440,7 @@ const DEFAULT_PRODUCTS = [
   { id: 9, name: "Menu Kalbas Vegan", category: 'Menus', description: 'Plat + boisson + dessert', price: 17.8, available: true, has_drink: true, has_dessert: true },
   { id: 10, name: 'Accras x5', category: 'Petite faim', description: '', price: 4, available: true },
   { id: 11, name: 'Frites', category: 'Petite faim', description: '', price: 5, available: true },
-  { id: 12, name: 'Bissap maison', category: 'Boissons', description: '', price: 3, available: true },
+  { id: 12, name: 'Bissap', category: 'Boissons', description: '', price: 3, available: true },
   { id: 13, name: 'Coca-Cola 33 cl', category: 'Boissons', description: '', price: 2, available: true },
   { id: 14, name: 'Evian 50 cl', category: 'Boissons', description: '', price: 2.2, available: true },
   { id: 15, name: 'San Pellegrino', category: 'Boissons', description: '', price: 2.2, available: true },
@@ -660,7 +660,7 @@ function curProd() { return prodById(formulaId) || baseProd; }
 function desserts() { return products.filter(p => p.category === 'Desserts' && p.available); }
 function drinksAvail() {
   const l = products.filter(p => p.category === 'Boissons');
-  return l.length ? l : [{ name: 'Bissap maison', available: true }];
+  return l.length ? l : [{ name: 'Bissap', available: true }];
 }
 function openOpt(id) {
   if (settings.is_paused) return toast('Commandes momentanément en pause.');
