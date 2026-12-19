@@ -358,7 +358,7 @@ h1{font-size:30px!important}.salle{height:440px!important;margin-bottom:56px}.sa
     }
     var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
     function send(ev){
-      try{fetch(URL_,{method:'POST',keepalive:true,headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+      try{fetch('/api/hit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
         body:JSON.stringify({site:SITE,event:ev,path:(location.pathname+location.hash).slice(0,200),source:src,ref_host:rh.slice(0,120)||null,device:dev,lang:(navigator.language||'').slice(0,12),tz:tz.slice(0,60),sid:sid})}).catch(function(){});}catch(e){}
     }
     window.kbTrack=send;

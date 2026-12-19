@@ -376,7 +376,7 @@ async function loadStats(){
   $('skpi').innerHTML='<div class="empty">Chargement…</div>';$('sbody').innerHTML='';
   let rows=[];
   for(let i=0;i<30;i++){
-    const {data,error}=await sb.from('page_views').select('created_at,site,event,path,source,device,lang,tz,sid').gte('created_at',d.toISOString()).order('created_at',{ascending:false}).range(i*1000,i*1000+999);
+    const {data,error}=await sb.from('page_views').select('created_at,site,event,path,source,device,lang,tz,sid,city,region,country').gte('created_at',d.toISOString()).order('created_at',{ascending:false}).range(i*1000,i*1000+999);
     if(error){$('skpi').innerHTML='<div class="empty">Stats indisponibles pour le moment.</div>';return console.error(error)}
     rows=rows.concat(data||[]);if(!data||data.length<1000)break;
   }
@@ -412,7 +412,9 @@ function renderStats(){
   const F=Object.values(firstBySid);
   const DEV={mobile:'Téléphone',ordinateur:'Ordinateur',tablette:'Tablette'};
   const PAGE=r=>r.site==='commande'?'Commander':(r.site==='vitrine-en'?'kalbas.fr EN':'kalbas.fr')+(r.path&&r.path.includes('#')?' · '+({carte:'la carte',reserver:'réserver',histoire:'histoire',ambiance:'ambiance'}[r.path.split('#')[1]]||r.path.split('#')[1]):'');
-  const PLACE=r=>{const z=r.tz||'';if(z==='Europe/Paris')return 'France';if(!z)return 'Inconnu';return z.split('/').pop().replace(/_/g,' ')};
+  let DN=null;try{DN=new Intl.DisplayNames(['fr'],{type:'region'})}catch(e){}
+  const PLACE=r=>{if(r.country){try{return DN?DN.of(r.country):r.country}catch(e){return r.country}}const z=r.tz||'';if(z==='Europe/Paris')return 'France';if(!z)return 'Inconnu';return z.split('/').pop().replace(/_/g,' ')};
+  const CITY=r=>r.city?(r.city+(r.country&&r.country!=='FR'?' ('+r.country+')':'')):'Inconnue';
   const LANG=r=>{const l=(r.lang||'').slice(0,2).toLowerCase();return({fr:'Français',en:'Anglais',es:'Espagnol',de:'Allemand',it:'Italien',pt:'Portugais',nl:'Néerlandais',zh:'Chinois',ja:'Japonais',ar:'Arabe'})[l]||(l?l.toUpperCase():'Inconnue')};
   $('sbody').innerHTML=
     panel(tlT,'',`<div class="vbars">${tl}</div>`,'wide')+
@@ -420,9 +422,10 @@ function renderStats(){
     panel('Appareils','',hb(F,r=>DEV[r.device]||'Inconnu'))+
     panel('Pages les plus vues','',hb(V,PAGE))+
     panel('Heures d’affluence','Sur toute la période',`<div class="vbars hours">${vb(hrs)}</div>`)+
-    panel('Pays (d’après le fuseau horaire)','Approximatif',hb(F,PLACE))+
+    panel('Villes','D’après la connexion internet, approximatif',hb(F,CITY))+
+    panel('Pays','',hb(F,PLACE))+
     panel('Langue du téléphone ou de l’ordinateur','',hb(F,LANG))+
-    panel('Dernières visites','',`<div class="scr"><table class="vlist">${R.slice(0,15).map(r=>`<tr><td>${new Date(r.created_at).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${r.event==='order'?'<span class="tag ord">Commande</span>':r.event==='resa'?'<span class="tag res">Réservation</span>':'<span class="tag">Visite</span>'}</td><td>${esc(PAGE(r))}</td><td>${esc(SRC[r.source]||r.source||'')}</td><td>${esc(DEV[r.device]||'')}</td></tr>`).join('')}</table></div>`,'wide');
+    panel('Dernières visites','',`<div class="scr"><table class="vlist">${R.slice(0,15).map(r=>`<tr><td>${new Date(r.created_at).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${r.event==='order'?'<span class="tag ord">Commande</span>':r.event==='resa'?'<span class="tag res">Réservation</span>':'<span class="tag">Visite</span>'}</td><td>${esc(PAGE(r))}</td><td>${esc(SRC[r.source]||r.source||'')}</td><td>${esc(DEV[r.device]||'')}</td><td>${esc(r.city||'')}</td></tr>`).join('')}</table></div>`,'wide');
 }
 function panel(t,s,h,c){return `<div class="panel ${c||''}"><h3>${t}</h3>${s?`<p class="muted">${s}</p>`:''}${h}</div>`}
 function vb(a){const mx=Math.max(1,...a.map(x=>x[1]));return a.map(([l,v])=>`<div><i style="height:${Math.round(v/mx*100)}%">${v?`<b>${v}</b>`:''}</i><span>${esc(l)}</span></div>`).join('')}
