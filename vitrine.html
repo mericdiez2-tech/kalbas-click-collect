@@ -363,5 +363,11 @@ h1{font-size:30px!important}.salle{height:440px!important;margin-bottom:56px}.sa
   }catch(e){}
 })();
 </script>
+<script>
+/* Cache le macaron Click & Collect quand le bas de page est visible */
+(function(){try{var st=document.getElementById('sticker'),f=document.querySelector('footer');if(!st||!f||!('IntersectionObserver' in window))return;
+st.style.transition='opacity .3s ease,transform .3s ease';
+new IntersectionObserver(function(e){var on=e[0].isIntersecting;st.style.opacity=on?'0':'';st.style.transform=on?'scale(.6)':'';st.style.pointerEvents=on?'none':'';}).observe(f);}catch(e){}})();
+</script>
 </body>
 </html>
