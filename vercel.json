@@ -40,6 +40,45 @@
    }
   },
   {
+   "src": "/en/(menu|our-menu|carte)(/.*)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "status": 301,
+   "headers": {
+    "Location": "https://kalbas.fr/en#carte"
+   }
+  },
+  {
+   "src": "/en/(orders?|commandes|order-online)(/.*)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "status": 301,
+   "headers": {
+    "Location": "https://commander.kalbas.fr/"
+   }
+  },
+  {
+   "src": "/en/.+",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "status": 301,
+   "headers": {
+    "Location": "https://kalbas.fr/en"
+   }
+  },
+  {
    "src": "/en/?",
    "has": [
     {
