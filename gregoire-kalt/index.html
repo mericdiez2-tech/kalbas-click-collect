@@ -53,9 +53,27 @@ footer .lab{opacity:.6}
  body{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+body.locked>*:not(#gate){display:none!important}
+#gate{display:none;min-height:100vh;align-items:center;justify-content:center;padding:6vw;text-align:center}
+body.locked #gate{display:flex}
+#gate form{width:min(100%,380px);display:flex;flex-direction:column;gap:14px}
+#gate h1{font-weight:400;font-size:44px;margin:10px 0 6px}
+#gate input{font:inherit;font-size:18px;padding:12px 14px;border:1px solid var(--ligne);background:transparent;color:var(--creme);border-radius:0}
+#gate input::placeholder{color:rgba(241,230,214,.5)}
+#gate button{font-family:'Inter Tight',system-ui,sans-serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase;padding:15px;border:0;background:var(--creme);color:var(--vin);cursor:pointer}
+#gerr{min-height:1.4em;color:var(--rose);font-style:italic}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="gate"><form id="gform">
+  <p class="lab">Brouillon privé</p>
+  <h1>La Vigne à la <em style="color:var(--rose)">Chatte</em></h1>
+  <input id="gem" type="email" placeholder="E-mail" autocomplete="username" required>
+  <input id="gpw" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+  <button type="submit">Entrer</button>
+  <p id="gerr" role="alert"></p>
+</form></div>
+
 
 <header>
   <span class="lab">Grégoire Kalt · Vigneron</span>
@@ -140,6 +158,20 @@ footer .lab{opacity:.6}
 <script>
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var sb=supabase.createClient('https://zzmjuvggqgxohhuctyie.supabase.co','sb_publishable_N-6G7b-oYGbx6ly-ofa4AQ_3qDAAacs');
+  function open(){document.body.classList.remove('locked');window.scrollTo(0,0)}
+  sb.auth.getSession().then(function(r){if(r.data&&r.data.session)open()});
+  document.getElementById('gform').addEventListener('submit',async function(e){
+    e.preventDefault();var err=document.getElementById('gerr');err.textContent='';
+    var r=await sb.auth.signInWithPassword({email:document.getElementById('gem').value.trim(),password:document.getElementById('gpw').value});
+    if(r.error){err.textContent='Identifiants incorrects.';return}
+    open();
+  });
+})();
 </script>
 </body>
 </html>
