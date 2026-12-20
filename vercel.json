@@ -1,6 +1,10 @@
 {
  "routes": [
   {
+   "src": "/gregoire-kalt/?",
+   "dest": "/gregoire-kalt/index.html"
+  },
+  {
    "src": "/mentions-legales/?",
    "dest": "/legal.html"
   },
