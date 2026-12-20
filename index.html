@@ -6,7 +6,11 @@
 <title>Kalbas — Click &amp; Collect · Paris les Halles</title>
 <meta name="description" content="Comptoir caribéen à Châtelet. Commandez vos bowls Kalbas en ligne et récupérez-les au comptoir sans attente.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="apple-touch-icon" href="logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Kalbas">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -240,6 +244,18 @@ html{overflow-x:clip}section.cat,.cards,.card{overflow-x:clip}
 .card .btn:hover,.round:hover{animation:kwig .45s ease-in-out}
 .dock button.bump{animation:kbump .5s ease-in-out}
 @media (prefers-reduced-motion:reduce){.hero .slide,.hero-bottom{translate:none!important}.js .cat:not(.in) *,.js .card:not(.in) *{opacity:1!important;translate:none!important;scale:none!important}}
+/* Raccourci écran d'accueil */
+.shortcut{display:none;margin:14px 16px 0;background:var(--noir);color:var(--creme);padding:14px 14px 14px 16px;align-items:center;gap:12px;border-radius:14px}
+.shortcut.show{display:flex}
+.shortcut img{width:44px;height:44px;border-radius:11px;flex:none}
+.shortcut .t{flex:1;min-width:0;font-size:15px;line-height:1.35}
+.shortcut .t b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.04em;color:var(--jaune)}
+.shortcut .scgo{border:0;background:var(--jaune);color:var(--noir);font:700 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;border-radius:999px;flex:none}
+.shortcut .scx{border:0;background:none;color:var(--creme);padding:6px;opacity:.75;flex:none;align-self:flex-start;display:flex;position:static;width:auto;height:auto}
+.shortcut .how{display:none;margin-top:6px;font-size:14px;opacity:.9}
+.shortcut.ios .how,.shortcut.manual .how{display:block}
+.shortcut.ios .scgo,.shortcut.manual .scgo{display:none}
+.footlink{display:none;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
@@ -269,7 +285,13 @@ html{overflow-x:clip}section.cat,.cards,.card{overflow-x:clip}
 <div class="notice closed" id="notice-closed" role="status"></div>
 
 <nav class="tabs" id="tabs" aria-label="Catégories"></nav>
-<main id="carte"><div id="menu-list"></div></main>
+<main id="carte"><div class="shortcut" id="shortcut" role="region" aria-label="Raccourci Kalbas">
+  <img src="/icon-192.png" alt="" width="44" height="44">
+  <div class="t"><b>Gagnez du temps</b>Gardez un raccourci Kalbas sur votre écran d’accueil.
+    <div class="how" id="sc-how"></div></div>
+  <button class="scgo" id="sc-go" type="button">Ajouter</button>
+  <button class="scx" id="sc-x" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div><div id="menu-list"></div></main>
 
 <footer>
   <div class="wrap g">
@@ -283,6 +305,7 @@ html{overflow-x:clip}section.cat,.cards,.card{overflow-x:clip}
       <p><a href="https://www.google.com/maps/search/?api=1&query=Kalbas+Passage+des+Ling%C3%A8res+75001+Paris" target="_blank" rel="noopener"><b>Itinéraire</b></a></p>
       <p style="margin-top:16px"><b>Horaires</b><br>Mardi au samedi · midi et soir<br>Fermé dimanche et lundi</p>
       <p><a href="tel:+33619566074">06 19 56 60 74</a></p>
+      <p><button class="footlink" id="sc-foot" type="button">Raccourci sur l’écran d’accueil</button></p>
     </div>
     <div>
       <p><b>Click &amp; Collect</b><br>Commandez en ligne, payez par carte en ligne ou au comptoir au retrait.</p>
@@ -922,7 +945,7 @@ async function placeOrder() {
   const { data: ins, error } = await db.from('orders').insert([row]).select('id').single();
   if (error) { console.error(error); btn.disabled = false; showStepLabel(); err.textContent = 'Commande non enregistrée, merci de réessayer.'; return; }
   if (ins && ins.id) db.functions.invoke('order-confirm', { body: { id: ins.id } }).catch(() => {});
-  try { window.kbTrack && kbTrack('order'); } catch (e) {}
+  try { window.kbTrack && kbTrack('order'); localStorage.setItem('kb_ordered','1'); } catch (e) {}
   cart = []; appliedPromo = null; document.getElementById('promo-inp').value = ''; document.getElementById('promo-info').textContent = '';
   refreshDock(); renderMenu(); closeBag();
   showConfirm({ title: 'Commande<br>confirmée', badge: 'À régler au comptoir', num, slot,
@@ -950,7 +973,7 @@ async function fetchOrderStatus(oid) {
 }
 async function showReturn(ok, oid) {
   if (!ok) { showConfirm({ title: 'Paiement<br>annulé', badge: '', num: '', slot: '', msg: "Votre commande n'a pas été payée. Vous pouvez la refaire depuis la carte. Un souci ? 06 19 56 60 74" }); return; }
-  setTimeout(() => { try { const k = 'kb_ord_' + location.search; if (window.kbTrack && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); kbTrack('order'); } } catch (e) {} }, 0);
+  setTimeout(() => { try { const k = 'kb_ord_' + location.search; if (window.kbTrack && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); kbTrack('order'); try{localStorage.setItem('kb_ordered','1')}catch(e){} } } catch (e) {} }, 0);
   showConfirm({ title: 'Merci !', badge: 'Vérification du paiement…', num: '', slot: '', msg: 'Votre commande est transmise au restaurant. Un souci ? 06 19 56 60 74' });
   if (!db || !oid) return;
   for (let k = 0; k < 12; k++) {
@@ -1132,6 +1155,36 @@ setInterval(() => { renderTopStatus(); }, 60000);
     send('view');
   }catch(e){}
 })();
+</script>
+<script>
+/* Raccourci écran d'accueil : discret, mobile seulement, pour les habitués */
+(function(){try{
+  var ua=navigator.userAgent, mobile=/iPhone|iPad|iPod|Android/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var LS={g:function(k){try{return localStorage.getItem(k)}catch(e){return null}},s:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  if(!mobile||standalone)return;
+  var v=+(LS.g('kb_visits')||0)+1; LS.s('kb_visits',v);
+  var el=document.getElementById('shortcut'), how=document.getElementById('sc-how'), deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+  function setup(){
+    el.classList.remove('ios','manual');
+    if(deferred) return;
+    if(ios){el.classList.add('ios');how.innerHTML='Touchez <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px" aria-label="Partager"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> puis « Sur l’écran d’accueil ».';}
+    else{el.classList.add('manual');how.textContent='Ouvrez le menu ⋮ du navigateur, puis « Ajouter à l’écran d’accueil ».';}
+  }
+  function show(){setup();el.classList.add('show');}
+  window.kbShortcut=function(){show();el.scrollIntoView({behavior:'smooth',block:'center'});};
+  document.getElementById('sc-x').onclick=function(){el.classList.remove('show');LS.s('kb_sc_closed','1');};
+  document.getElementById('sc-go').onclick=async function(){
+    if(deferred){deferred.prompt();try{var r=await deferred.userChoice;if(r.outcome==='accepted'){el.classList.remove('show');LS.s('kb_sc_closed','1');}}catch(e){}deferred=null;}
+    else setup();
+  };
+  window.addEventListener('appinstalled',function(){el.classList.remove('show');LS.s('kb_sc_closed','1');});
+  var fl=document.getElementById('sc-foot'); if(fl){fl.style.display='inline';fl.onclick=function(){window.kbShortcut();};}
+  if(LS.g('kb_sc_closed'))return;
+  if(v>=2||LS.g('kb_ordered')) setTimeout(show,1200);
+}catch(e){}})();
 </script>
 </body>
 </html>
