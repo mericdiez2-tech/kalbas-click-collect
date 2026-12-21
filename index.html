@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/vendor/supabase-2.121.0.js"></script>
 <style>
 :root{--jaune:#EBB021;--rouge:#9E3732;--sable:#E1CDA7;--noir:#1B1E18;--vert:#3C683C;--rose:#D9827A;--creme:#EDE0C4;--creme2:#F4EAD2;--noir2:#262A22;--ok:#5DBB63;--danger:#E0645C}
 *{box-sizing:border-box;min-width:0}
@@ -428,7 +428,8 @@ html{overflow-x:clip}section.cat,.cards,.card{overflow-x:clip}
 const SUPABASE_URL = 'https://zzmjuvggqgxohhuctyie.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_N-6G7b-oYGbx6ly-ofa4AQ_3qDAAacs';
 const hasSupabaseKey = SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('REMPLACEZ');
-const db = hasSupabaseKey ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let db = null;
+try { if (hasSupabaseKey && window.supabase) db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { db = null; }
 
 /* ===== Horaires de retrait ===== */
 const SERVICES = [[12, 0, 15, 0, 'Midi'], [18, 0, 21, 15, 'Soir']]; // début h, min, fin h, min
