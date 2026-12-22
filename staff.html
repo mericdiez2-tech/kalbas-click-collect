@@ -319,6 +319,7 @@ const eur=n=>Number(n||0).toFixed(2).replace('.',',')+' €';
 const hm=d=>new Date(d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const NEXT={new:['preparing','Lancer la préparation'],preparing:['ready','Commande prête'],ready:['done','Remise au client']};
 const LAB={new:'Nouvelle',preparing:'En préparation',ready:'Prête',done:'Remise',cancelled:'Annulée'};
+const GERANT=/^(www\.)?kalbas\.fr$/.test(location.hostname);
 const st={orders:[],hist:[],products:[],settings:{},known:null,audio:null,el:null,ready:false,sound:true,tab:'orders',on:false,wake:null,alarm:null,fresh:new Set()};
 const awaiting=o=>o.payment_method==='online_cb_tr'&&o.payment_status!=='paid';
 const isNew=o=>o.status==='new'&&!awaiting(o);
@@ -345,20 +346,28 @@ $('lf').onsubmit=async e=>{
 async function out(){if(st.alarm)clearInterval(st.alarm);await sb.auth.signOut();location.reload()}
 (async()=>{const {data}=await sb.auth.getSession();data.session?start():$('login').classList.remove('hide')})();
 $('gobtn').onclick=()=>{unlock();st.ready=true;$('startgate').classList.add('hide');keepAwake();setTimeout(()=>{beep();toast('Son activé : vous entendrez chaque nouvelle commande.')},150)};
-window.addEventListener('focus',()=>document.title="Staff · Kalbas'");
+window.addEventListener('focus',()=>document.title=GERANT?"Gestion · Kalbas'":"Staff · Kalbas'");
+/* Deux espaces : employés (commander.kalbas.fr/staff.html) et gérant (kalbas.fr/staff) */
+(function(){
+  const equipe=['orders','resa'], gerant=['hist','stats','menu','settings'];
+  const keep=GERANT?gerant:equipe;
+  document.querySelectorAll('.tabs button').forEach(b=>{if(!keep.includes(b.dataset.t))b.style.display='none';});
+  if(GERANT){st.tab='menu';document.title="Gestion · Kalbas'";const bs=$('bs');if(bs)bs.style.display='none';}
+})();
 
 function start(){
   if(st.on)return;st.on=true;
   $('login').classList.add('hide');$('app').classList.remove('hide');
   $('hd').value=new Date().toLocaleDateString('sv-SE');
   $('hd').onchange=loadHist;$('hq').oninput=renderHist;
-  if(!st.ready)$('startgate').classList.remove('hide');
+  if(!st.ready&&!GERANT)$('startgate').classList.remove('hide');
+  if(GERANT)openTab('menu');
   keepAwake();
   refresh();
   tick();setInterval(tick,15000);
   sb.channel('staff').on('postgres_changes',{event:'*',schema:'public'},refresh).subscribe(s=>{$('live').classList.toggle('off',s!=='SUBSCRIBED');$('live').lastChild.textContent=s==='SUBSCRIBED'?'En direct':'Reconnexion…'});
   setInterval(refresh,20000);
-  st.alarm=setInterval(()=>{if(st.orders.some(isNew))beep()},12000);
+  if(!GERANT)st.alarm=setInterval(()=>{if(st.orders.some(isNew))beep()},12000);
 }
 
 /* Onglets */
@@ -375,6 +384,7 @@ $('lockf').onsubmit=async e=>{
 };
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b));
 function showTab(b){
+  if(b.style.display==='none')return;
   const priv=t=>t==='hist'||t==='stats';
   if(priv(b.dataset.t)&&Date.now()>st.cashUntil){st.want=b.dataset.t;$('lockerr').textContent='';$('lockdlg').showModal();setTimeout(()=>$('lockpw').focus(),50);return}
   if(!priv(b.dataset.t))st.cashUntil=Math.min(st.cashUntil,Date.now()+60e3);
@@ -386,7 +396,7 @@ function showTab(b){
   if(st.tab==='resa')loadResa();
   render(true);
 }
-setInterval(()=>{if((st.tab==='hist'||st.tab==='stats')&&Date.now()>st.cashUntil){$('hlist').innerHTML='';$('hsum').innerHTML='';$('skpi').innerHTML='';$('sbody').innerHTML='';openTab('orders');toast('Accès refermé.')}},15000);
+setInterval(()=>{if((st.tab==='hist'||st.tab==='stats')&&Date.now()>st.cashUntil){$('hlist').innerHTML='';$('hsum').innerHTML='';$('skpi').innerHTML='';$('sbody').innerHTML='';openTab(GERANT?'menu':'orders');toast('Accès refermé.')}},15000);
 
 
 /* Statistiques des sites (compteur anonyme, sans cookie) */
@@ -516,7 +526,7 @@ function webBeep(){
 function notify(){
   const ids=new Set(st.orders.filter(isNew).map(o=>o.id));
   const nw=st.known?[...ids].filter(i=>!st.known.has(i)):[];
-  if(nw.length){beep();document.title='🔔 Nouvelle commande';nw.forEach(i=>st.fresh.add(i));setTimeout(()=>{nw.forEach(i=>st.fresh.delete(i))},8000);if(navigator.vibrate)navigator.vibrate([300,150,300])}
+  if(nw.length&&!GERANT){beep();document.title='🔔 Nouvelle commande';nw.forEach(i=>st.fresh.add(i));setTimeout(()=>{nw.forEach(i=>st.fresh.delete(i))},8000);if(navigator.vibrate)navigator.vibrate([300,150,300])}
   st.known=ids;
 }
 
