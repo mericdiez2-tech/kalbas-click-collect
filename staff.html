@@ -349,10 +349,10 @@ $('gobtn').onclick=()=>{unlock();st.ready=true;$('startgate').classList.add('hid
 window.addEventListener('focus',()=>document.title=GERANT?"Gestion · Kalbas'":"Staff · Kalbas'");
 /* Deux espaces : employés (commander.kalbas.fr/staff.html) et gérant (kalbas.fr/staff) */
 (function(){
-  const equipe=['orders','resa'], gerant=['hist','stats','menu','settings'];
+  const equipe=['orders','resa'], gerant=['orders','resa','hist','stats','menu','settings'];
   const keep=GERANT?gerant:equipe;
   document.querySelectorAll('.tabs button').forEach(b=>{if(!keep.includes(b.dataset.t))b.style.display='none';});
-  if(GERANT){st.tab='menu';document.title="Gestion · Kalbas'";const bs=$('bs');if(bs)bs.style.display='none';}
+  if(GERANT){document.title="Gestion · Kalbas'";const bs=$('bs');if(bs)bs.style.display='none';}
 })();
 
 function start(){
@@ -361,7 +361,7 @@ function start(){
   $('hd').value=new Date().toLocaleDateString('sv-SE');
   $('hd').onchange=loadHist;$('hq').oninput=renderHist;
   if(!st.ready&&!GERANT)$('startgate').classList.remove('hide');
-  if(GERANT){openTab('menu');sb.rpc('is_gerant').then(r=>{if(r&&r.data===false){$('app').innerHTML='<div style="min-height:80vh;display:grid;place-items:center;text-align:center;padding:30px"><div><h1 class="anton" style="font-size:44px;margin:0 0 10px">Accès réservé au gérant</h1><p style="font-size:19px">Ce compte n’a accès qu’aux commandes et aux réservations, sur commander.kalbas.fr/staff.html.</p><button class="btn y" onclick="out()" style="margin-top:18px">Se déconnecter</button></div></div>';}});}
+  if(GERANT){sb.rpc('is_gerant').then(r=>{if(r&&r.data===false){$('app').innerHTML='<div style="min-height:80vh;display:grid;place-items:center;text-align:center;padding:30px"><div><h1 class="anton" style="font-size:44px;margin:0 0 10px">Accès réservé au gérant</h1><p style="font-size:19px">Ce compte n’a accès qu’aux commandes et aux réservations, sur commander.kalbas.fr/staff.html.</p><button class="btn y" onclick="out()" style="margin-top:18px">Se déconnecter</button></div></div>';}});}
   keepAwake();
   refresh();
   tick();setInterval(tick,15000);
@@ -396,7 +396,7 @@ function showTab(b){
   if(st.tab==='resa')loadResa();
   render(true);
 }
-setInterval(()=>{if(!GERANT&&(st.tab==='hist'||st.tab==='stats')&&Date.now()>st.cashUntil){$('hlist').innerHTML='';$('hsum').innerHTML='';$('skpi').innerHTML='';$('sbody').innerHTML='';openTab(GERANT?'menu':'orders');toast('Accès refermé.')}},15000);
+setInterval(()=>{if(!GERANT&&(st.tab==='hist'||st.tab==='stats')&&Date.now()>st.cashUntil){$('hlist').innerHTML='';$('hsum').innerHTML='';$('skpi').innerHTML='';$('sbody').innerHTML='';openTab('orders');toast('Accès refermé.')}},15000);
 
 
 /* Statistiques des sites (compteur anonyme, sans cookie) */
