@@ -16,6 +16,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/vendor/supabase-2.121.0.js"></script>
+<script>
+/* Notifications Kalbas (web push) */
+window.KB_VAPID='BMdk4-TVjWSllkJF891nxT1N7bjcqsNiDBj3e4jSdwOQweDIPgbg9ffEwIbLaQvb5XZvQ2ts35McuqbsvYY3txI';
+(function(){try{if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}}catch(e){}})();
+window.kbPushSupported=function(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;};
+window.kbIsIOS=function(){var ua=navigator.userAgent;return /iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);};
+window.kbStandalone=function(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;};
+window.kbSubscribe=async function(){
+  if(!kbPushSupported())throw new Error('unsupported');
+  var perm=await Notification.requestPermission(); if(perm!=='granted')throw new Error('denied');
+  var reg=await navigator.serviceWorker.ready;
+  var k=KB_VAPID.replace(/-/g,'+').replace(/_/g,'/'); k+= '='.repeat((4-k.length%4)%4);
+  var raw=atob(k), arr=new Uint8Array(raw.length); for(var i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
+  var sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:arr});
+  var j=sub.toJSON(); return {endpoint:j.endpoint,p256dh:j.keys&&j.keys.p256dh,auth:j.keys&&j.keys.auth};
+};
+</script>
+
 <style>
 :root{--jaune:#EBB021;--rouge:#9E3732;--sable:#E1CDA7;--noir:#1B1E18;--vert:#3C683C;--rose:#D9827A;--creme:#EDE0C4;--creme2:#F4EAD2;--noir2:#262A22;--ok:#5DBB63;--danger:#E0645C}
 *{box-sizing:border-box;min-width:0}
@@ -287,7 +305,7 @@ html{overflow-x:clip}section.cat,.cards,.card{overflow-x:clip}
 <nav class="tabs" id="tabs" aria-label="Catégories"></nav>
 <main id="carte"><div class="shortcut" id="shortcut" role="region" aria-label="Raccourci Kalbas">
   <img src="/icon-192.png" alt="" width="44" height="44">
-  <div class="t"><b>Gagnez du temps</b>Gardez un raccourci Kalbas sur votre écran d’accueil.
+  <div class="t"><b>Gagnez du temps</b>Un raccourci Kalbas sur votre écran d’accueil : commandez en deux gestes, et soyez prévenu quand c’est prêt.
     <div class="how" id="sc-how"></div></div>
   <button class="scgo" id="sc-go" type="button">Ajouter</button>
   <button class="scx" id="sc-x" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -407,6 +425,10 @@ html{overflow-x:clip}section.cat,.cards,.card{overflow-x:clip}
       <p style="font-weight:700">Votre numéro de retrait</p>
       <p id="ok-slot"></p>
       <p id="ok-msg"></p>
+      <div id="ok-push" style="display:none;margin:6px 0 14px">
+        <button class="btn main" id="ok-push-btn" type="button" onclick="kbNotifyReady()" style="width:100%">🔔 Me prévenir quand c’est prêt</button>
+        <p id="ok-push-msg" style="font-size:15px;margin:8px 0 0"></p>
+      </div>
       <p style="font-size:17px">Passage des Lingères, 75001 Paris 1er</p>
       <div class="acts">
         <a class="btn main" href="https://www.google.com/maps/search/?api=1&query=Kalbas+Passage+des+Ling%C3%A8res+75001+Paris" target="_blank" rel="noopener">Itinéraire</a>
@@ -946,6 +968,7 @@ async function placeOrder() {
   const { data: ins, error } = await db.from('orders').insert([row]).select('id').single();
   if (error) { console.error(error); btn.disabled = false; showStepLabel(); err.textContent = 'Commande non enregistrée, merci de réessayer.'; return; }
   if (ins && ins.id) db.functions.invoke('order-confirm', { body: { id: ins.id } }).catch(() => {});
+  window.kbOrderId = ins && ins.id;
   try { window.kbTrack && kbTrack('order'); localStorage.setItem('kb_ordered','1'); } catch (e) {}
   cart = []; appliedPromo = null; document.getElementById('promo-inp').value = ''; document.getElementById('promo-info').textContent = '';
   refreshDock(); renderMenu(); closeBag();
@@ -963,6 +986,7 @@ function showConfirm(o) {
   document.getElementById('ok-slot').textContent = o.slot || '';
   document.getElementById('ok-msg').textContent = o.msg || '';
   document.getElementById('ok-modal').classList.add('open');
+  try { kbPushOffer(); } catch (e) {}
 }
 function closeOk() { document.getElementById('ok-modal').classList.remove('open'); }
 async function fetchOrderStatus(oid) {
@@ -973,9 +997,11 @@ async function fetchOrderStatus(oid) {
   return null;
 }
 async function showReturn(ok, oid) {
+  window.kbOrderId = null;
   if (!ok) { showConfirm({ title: 'Paiement<br>annulé', badge: '', num: '', slot: '', msg: "Votre commande n'a pas été payée. Vous pouvez la refaire depuis la carte. Un souci ? 06 19 56 60 74" }); return; }
   setTimeout(() => { try { const k = 'kb_ord_' + location.search; if (window.kbTrack && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); kbTrack('order'); try{localStorage.setItem('kb_ordered','1')}catch(e){} } } catch (e) {} }, 0);
   showConfirm({ title: 'Merci !', badge: 'Vérification du paiement…', num: '', slot: '', msg: 'Votre commande est transmise au restaurant. Un souci ? 06 19 56 60 74' });
+  window.kbOrderId = oid; kbPushOffer();
   if (!db || !oid) return;
   for (let k = 0; k < 12; k++) {
     let s = null; try { s = await fetchOrderStatus(oid); } catch (e) {}
@@ -986,6 +1012,32 @@ async function showReturn(ok, oid) {
       if (paid && (s.sms_sent || k >= 4)) return;
     }
     await new Promise(r => setTimeout(r, 3000));
+  }
+}
+
+
+/* ===== Prévenir le client quand sa commande est prête ===== */
+function kbPushOffer() {
+  const box = document.getElementById('ok-push'), btn = document.getElementById('ok-push-btn'), msg = document.getElementById('ok-push-msg');
+  if (!window.kbOrderId) { box.style.display = 'none'; return; }
+  box.style.display = 'block'; btn.style.display = ''; msg.textContent = '';
+  if (window.kbPushSupported && kbPushSupported() && !(kbIsIOS() && !kbStandalone())) return;
+  btn.style.display = 'none';
+  msg.textContent = kbIsIOS()
+    ? 'Astuce : avec le raccourci Kalbas sur votre écran d’accueil, vous êtes prévenu dès que votre commande est prête.'
+    : 'Votre navigateur ne permet pas les notifications : surveillez simplement le SMS ou l’heure de votre créneau.';
+}
+async function kbNotifyReady() {
+  const btn = document.getElementById('ok-push-btn'), msg = document.getElementById('ok-push-msg');
+  btn.disabled = true;
+  try {
+    const sub = await kbSubscribe();
+    const { error } = await db.from('push_subscriptions').insert([{ role: 'client', order_id: String(window.kbOrderId), endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth }]);
+    if (error) throw error;
+    btn.style.display = 'none'; msg.textContent = 'C’est noté : on vous prévient dès que votre commande est prête.';
+  } catch (e) {
+    btn.disabled = false;
+    msg.textContent = (e && e.message === 'denied') ? 'Les notifications sont bloquées. Vous pouvez les autoriser dans les réglages du téléphone.' : 'Impossible d’activer les notifications pour le moment.';
   }
 }
 

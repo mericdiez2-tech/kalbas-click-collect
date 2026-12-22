@@ -6,9 +6,30 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1B1E18">
+<link rel="manifest" href="/staff.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon-staff.png">
+<meta name="apple-mobile-web-app-title" content="Kalbas Staff">
 <title>Staff · Kalbas</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="/vendor/supabase-2.121.0.js"></script>
+<script>
+/* Notifications Kalbas (web push) */
+window.KB_VAPID='BMdk4-TVjWSllkJF891nxT1N7bjcqsNiDBj3e4jSdwOQweDIPgbg9ffEwIbLaQvb5XZvQ2ts35McuqbsvYY3txI';
+(function(){try{if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}}catch(e){}})();
+window.kbPushSupported=function(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;};
+window.kbIsIOS=function(){var ua=navigator.userAgent;return /iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);};
+window.kbStandalone=function(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;};
+window.kbSubscribe=async function(){
+  if(!kbPushSupported())throw new Error('unsupported');
+  var perm=await Notification.requestPermission(); if(perm!=='granted')throw new Error('denied');
+  var reg=await navigator.serviceWorker.ready;
+  var k=KB_VAPID.replace(/-/g,'+').replace(/_/g,'/'); k+= '='.repeat((4-k.length%4)%4);
+  var raw=atob(k), arr=new Uint8Array(raw.length); for(var i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
+  var sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:arr});
+  var j=sub.toJSON(); return {endpoint:j.endpoint,p256dh:j.keys&&j.keys.p256dh,auth:j.keys&&j.keys.auth};
+};
+</script>
+
 <style>
 :root{--noir:#1B1E18;--noir2:#262A22;--creme:#F4EAD2;--creme2:#EDE0C4;--sable:#E1CDA7;--jaune:#EBB021;--rouge:#B23A30;--vert:#2F6B3A;--rose:#D9827A;--mut:#6B6658;--line:#D9CCB0}
 *{box-sizing:border-box}
@@ -210,6 +231,7 @@ dialog::backdrop{background:#1B1E18aa}
     <h1 class="anton">Prêt pour le service ?</h1>
     <p>Touchez le bouton pour activer la sonnerie des nouvelles commandes et garder l'écran allumé. Laissez cette page ouverte au premier plan.</p>
     <button class="btn y" id="gobtn">Démarrer le service</button>
+    <p class="muted" style="margin-top:18px;font-size:15px">Astuce : activez les notifications dans <b>Réglages</b> pour être prévenu d’une nouvelle commande même écran éteint.</p>
   </div>
 </div>
 
@@ -653,9 +675,33 @@ function renderMenu(){
     `<div class="prod ${p.available?'':'off'}"><div><b style="font-size:19px">${esc(p.name)}</b> · ${eur(p.price)}<div class="muted">${esc(p.description)}</div></div>
     <div class="act"><span class="cond" style="font-size:14px;color:${p.available?'var(--vert)':'var(--rouge)'}">${p.available?'Disponible':'Épuisé'}</span><label class="sw"><input type="checkbox" ${p.available?'checked':''} aria-label="Disponible : ${esc(p.name)}" onchange="avail('${esc(p.id)}',this.checked)"><span></span></label><button class="btn sec" onclick="edit('${esc(p.id)}')">Modifier</button></div></div>`).join('')).join('');
 }
+
+/* ===== Notifications staff (web push) ===== */
+function pushStateText(){
+  if(!kbPushSupported())return kbIsIOS()?'Sur iPhone : ajoutez d’abord cette page à l’écran d’accueil (Partager → Sur l’écran d’accueil), puis ouvrez-la depuis l’icône « Kalbas Staff ».':'Ce navigateur ne gère pas les notifications.';
+  if(kbIsIOS()&&!kbStandalone())return 'Ouvrez la page depuis l’icône « Kalbas Staff » de l’écran d’accueil pour activer les notifications.';
+  if(Notification.permission==='granted'&&localStorage.getItem('kb_staff_push'))return 'Activées sur cet appareil : une notification arrive à chaque nouvelle commande.';
+  if(Notification.permission==='denied')return 'Bloquées : autorisez les notifications pour cette page dans les réglages du téléphone.';
+  return 'Recevez une notification à chaque nouvelle commande, même écran éteint.';
+}
+async function staffPush(){
+  const b=$('pushbtn');b.disabled=true;
+  try{
+    const sub=await kbSubscribe();
+    const {error}=await sb.from('push_subscriptions').insert([{role:'staff',endpoint:sub.endpoint,p256dh:sub.p256dh,auth:sub.auth}]);
+    if(error&&!String(error.message).includes('duplicate'))throw error;
+    localStorage.setItem('kb_staff_push','1');
+    await sb.functions.invoke('push-notify',{body:{test:true}}).catch(()=>{});
+    toast('Notifications activées : une notification de test arrive.');
+  }catch(e){toast(e&&e.message==='denied'?'Notifications refusées.':'Activation impossible : '+(e&&e.message||'erreur'));}
+  b.disabled=false;if($('pushstate'))$('pushstate').textContent=pushStateText();
+}
+
 function renderSettings(){
   const s=st.settings;
-  $('settings').innerHTML=`<h2 class="ptitle" style="margin-top:4px">Le site de commande</h2>
+  $('settings').innerHTML=`<h2 class="ptitle" style="margin-top:4px">Notifications sur cet appareil</h2>
+  <div class="prod"><div><b style="font-size:19px">Nouvelles commandes</b><div class="muted" id="pushstate">${pushStateText()}</div></div><div class="act"><button class="btn y" id="pushbtn" onclick="staffPush()">Activer</button></div></div>
+  <h2 class="ptitle">Le site de commande</h2>
   <div class="prod"><div><b style="font-size:19px">Prendre des commandes</b><div class="muted">En pause, le site affiche « commandes en pause » et n’accepte plus rien.</div></div><div class="act"><span class="cond" style="font-size:14px;color:${s.is_paused?'var(--rouge)':'var(--vert)'}">${s.is_paused?'En pause':'Ouvert'}</span><label class="sw"><input type="checkbox" ${s.is_paused?'':'checked'} aria-label="Prendre des commandes" onchange="this.checked=!this.checked;tog('is_paused')"><span></span></label></div></div>
   <div class="prod"><div><b style="font-size:19px">Paiement en ligne (Yavin)</b><div class="muted">Désactivé, les clients paient tous au comptoir.</div></div><div class="act"><span class="cond" style="font-size:14px;color:${s.yavin_online_enabled?'var(--vert)':'var(--mut)'}">${s.yavin_online_enabled?'Activé':'Désactivé'}</span><label class="sw"><input type="checkbox" ${s.yavin_online_enabled?'checked':''} aria-label="Paiement en ligne" onchange="this.checked=!this.checked;tog('yavin_online_enabled')"><span></span></label></div></div>
   <h2 class="ptitle">Code promo et créneaux</h2>
