@@ -690,9 +690,9 @@ function renderMenu(){
 function pushStateText(){
   if(!kbPushSupported())return kbIsIOS()?'Sur iPhone : ajoutez d’abord cette page à l’écran d’accueil (Partager → Sur l’écran d’accueil), puis ouvrez-la depuis l’icône « Kalbas Staff ».':'Ce navigateur ne gère pas les notifications.';
   if(kbIsIOS()&&!kbStandalone())return 'Ouvrez la page depuis l’icône « Kalbas Staff » de l’écran d’accueil pour activer les notifications.';
-  if(Notification.permission==='granted'&&localStorage.getItem('kb_staff_push'))return 'Activées sur cet appareil : une notification arrive à chaque nouvelle commande.';
+  if(Notification.permission==='granted'&&localStorage.getItem('kb_staff_push'))return 'Activées sur cet appareil : une notification arrive à chaque nouvelle commande et réservation.';
   if(Notification.permission==='denied')return 'Bloquées : autorisez les notifications pour cette page dans les réglages du téléphone.';
-  return 'Recevez une notification à chaque nouvelle commande, même écran éteint.';
+  return 'Recevez une notification à chaque nouvelle commande et réservation, même écran éteint.';
 }
 async function staffPush(){
   const b=$('pushbtn');b.disabled=true;
@@ -710,7 +710,7 @@ async function staffPush(){
 function renderSettings(){
   const s=st.settings;
   $('settings').innerHTML=`<h2 class="ptitle" style="margin-top:4px">Notifications sur cet appareil</h2>
-  <div class="prod"><div><b style="font-size:19px">Nouvelles commandes</b><div class="muted" id="pushstate">${pushStateText()}</div></div><div class="act"><button class="btn y" id="pushbtn" onclick="staffPush()">Activer</button></div></div>
+  <div class="prod"><div><b style="font-size:19px">Nouvelles commandes et réservations</b><div class="muted" id="pushstate">${pushStateText()}</div></div><div class="act"><button class="btn y" id="pushbtn" onclick="staffPush()">Activer</button></div></div>
   <h2 class="ptitle">Le site de commande</h2>
   <div class="prod"><div><b style="font-size:19px">Prendre des commandes</b><div class="muted">En pause, le site affiche « commandes en pause » et n’accepte plus rien.</div></div><div class="act"><span class="cond" style="font-size:14px;color:${s.is_paused?'var(--rouge)':'var(--vert)'}">${s.is_paused?'En pause':'Ouvert'}</span><label class="sw"><input type="checkbox" ${s.is_paused?'':'checked'} aria-label="Prendre des commandes" onchange="this.checked=!this.checked;tog('is_paused')"><span></span></label></div></div>
   <div class="prod"><div><b style="font-size:19px">Paiement en ligne (Yavin)</b><div class="muted">Désactivé, les clients paient tous au comptoir.</div></div><div class="act"><span class="cond" style="font-size:14px;color:${s.yavin_online_enabled?'var(--vert)':'var(--mut)'}">${s.yavin_online_enabled?'Activé':'Désactivé'}</span><label class="sw"><input type="checkbox" ${s.yavin_online_enabled?'checked':''} aria-label="Paiement en ligne" onchange="this.checked=!this.checked;tog('yavin_online_enabled')"><span></span></label></div></div>
