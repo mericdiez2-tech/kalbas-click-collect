@@ -965,7 +965,10 @@ async function placeOrder() {
   if (!db) { btn.disabled = false; showStepLabel(); err.textContent = 'Service momentanément indisponible, merci de réessayer.'; return; }
   const row = { order_number: num, customer_name: name, customer_phone: phone, pickup_slot: slot, items: orderCart, subtotal: sub,
     promo_code: disc > 0 ? appliedPromo : null, discount: disc, total: tot, payment_method: 'on_site', payment_status: 'unpaid', status: 'new' };
-  const { data: ins, error } = await db.from('orders').insert([row]).select('id').single();
+  const newId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+  row.id = newId;
+  const { error } = await db.from('orders').insert([row]);
+  const ins = error ? null : { id: newId };
   if (error) { console.error(error); btn.disabled = false; showStepLabel(); err.textContent = 'Commande non enregistrée, merci de réessayer.'; return; }
   if (ins && ins.id) db.functions.invoke('order-confirm', { body: { id: ins.id } }).catch(() => {});
   window.kbOrderId = ins && ins.id;

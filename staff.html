@@ -241,7 +241,7 @@ dialog::backdrop{background:#1B1E18aa}
     <span class="clock anton" id="clock"></span>
     <span class="live" id="live"><i></i><span>En direct</span></span>
     <div class="hbtns">
-      <button id="bp" class="pill" onclick="tog('is_paused')"></button>
+      <button id="bp" class="pill" onclick="if(GERANT)tog('is_paused')"></button>
       <button id="bs" class="pill" onclick="sound()"></button>
       <button class="pill" onclick="out()">Quitter</button>
     </div>
