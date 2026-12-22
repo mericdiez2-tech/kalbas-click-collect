@@ -196,6 +196,8 @@ dialog::backdrop{background:#1B1E18aa}
 .dayh b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px}
 .svc{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px}
 .svc.closed{background:#FCE2DD}
+.svcsel{display:flex;flex-direction:column;gap:4px;margin-top:10px;font:600 13px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em}.svcsel select{font:600 16px Barlow,sans-serif;padding:10px;border:2px solid var(--noir);border-radius:10px;background:#fff;text-transform:none;letter-spacing:0}
+
 .svch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .svch span{font:700 16px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em}
 .svch em{font-style:normal;font-family:Anton,Impact,sans-serif;font-size:22px}
@@ -609,7 +611,7 @@ async function loadResa(){
     sb.from('reservations').select('*').gte('service_date',from).lte('service_date',to).order('service_time'),
     sb.from('resa_closures').select('*').gte('service_date',from).lte('service_date',to)]);
   if(r.error){$('rsum').textContent='';$('rlist').innerHTML='<p class="muted">Lecture impossible : '+esc(r.error.message)+'</p>';return}
-  st.resa=r.data||[];st.closed=new Set((c.data||[]).map(x=>x.service_date+'|'+x.service));st.days=days;renderResa();
+  st.resa=r.data||[];st.limits={};(c.data||[]).forEach(x=>{st.limits[x.service_date+'|'+x.service]=x});st.days=days;renderResa();
 }
 function renderResa(){
   const days=st.days||[],all=st.resa||[],ok=all.filter(r=>r.status!=='cancelled');
@@ -622,24 +624,35 @@ function renderResa(){
     const k=iso(d),past=k<t;
     const svc=(key,lab)=>{
       const list=all.filter(r=>r.service_date===k&&((String(r.service_time)<'16:00')===(key==='midi')));
-      const live=list.filter(r=>r.status!=='cancelled'),closed=st.closed.has(k+'|'+key);
+      const live=list.filter(r=>r.status!=='cancelled'),lim=st.limits[k+'|'+key];
+      let mode='open',left=null;
+      if(lim){if(lim.seats_left==null)mode='full';else{const used=cov(live.filter(r=>!lim.set_at||new Date(r.created_at)>new Date(lim.set_at)));left=Math.max(0,lim.seats_left-used);mode=left>0?String(lim.seats_left):'full';}}
+      const closed=mode==='full';
       return `<div class="svc ${closed?'closed':''}"><div class="svch"><span>${lab}</span><em>${cov(live)} couv.</em></div>
-      ${closed?'<div class="full">Complet · plus de résa en ligne</div>':''}
+      ${closed?'<div class="full">Complet · plus de résa en ligne</div>':left!=null?`<div class="full" style="background:#FFF3CC;color:var(--noir)">Plus que ${left} place${left>1?'s':''} en ligne</div>`:''}
       ${list.map(r=>{const off=r.status==='cancelled';return `<details class="rz ${off?'off':''}"><summary><b>${esc(String(r.service_time).slice(0,5).replace(':','h'))}</b> ${esc(r.name)} · ${esc(r.party_size)} p.${r.note?' ⚠':''}</summary>
         <div class="det"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a><span class="muted">${esc(r.email)}</span>${r.note?`<span><b>Note :</b> ${esc(r.note)}</span>`:''}<span class="muted">${off?'Annulée':r.confirmation_sent_at?'Confirmation envoyée':'Confirmation pas encore envoyée'}</span>
         ${off?`<button class="btn sec" onclick="resaSet('${esc(r.id)}','confirmed')">Rétablir</button>`:`<button class="btn ghost" onclick="resaSet('${esc(r.id)}','cancelled')">Annuler cette réservation</button>`}</div></details>`}).join('')||'<div class="nores">Aucune réservation</div>'}
-      ${past?'':`<button class="btn ${closed?'g':'sec'}" onclick="svcToggle('${k}','${key}',${closed})">${closed?'Rouvrir le '+lab.toLowerCase():'Fermer le '+lab.toLowerCase()}</button>`}</div>`;
+      ${past?'':`<label class="svcsel"><span>Résa en ligne</span><select onchange="svcSet('${k}','${key}',this.value)">
+        <option value="open" ${!lim?'selected':''}>Ouvert normalement</option>
+        <option value="6" ${lim&&lim.seats_left==6?'selected':''}>Il reste 6 places</option>
+        <option value="4" ${lim&&lim.seats_left==4?'selected':''}>Il reste 4 places</option>
+        <option value="2" ${lim&&lim.seats_left==2?'selected':''}>Il reste 2 places</option>
+        <option value="full" ${lim&&lim.seats_left==null?'selected':''}>Complet (fermé)</option>
+      </select></label>`}</div>`;
     };
     return `<div class="day ${k===t?'today':''} ${past?'past':''}"><div class="dayh"><b>${d.toLocaleDateString('fr-FR',{weekday:'long'}).replace(/^./,c=>c.toUpperCase())}</b><span class="muted">${f(d)}</span></div>${svc('midi','Midi')}${svc('soir','Soir')}</div>`;
   }).join('');
 }
-async function svcToggle(day,key,closed){
+async function svcSet(day,key,v){
   const lab=(key==='midi'?'le midi':'le soir')+' du '+new Date(day+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-  if(!confirm(closed?'Rouvrir les réservations en ligne pour '+lab+' ?':'Fermer les réservations en ligne pour '+lab+' ? Les réservations déjà prises restent valables.'))return;
-  const q=closed?sb.from('resa_closures').delete().eq('service_date',day).eq('service',key):sb.from('resa_closures').insert({service_date:day,service:key});
-  const {error}=await q;
-  if(error)return alert('Modification impossible : '+error.message);
-  toast(closed?'Service rouvert à la réservation.':'Service fermé : plus de réservation en ligne.');
+  const del=await sb.from('resa_closures').delete().eq('service_date',day).eq('service',key);
+  if(del.error)return alert('Modification impossible : '+del.error.message);
+  if(v!=='open'){
+    const {error}=await sb.from('resa_closures').insert({service_date:day,service:key,seats_left:v==='full'?null:Number(v),set_at:new Date().toISOString()});
+    if(error){alert('Modification impossible : '+error.message);return loadResa();}
+  }
+  toast(v==='open'?'Réservations en ligne ouvertes normalement pour '+lab+'.':v==='full'?'Complet : plus de réservation en ligne pour '+lab+'.':'C’est noté : '+v+' places encore réservables en ligne pour '+lab+'.');
   loadResa();
 }
 async function resaSet(id,s){
