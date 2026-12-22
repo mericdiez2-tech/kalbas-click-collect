@@ -1,6 +1,10 @@
 {
  "routes": [
   {
+   "src": "/staff/?",
+   "dest": "/staff.html"
+  },
+  {
    "src": "/gregoire-kalt/?",
    "dest": "/gregoire-kalt/index.html"
   },
