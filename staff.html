@@ -385,7 +385,7 @@ $('lockf').onsubmit=async e=>{
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b));
 function showTab(b){
   if(b.style.display==='none')return;
-  const priv=t=>t==='hist'||t==='stats';
+  const priv=t=>!GERANT&&(t==='hist'||t==='stats');
   if(priv(b.dataset.t)&&Date.now()>st.cashUntil){st.want=b.dataset.t;$('lockerr').textContent='';$('lockdlg').showModal();setTimeout(()=>$('lockpw').focus(),50);return}
   if(!priv(b.dataset.t))st.cashUntil=Math.min(st.cashUntil,Date.now()+60e3);
   st.tab=b.dataset.t;
@@ -396,7 +396,7 @@ function showTab(b){
   if(st.tab==='resa')loadResa();
   render(true);
 }
-setInterval(()=>{if((st.tab==='hist'||st.tab==='stats')&&Date.now()>st.cashUntil){$('hlist').innerHTML='';$('hsum').innerHTML='';$('skpi').innerHTML='';$('sbody').innerHTML='';openTab(GERANT?'menu':'orders');toast('Accès refermé.')}},15000);
+setInterval(()=>{if(!GERANT&&(st.tab==='hist'||st.tab==='stats')&&Date.now()>st.cashUntil){$('hlist').innerHTML='';$('hsum').innerHTML='';$('skpi').innerHTML='';$('sbody').innerHTML='';openTab(GERANT?'menu':'orders');toast('Accès refermé.')}},15000);
 
 
 /* Statistiques des sites (compteur anonyme, sans cookie) */
