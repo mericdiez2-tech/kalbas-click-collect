@@ -798,13 +798,15 @@ function stepCart(i, d) {
 }
 
 /* ===== Promo & totaux ===== */
+function promoCodes() { return String(settings.promo_code || '').toUpperCase().split(/[\s,;]+/).filter(Boolean); }
 function promoEligible() { return cart.some(i => (i.category === 'Menus' || i.is_kalbas_bowl) && (i.extras || []).some(e => e.id === 'xl')); }
 function applyPromo() {
   const code = document.getElementById('promo-inp').value.trim().toUpperCase();
-  const info = document.getElementById('promo-info'), target = (settings.promo_code || '').toUpperCase();
+  const info = document.getElementById('promo-info'), codes = promoCodes();
   const bad = m => { appliedPromo = null; info.className = 'msg bad'; info.textContent = m; renderBag(); };
-  if (!settings.promo_active || !target) return bad('Code inactif.');
-  if (code !== target) return bad('Code invalide.');
+  if (!settings.promo_active || !codes.length) return bad('Code inactif.');
+  if (!codes.includes(code)) return bad('Code invalide.');
+  const target = code;
   if (!promoEligible()) return bad("Valable sur un Kalbas XL ou un Menu XL.");
   appliedPromo = target; info.className = 'msg good'; info.textContent = `${target} : -${eur(settings.promo_amount)}`; renderBag();
 }

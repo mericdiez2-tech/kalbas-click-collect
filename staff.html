@@ -414,6 +414,8 @@ async function loadStats(){
     if(error){$('skpi').innerHTML='<div class="empty">Stats indisponibles pour le moment.</div>';return console.error(error)}
     rows=rows.concat(data||[]);if(!data||data.length<1000)break;
   }
+  const po=await sb.from('orders').select('promo_code,discount,status').gte('created_at',d.toISOString()).not('promo_code','is',null).limit(2000);
+  st.promos=(po.data||[]).filter(o=>o.status!=='cancelled');
   st.views=rows;st.sfrom=d;renderStats();
 }
 function renderStats(){
@@ -456,11 +458,13 @@ function renderStats(){
     panel('Appareils','',hb(F,r=>DEV[r.device]||'Inconnu'))+
     panel('Pages les plus vues','',hb(V,PAGE))+
     panel('Heures d’affluence','Sur toute la période',`<div class="vbars hours">${vb(hrs)}</div>`)+
+    promoPanel()+
     panel('Villes','D’après la connexion internet, approximatif',hb(F,CITY))+
     panel('Pays','',hb(F,PLACE))+
     panel('Langue du téléphone ou de l’ordinateur','',hb(F,LANG))+
     panel('Dernières visites','',`<div class="scr"><table class="vlist">${R.slice(0,15).map(r=>`<tr><td>${new Date(r.created_at).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${r.event==='order'?'<span class="tag ord">Commande</span>':r.event==='resa'?'<span class="tag res">Réservation</span>':'<span class="tag">Visite</span>'}</td><td>${esc(PAGE(r))}</td><td>${esc(SRC[r.source]||r.source||'')}</td><td>${esc(DEV[r.device]||'')}</td><td>${esc(r.city||'')}</td></tr>`).join('')}</table></div>`,'wide');
 }
+function promoPanel(){const P=st.promos||[];if(!P.length)return panel('Codes promo utilisés','Sur la période','<div class="empty">Aucun code utilisé sur cette période.</div>');const m={};P.forEach(o=>{const k=o.promo_code;m[k]=m[k]||{n:0,e:0};m[k].n++;m[k].e+=Number(o.discount||0)});const a=Object.entries(m).sort((x,y)=>y[1].n-x[1].n);const mx=Math.max(...a.map(x=>x[1].n));return panel('Codes promo utilisés','Commandes par code, sur la période',`<div class="hbars">${a.map(([k,v])=>`<div class="hbar"><span title="${esc(k)}">${esc(k)}</span><div class="t"><i style="width:${Math.round(v.n/mx*100)}%"></i></div><b>${v.n} cde${v.n>1?'s':''} · ${eur(v.e)}</b></div>`).join('')}</div>`)}
 function panel(t,s,h,c){return `<div class="panel ${c||''}"><h3>${t}</h3>${s?`<p class="muted">${s}</p>`:''}${h}</div>`}
 function vb(a){const mx=Math.max(1,...a.map(x=>x[1]));return a.map(([l,v])=>`<div><i style="height:${Math.round(v/mx*100)}%">${v?`<b>${v}</b>`:''}</i><span>${esc(l)}</span></div>`).join('')}
 function hb(rows,f){const m={};rows.forEach(r=>{const k=f(r);m[k]=(m[k]||0)+1});const a=Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,8);const tot=rows.length||1;const mx=Math.max(1,...a.map(x=>x[1]));
@@ -728,7 +732,7 @@ function renderSettings(){
   <div class="prod"><div><b style="font-size:19px">Prendre des commandes</b><div class="muted">En pause, le site affiche « commandes en pause » et n’accepte plus rien.</div></div><div class="act"><span class="cond" style="font-size:14px;color:${s.is_paused?'var(--rouge)':'var(--vert)'}">${s.is_paused?'En pause':'Ouvert'}</span><label class="sw"><input type="checkbox" ${s.is_paused?'':'checked'} aria-label="Prendre des commandes" onchange="this.checked=!this.checked;tog('is_paused')"><span></span></label></div></div>
   <div class="prod"><div><b style="font-size:19px">Paiement en ligne (Yavin)</b><div class="muted">Désactivé, les clients paient tous au comptoir.</div></div><div class="act"><span class="cond" style="font-size:14px;color:${s.yavin_online_enabled?'var(--vert)':'var(--mut)'}">${s.yavin_online_enabled?'Activé':'Désactivé'}</span><label class="sw"><input type="checkbox" ${s.yavin_online_enabled?'checked':''} aria-label="Paiement en ligne" onchange="this.checked=!this.checked;tog('yavin_online_enabled')"><span></span></label></div></div>
   <h2 class="ptitle">Code promo et créneaux</h2>
-  <div class="set"><label for="s1">Code promo</label><input id="s1" value="${esc(s.promo_code)}">
+  <div class="set"><label for="s1">Codes promo, séparés par des virgules</label><input id="s1" value="${esc(s.promo_code)}" placeholder="K-FNAC27, K-NIKE27, K-ZHARA27, K-LV"><div class="muted" style="margin:4px 0 8px;font-size:14px">Même remise pour tous les codes. Chaque commande garde le code utilisé : le détail par code est dans l’onglet Stats.</div>
   <label for="s2">Remise (€)</label><input id="s2" inputmode="decimal" value="${esc(s.promo_amount)}">
   <label for="s3">Commandes maximum par créneau</label><input id="s3" type="number" value="${esc(s.max_orders_per_slot)}">
   <label class="ck"><input type="checkbox" id="s4" ${s.promo_active?'checked':''}> Code promo actif</label>
@@ -737,7 +741,7 @@ function renderSettings(){
 async function avail(id,v){await sb.from('products').update({available:v}).eq('id',id);refresh()}
 async function saveSet(){
   const b=$('btn_set');b.disabled=true;
-  const {error}=await sb.from('settings').update({promo_code:$('s1').value.trim().toUpperCase(),promo_amount:parseFloat($('s2').value.replace(',','.'))||0,max_orders_per_slot:parseInt($('s3').value)||5,promo_active:$('s4').checked}).eq('id',1);
+  const {error}=await sb.from('settings').update({promo_code:$('s1').value.toUpperCase().split(/[\s,;]+/).filter(Boolean).join(', '),promo_amount:parseFloat($('s2').value.replace(',','.'))||0,max_orders_per_slot:parseInt($('s3').value)||5,promo_active:$('s4').checked}).eq('id',1);
   b.disabled=false;
   if(error)return alert('Enregistrement impossible : '+error.message);
   b.textContent='Enregistré ✓';
