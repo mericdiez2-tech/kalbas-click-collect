@@ -91,7 +91,17 @@
    }
   },
   {
-   "src": "/en/(menu|our-menu|carte)(/.*)?",
+   "src": "/en/menu/?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalbas.fr"
+    }
+   ],
+   "dest": "/menu-en.html"
+  },
+  {
+   "src": "/en/(our-menu|carte)(/.*)?",
    "has": [
     {
      "type": "host",
@@ -100,7 +110,7 @@
    ],
    "status": 301,
    "headers": {
-    "Location": "https://kalbas.fr/en#carte"
+    "Location": "https://kalbas.fr/en/menu"
    }
   },
   {
