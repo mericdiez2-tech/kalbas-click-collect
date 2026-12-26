@@ -90,6 +90,10 @@ a{color:inherit}
 /* notices */
 .notice{display:none;padding:14px 20px;font-weight:700;font-size:19px;text-align:center}
 .notice.pause{background:var(--rouge);color:var(--creme2)}
+.tarif{margin:0;background:var(--vert);color:var(--creme2);text-align:center;padding:12px 16px;font-size:15px;line-height:1.35}
+.tarif b{color:var(--jaune);text-transform:uppercase;letter-spacing:.04em}
+.tarif{max-height:120px;overflow:hidden;transition:max-height .6s ease,padding .6s ease,opacity .4s ease}
+.tarif.gone{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
 .notice.closed{background:var(--jaune);color:var(--noir)}
 /* tabs */
 .tabs{position:sticky;top:var(--bar-h);z-index:30;display:flex;overflow-x:auto;scrollbar-width:none}
@@ -308,6 +312,9 @@ html{overflow-x:clip}section.cat,.cards,.card{overflow-x:clip}
   </div>
 </header>
 
+<p class="tarif" id="tarif" role="note"><b>Tarifs Click &amp; Collect</b> · Prix réservés à la vente à emporter commandée sur ce site. Sur place, la carte du restaurant s’applique.</p>
+
+<script>setTimeout(function(){var t=document.getElementById('tarif');if(t)t.classList.add('gone')},12000)</script>
 <div class="notice pause" id="notice-pause" role="status">Commandes momentanément en pause. Revenez dans quelques minutes.</div>
 <div class="notice closed" id="notice-closed" role="status"></div>
 
@@ -1066,7 +1073,7 @@ const LEGAL_CONTENT = {
 <div class="legal-block"><h4>Mesure d’audience et cookies</h4><div>Nos sites utilisent un compteur de visites anonyme : il enregistre la page vue, le site d’où vous venez, le type d’appareil, la langue du navigateur et une localisation approximative (ville et pays), déduite par notre hébergeur de votre connexion internet. Il n’utilise aucun cookie, et votre adresse IP n’est ni transmise ni conservée. Nos sites ne déposent aucun cookie publicitaire.</div></div>
 <div class="legal-block"><h4>Conservation et droits</h4><div>Vos données ne sont jamais revendues à des tiers. Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression de vos informations en contactant l’établissement au Passage des Lingères, 75001 Paris 1er ou au +33 6 19 56 60 74.</div></div>` },
   cgv: { title: 'Conditions de service', html: `<div class="legal-block"><h4>Click &amp; Collect : commandes et retrait</h4><div>Les commandes sont préparées à la minute pour le jour et le créneau horaire sélectionnés (du mardi au samedi, midi et soir) au comptoir Kalbas · Click &amp; Collect - Paris les Halles, Passage des Lingères, 75001 Paris 1er.</div></div>
-<div class="legal-block"><h4>Tarifs et règlement</h4><div>Les prix sont indiqués en euros TTC. Le règlement s’effectue sur place lors du retrait (Carte Bancaire, Titres-Restaurant, Espèces) ou en ligne par Carte Bancaire (le paiement en ligne par carte Titre-Restaurant arrive prochainement).</div></div>
+<div class="legal-block"><h4>Tarifs et règlement</h4><div>Les prix sont indiqués en euros TTC. Ils sont réservés à la vente à emporter commandée sur ce site (Click &amp; Collect) et ne s’appliquent pas à la consommation sur place, qui suit la carte du restaurant. Le règlement s’effectue sur place lors du retrait (Carte Bancaire, Titres-Restaurant, Espèces) ou en ligne par Carte Bancaire (le paiement en ligne par carte Titre-Restaurant arrive prochainement).</div></div>
 <div class="legal-block"><h4>Réservations</h4><div>Les réservations de table se font sur kalbas.fr, du mardi au samedi, midi et soir, dans la limite des places disponibles. Une confirmation est envoyée par e-mail et par SMS. Pour modifier ou annuler une réservation, merci de nous appeler au 06 19 56 60 74.</div></div>` }
 };
 function openLegal(section) {
