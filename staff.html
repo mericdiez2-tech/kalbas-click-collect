@@ -209,6 +209,8 @@ dialog::backdrop{background:#1B1E18aa}
 .rz summary b{font-family:'Barlow Condensed',sans-serif;font-size:19px}
 .rz .det{padding:6px 0 2px;font-size:15px;display:grid;gap:6px}
 .rz.off summary{text-decoration:line-through;opacity:.55}
+.rz.nsh summary{color:var(--rouge)}
+.nstag{display:inline-block;background:var(--rouge);color:#fff;font-size:12px;font-weight:700;padding:1px 7px;border-radius:10px;letter-spacing:.02em}
 .nores{color:var(--mut);font-size:15px;padding:4px 0}
 @media (prefers-reduced-motion: reduce){.card.fresh,.live i{animation:none}}
 </style>
@@ -598,7 +600,12 @@ function adv(id,to){
 function cancel(id){if(confirm('Annuler définitivement cette commande ?'))upd(id,{status:'cancelled'})}
 
 /* Réservations : vue semaine + services fermés */
-const RLAB={confirmed:'Confirmée',cancelled:'Annulée'};
+const RLAB={confirmed:'Confirmée',cancelled:'Annulée',no_show:'No-show'};
+const normTel=v=>{let d=String(v||'').replace(/\D/g,'');if(d.startsWith('0033'))d=d.slice(4);else if(d.startsWith('33')&&d.length>=11)d=d.slice(2);return d.replace(/^0/,'')};
+const normMail=v=>String(v||'').trim().toLowerCase();
+function nsFor(r){
+  return (st.ns||[]).filter(x=>x.id!==r.id&&((normTel(r.phone)&&normTel(x.phone)===normTel(r.phone))||(normMail(r.email)&&normMail(x.email)===normMail(r.email))));
+}
 const today=()=>new Date().toLocaleDateString('sv-SE');
 const iso=d=>d.toLocaleDateString('sv-SE');
 st.week=null;
@@ -611,9 +618,12 @@ async function loadResa(){
   if(!st.week)st.week=monday(new Date());
   const days=[1,2,3,4,5].map(i=>{const d=new Date(st.week);d.setDate(d.getDate()+i);return d});
   const from=iso(days[0]),to=iso(days[4]);
-  const [r,c]=await Promise.all([
+  const y=new Date();y.setFullYear(y.getFullYear()-1);
+  const [r,c,n]=await Promise.all([
     sb.from('reservations').select('*').gte('service_date',from).lte('service_date',to).order('service_time'),
-    sb.from('resa_closures').select('*').gte('service_date',from).lte('service_date',to)]);
+    sb.from('resa_closures').select('*').gte('service_date',from).lte('service_date',to),
+    sb.from('reservations').select('id,phone,email,service_date,party_size').eq('status','no_show').gte('service_date',iso(y))]);
+  st.ns=n.data||[];
   if(r.error){$('rsum').textContent='';$('rlist').innerHTML='<p class="muted">Lecture impossible : '+esc(r.error.message)+'</p>';return}
   st.resa=r.data||[];st.limits={};(c.data||[]).forEach(x=>{st.limits[x.service_date+'|'+x.service]=x});st.days=days;renderResa();
 }
@@ -634,9 +644,9 @@ function renderResa(){
       const closed=mode==='full';
       return `<div class="svc ${closed?'closed':''}"><div class="svch"><span>${lab}</span><em>${cov(live)} couv.</em></div>
       ${closed?'<div class="full">Complet · plus de résa en ligne</div>':left!=null?`<div class="full" style="background:#FFF3CC;color:var(--noir)">Plus que ${left} place${left>1?'s':''} en ligne</div>`:''}
-      ${list.map(r=>{const off=r.status==='cancelled';return `<details class="rz ${off?'off':''}"><summary><b>${esc(String(r.service_time).slice(0,5).replace(':','h'))}</b> ${esc(r.name)} · ${esc(r.party_size)} p.${r.note?' ⚠':''}</summary>
-        <div class="det"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a><span class="muted">${esc(r.email)}</span>${r.note?`<span><b>Note :</b> ${esc(r.note)}</span>`:''}<span class="muted">${off?'Annulée':r.confirmation_sent_at?'Confirmation envoyée':'Confirmation pas encore envoyée'}</span>
-        ${off?`<button class="btn sec" onclick="resaSet('${esc(r.id)}','confirmed')">Rétablir</button>`:`<button class="btn ghost" onclick="resaSet('${esc(r.id)}','cancelled')">Annuler cette réservation</button>`}</div></details>`}).join('')||'<div class="nores">Aucune réservation</div>'}
+      ${list.map(r=>{const off=r.status==='cancelled',ns=r.status==='no_show',prev=nsFor(r),nd=x=>new Date(x.service_date+'T12:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});return `<details class="rz ${off?'off':''} ${ns?'nsh':''}"><summary><b>${esc(String(r.service_time).slice(0,5).replace(':','h'))}</b> ${esc(r.name)} · ${esc(r.party_size)} p.${r.note?' ⚠':''}${ns?' <span class="nstag">No-show</span>':''}${prev.length&&!ns?` <span class="nstag">⚠ No-show le ${prev.map(x=>nd(x)+', '+x.party_size+' p.').join(' · ')}</span>`:''}</summary>
+        <div class="det"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a><span class="muted">${esc(r.email)}</span>${r.note?`<span><b>Note :</b> ${esc(r.note)}</span>`:''}<span class="muted">${off?'Annulée':ns?'Client pas venu (no-show)':r.confirmation_sent_at?'Confirmation envoyée':'Confirmation pas encore envoyée'}</span>
+        ${off||ns?`<button class="btn sec" onclick="resaSet('${esc(r.id)}','confirmed')">${ns?'Retirer le no-show':'Rétablir'}</button>`:`${k<=t?`<button class="btn" style="background:var(--rouge);color:#fff" onclick="resaSet('${esc(r.id)}','no_show')">Signaler un no-show</button>`:''}<button class="btn ghost" onclick="resaSet('${esc(r.id)}','cancelled')">Annuler cette réservation</button>`}</div></details>`}).join('')||'<div class="nores">Aucune réservation</div>'}
       ${past?'':`<label class="svcsel"><span>Résa en ligne</span><select onchange="svcSet('${k}','${key}',this.value)">
         <option value="open" ${!lim?'selected':''}>Ouvert normalement</option>
         <option value="6" ${lim&&lim.seats_left==6?'selected':''}>Il reste 6 places</option>
@@ -661,6 +671,7 @@ async function svcSet(day,key,v){
 }
 async function resaSet(id,s){
   if(s==='cancelled'&&!confirm('Annuler cette réservation ? La place redevient disponible sur le site.'))return;
+  if(s==='no_show'&&!confirm('Signaler un no-show ? Le numéro et l’e-mail seront signalés lors de leurs prochaines réservations (pendant 12 mois).'))return;
   const {error}=await sb.from('reservations').update({status:s}).eq('id',id);
   if(error)return alert('Modification impossible : '+error.message);
   loadResa();resaCount();
